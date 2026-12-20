@@ -8,7 +8,7 @@ export const SITE = {
   phone: '+49 000 0000000', // TODO
   phoneDisplay: '0000 000 0000', // TODO
   whatsapp: 'https://wa.me/490000000000', // TODO
-  email: 'hallo@example.de', // TODO
+  email: 'mail@dmw-d.de',
   sameAs: ['https://www.ad-d.info', 'https://domowets.de'],
   updated: '2026-12-20',
 };
