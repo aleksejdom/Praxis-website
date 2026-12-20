@@ -132,38 +132,51 @@ const schema = [
         <p class="lead">Eine gute Praxiswebsite wird gefunden, überzeugt in Sekunden und nimmt Ihrem Team Arbeit ab.</p>
       </div>
       <div class="bento" data-bento>
-        <article class="tile t-find">
+        <article class="tile t-find" data-tile>
           <div class="i-badge"><Icon name="search" /></div>
           <h3>Gefunden werden</h3>
           <p>Bei Google, in Google Maps und in KI-Antworten. Mit SEO, GEO und einem gepflegten Google-Unternehmensprofil.</p>
-          <div class="serp" aria-hidden="true">
-            <div class="serp-q"><Icon name="search" /> Hautarzt in meiner Nähe</div>
-            <div class="serp-r on"><span></span><b>Ihre Praxis</b><i>★★★★★</i></div>
-            <div class="serp-r"><span></span><b></b><i></i></div>
-            <div class="serp-r"><span></span><b></b><i></i></div>
+          <div class="serp" aria-hidden="true" data-serp>
+            <div class="serp-q"><Icon name="search" /> <span data-serp-q>Hautarzt in meiner Nähe</span><span class="caret"></span></div>
+            <div class="serp-rows">
+              <div class="serp-r on" data-serp-top><span></span><b>Ihre Praxis</b><i data-stars>★★★★★</i><em class="rank">Platz 1</em></div>
+              <div class="serp-r" data-serp-other><span></span><b></b><i></i></div>
+              <div class="serp-r" data-serp-other><span></span><b></b><i></i></div>
+            </div>
           </div>
         </article>
-        <article class="tile t-convince">
+        <article class="tile t-convince" data-tile>
           <img src={IMG.consult} alt="" loading="lazy" width="1600" height="1040" />
+          <span class="float-chip" aria-hidden="true"><Icon name="camera" /> Echte Praxisfotos</span>
           <div class="tile-over">
             <h3>Überzeugen</h3>
             <p>Echte Fotos, verständliche Texte, klare Wege zum Termin.</p>
           </div>
         </article>
-        <article class="tile t-relief">
+        <article class="tile t-relief" data-tile>
           <div class="i-badge"><Icon name="calendar" /></div>
           <h3>Entlasten</h3>
           <p>FAQ, Online-Termine und Formulare beantworten Fragen, bevor das Telefon klingelt.</p>
+          <div class="chat" aria-hidden="true" data-chat>
+            <div class="bubble q">Haben Sie samstags geöffnet?</div>
+            <div class="bubble a"><Icon name="check" /> Steht in den FAQ</div>
+            <div class="toast"><Icon name="calendar" /> Termin online gebucht</div>
+          </div>
         </article>
-        <article class="tile t-career">
+        <article class="tile t-career" data-tile>
           <div class="i-badge"><Icon name="team" /></div>
           <h3>Neue MFAs finden</h3>
           <p>Eine Karriereseite, die zeigt, warum man bei Ihnen arbeiten möchte – mit Bewerbung in zwei Minuten.</p>
+          <div class="apps" aria-hidden="true" data-apps>
+            <div class="app"><span class="av">LM</span><div><b>Neue Bewerbung</b><small>MFA · Vollzeit</small></div></div>
+            <div class="app"><span class="av b">SK</span><div><b>Neue Bewerbung</b><small>MFA · Teilzeit</small></div></div>
+            <div class="app"><span class="av c">AT</span><div><b>Neue Bewerbung</b><small>Azubi MFA</small></div></div>
+          </div>
         </article>
-        <article class="tile t-mini"><Icon name="server" /><span>Hosting in Deutschland</span></article>
-        <article class="tile t-mini"><Icon name="access" /><span>WCAG 2.2 AA</span></article>
-        <article class="tile t-mini"><Icon name="lock" /><span>Kein Plugin-Chaos</span></article>
-        <article class="tile t-mini"><Icon name="key" /><span>Website gehört Ihnen</span></article>
+        <article class="tile t-mini" data-tile><Icon name="server" /><span>Hosting in Deutschland</span></article>
+        <article class="tile t-mini" data-tile><Icon name="access" /><span>WCAG 2.2 AA</span></article>
+        <article class="tile t-mini" data-tile><Icon name="lock" /><span>Kein Plugin-Chaos</span></article>
+        <article class="tile t-mini" data-tile><Icon name="key" /><span>Website gehört Ihnen</span></article>
       </div>
     </div>
   </section>
@@ -448,6 +461,45 @@ const schema = [
   .serp-r.on span { background: #8fd0c6; }
   .serp-r.on b { background: none; height: auto; color: var(--white); }
   .serp-r i { font-style: normal; color: #f3c969; font-size: .85rem; letter-spacing: 2px; }
+
+  /* Bento – moderne Interaktionen */
+  .tile { transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .4s; isolation: isolate; }
+  .tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(15,93,87,.12), transparent 60%); }
+  .t-find::after { background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(143,208,198,.16), transparent 60%); }
+  .tile:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(20,24,27,.35); }
+  .tile:hover::after { opacity: 1; }
+  .serp-q .caret { width: 2px; height: 16px; background: #8fd0c6; margin-left: -6px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .serp-rows { display: grid; gap: 10px; position: relative; }
+  .serp-r { position: relative; }
+  .rank { position: absolute; right: -8px; top: -10px; font-style: normal; font-size: .72rem; font-weight: 600; background: #f3c969; color: var(--ink); padding: 3px 9px; border-radius: 99px; }
+  .t-convince img { transition: transform 1.4s var(--ease); }
+  .t-convince:hover img { transform: scale(1.06); }
+  .t-convince .tile-over { transition: transform .6s var(--ease); }
+  .t-convince:hover .tile-over { transform: translateY(-6px); }
+  .float-chip { position: absolute; top: 18px; left: 18px; z-index: 1; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 99px; background: rgba(246,244,239,.92); backdrop-filter: blur(6px); font-size: .85rem; font-weight: 500; animation: floaty 5s ease-in-out infinite; }
+  .float-chip :global(svg) { width: 18px; height: 18px; color: var(--accent); }
+  @keyframes floaty { 50% { transform: translateY(-6px); } }
+  .chat, .apps { margin-top: 24px; display: grid; gap: 8px; min-height: 132px; align-content: start; }
+  .bubble { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: .88rem; display: inline-flex; gap: 6px; align-items: center; }
+  .bubble :global(svg), .toast :global(svg) { width: 16px; height: 16px; }
+  .bubble.q { background: var(--white); border-bottom-left-radius: 4px; justify-self: start; }
+  .bubble.a { background: var(--accent); color: var(--white); border-bottom-right-radius: 4px; justify-self: end; }
+  .toast { justify-self: center; display: inline-flex; gap: 8px; align-items: center; font-size: .82rem; font-weight: 600; padding: 8px 14px; border-radius: 99px; background: var(--ink); color: var(--white); }
+  .app { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+  .app b { display: block; font-size: .85rem; font-weight: 600; }
+  .app small { color: var(--ink-2); font-size: .78rem; }
+  .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); flex: none; }
+  .av.b { background: #f1e3c8; color: #7a5a1c; } .av.c { background: #e3e0f3; color: #4b4380; }
+  .t-mini :global(svg) { transition: transform .6s var(--ease); }
+  .t-mini:hover :global(svg) { transform: translateY(-3px) rotate(-8deg) scale(1.12); }
+  .t-mini::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 1; pointer-events: none;
+    background: linear-gradient(120deg, transparent 30%, rgba(15,93,87,.7) 50%, transparent 70%) 200% 0 / 250% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; }
+  .t-mini:hover::before { opacity: 1; animation: shine 1.4s var(--ease) forwards; }
+  @keyframes shine { to { background-position: -50% 0; } }
+  @media (prefers-reduced-motion: reduce) { .tile:hover { transform: none; } .float-chip, .caret { animation: none; } }
   @media (max-width: 1000px) { .t-find, .t-convince { grid-column: span 12; } .t-relief, .t-career { grid-column: span 6; } .t-mini { grid-column: span 3; } }
   @media (max-width: 620px) { .t-relief, .t-career { grid-column: span 12; } .t-mini { grid-column: span 6; } }
 
