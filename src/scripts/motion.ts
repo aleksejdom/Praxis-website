@@ -282,8 +282,8 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 
     // Textmarker (Copic gelb) – zieht beim Scrollen über die Schlüsselwörter
     document.querySelectorAll<HTMLElement>('[data-mark]').forEach((m) => {
-      gsap.fromTo(m, { backgroundSize: '0% 72%' }, { backgroundSize: '100% 72%', duration: .9, ease: 'power2.inOut',
-        scrollTrigger: { trigger: m, start: 'top 78%', toggleActions: TA } });
+      gsap.fromTo(m, { backgroundSize: '0% 72%' }, { backgroundSize: '100% 72%', ease: 'none', immediateRender: true,
+        scrollTrigger: { trigger: m, start: 'top 80%', end: 'top 52%', scrub: 0.6 } });
     });
 
     // Wachstum: Balken füllen sich
