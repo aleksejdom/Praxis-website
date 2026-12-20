@@ -7,21 +7,21 @@ import { SITE, FACTS } from '../config/site';
 import { IMG } from '../config/images';
 
 const services = [
-  { id: 'texte', icon: 'pen', title: 'Texte aus Ihrem Fachwissen', img: IMG.writing,
+  { id: 'texte', icon: 'pen', title: 'Texte aus Ihrem Fachwissen', img: IMG.texte,
     text: 'In einem Interview von rund einer Stunde erzählen Sie, was Ihre Praxis ausmacht. Daraus entstehen verständliche, suchmaschinenfreundliche Texte für jede Leistung. Bestehende Texte werden überarbeitet, fehlende Bereiche neu geschrieben, Sie geben alles frei.' },
-  { id: 'foto', icon: 'camera', title: 'Fotoshooting & Praxisfilm', img: IMG.camera,
+  { id: 'foto', icon: 'camera', title: 'Fotoshooting & Praxisfilm', img: IMG.foto,
     text: 'Echte Bilder von Ihrem Team und Ihren Räumen schaffen mehr Vertrauen als Stockfotos. Das Fotoshooting dauert 1–4 Stunden und findet in Ihrer Praxis statt, auf Wunsch mit einem kurzen Praxisfilm von 60–90 Sekunden.' },
-  { id: 'design', icon: 'access', title: 'Webdesign & Barrierefreiheit', img: IMG.waiting,
+  { id: 'design', icon: 'access', title: 'Webdesign & Barrierefreiheit', img: IMG.design,
     text: 'Das Design wird für Ihre Praxis entworfen, nicht aus einer Vorlage übernommen. Jede Seite wird nach WCAG 2.2 Stufe AA umgesetzt: gut lesbare Schrift, ausreichende Kontraste und vollständige Bedienbarkeit per Tastatur.' },
-  { id: 'seo', icon: 'search', title: 'SEO & GEO', img: IMG.tablet,
+  { id: 'seo', icon: 'search', title: 'SEO & GEO', img: IMG.seo,
     text: 'SEO sorgt dafür, dass Ihre Praxis bei Google gefunden wird. GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT oder Google-KI-Übersichten Ihre Praxis korrekt nennen. Dazu gehören klare Faktensätze, strukturierte Daten und ein gepflegtes Google-Unternehmensprofil.' },
-  { id: 'ads', icon: 'spark', title: 'Leistungs-Kampagnen (SEA)', img: IMG.sign,
+  { id: 'ads', icon: 'spark', title: 'Leistungs-Kampagnen (SEA)', img: IMG.sea,
     text: 'Leistungs-Kampagnen bei Google bringen gezielt Anfragen für einzelne Leistungen, etwa Implantate, Prophylaxe, Vorsorge oder Privatleistungen. Jede Kampagne erhält eine eigene Landingpage, Conversion-Tracking und einen monatlichen Bericht. Die Anzeigentexte werden nach Heilmittelwerbegesetz (HWG) und ärztlicher Berufsordnung formuliert.' },
-  { id: 'recruiting', icon: 'team', title: 'Recruiting für MFAs & ZFAs', img: IMG.consult,
+  { id: 'recruiting', icon: 'team', title: 'Recruiting für MFAs & ZFAs', img: IMG.recruiting,
     text: 'Recruiting über die Website verbindet eine Karriereseite, Stellenanzeigen mit Google-for-Jobs-Markup und Kampagnen auf Google, Instagram oder Facebook. Bewerberinnen und Bewerber schicken ihre Bewerbung in rund zwei Minuten vom Smartphone, ganz ohne Anschreiben.' },
-  { id: 'technik', icon: 'server', title: 'Technik & Hosting', img: IMG.xray,
+  { id: 'technik', icon: 'server', title: 'Technik & Hosting', img: IMG.technik,
     text: 'Ihre Website läuft entweder auf Astro, einer modernen und sehr schnellen Technik ohne angreifbare Plugins, oder auf WordPress mit einem eigenen Theme ohne Abhängigkeit von Drittanbieter-Plugins. Gehostet wird auf Servern von Hetzner in Deutschland.' },
-  { id: 'pflege', icon: 'shield', title: 'Pflege & Support', img: IMG.room,
+  { id: 'pflege', icon: 'shield', title: 'Pflege & Support', img: IMG.pflege,
     text: 'Nach dem Go-live kümmert sich die Pflege um Updates, Backups, Sicherheit und kleine Änderungen. Bei Fragen gibt es einen festen Ansprechpartner mit Antwort am selben Werktag. Die Pflege ist monatlich kündbar.' },
 ];
 
@@ -46,10 +46,10 @@ const faqs = [
 ];
 
 const projects = [
-  { img: IMG.dental, cat: 'Zahnarztpraxis', place: 'Raum Tübingen', tags: ['Neue Website', 'Texte', 'Barrierefrei'], big: true },
-  { img: IMG.consult, cat: 'Hautarztpraxis', place: 'München', tags: ['WordPress-Theme', 'SEO'] },
-  { img: IMG.waiting, cat: 'Gemeinschaftspraxis', place: 'Stuttgart', tags: ['SEO', 'Google-Profil'] },
-  { img: IMG.xray, cat: 'Radiologie', place: 'Stuttgart', tags: ['Relaunch', 'Eigenes Theme'], big: true },
+  { img: IMG.p1, cat: 'Zahnarztpraxis', place: 'Raum Tübingen', tags: ['Neue Website', 'Texte', 'Barrierefrei'], big: true },
+  { img: IMG.p2, cat: 'Hautarztpraxis', place: 'München', tags: ['WordPress-Theme', 'SEO'] },
+  { img: IMG.p3, cat: 'Gemeinschaftspraxis', place: 'Stuttgart', tags: ['SEO', 'Google-Profil'] },
+  { img: IMG.p4, cat: 'Radiologie', place: 'Stuttgart', tags: ['Relaunch', 'Eigenes Theme'], big: true },
 ];
 
 const schema = [
@@ -65,7 +65,7 @@ const schema = [
   <!-- 01 HERO · Editorial Image Layout -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media" data-parallax>
-      <img src={IMG.hero} alt="Ärztin im Gespräch mit einem Patienten im Behandlungszimmer" width="2000" height="1125" fetchpriority="high" />
+      <img src={IMG.hero} alt="Stethoskop neben einem Laptop mit einer ruhigen, modernen Praxiswebsite" width="2000" height="1125" fetchpriority="high" />
     </div>
     <div class="wrap hero-grid">
       <div class="hero-card">
@@ -150,7 +150,7 @@ const schema = [
           </div>
         </article>
         <article class="tile t-convince" data-tile>
-          <img src={IMG.consult} alt="" loading="lazy" width="1600" height="1040" />
+          <img src={IMG.ueberzeugen} alt="" loading="lazy" width="1600" height="1600" />
           <span class="float-chip" aria-hidden="true"><Icon name="camera" /> Echte Praxisfotos</span>
           <div class="tile-over">
             <h3>Überzeugen</h3>
@@ -429,7 +429,7 @@ const schema = [
 
   <!-- 14 ABSCHLUSS-CTA + KONFIGURATOR -->
   <section class="final" id="angebot" aria-labelledby="final-title">
-    <div class="final-media"><img src={IMG.dental} alt="" loading="lazy" width="2000" height="1336" /></div>
+    <div class="final-media"><img src={IMG.abschluss} alt="" loading="lazy" width="2000" height="1125" /></div>
     <div class="wrap final-grid">
       <div class="final-copy">
         <p class="eyebrow light"><span class="num">15</span> Ihr persönliches Angebot</p>
