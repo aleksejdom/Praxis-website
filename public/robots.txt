@@ -14,4 +14,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://praxis.ad-d.info/sitemap-index.xml
+Sitemap: https://dmw-d.de/sitemap-index.xml

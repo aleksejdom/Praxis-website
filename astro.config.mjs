@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Domain später anpassen (SITE_URL in Coolify setzen)
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://praxis.ad-d.info',
+  site: process.env.SITE_URL || 'https://dmw-d.de',
   output: 'static',
   adapter: node({ mode: 'standalone' }),
   integrations: [sitemap()],
