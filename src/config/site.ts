@@ -14,7 +14,7 @@ export const SITE = {
   zip: '70378',
   vatId: '', // USt-IdNr., falls vorhanden – sonst leer lassen
   smallBusiness: false, // true = Kleinunternehmer nach § 19 UStG
-  sameAs: ['https://www.ad-d.info', 'https://domowets.de'],
+  sameAs: ['https://www.ad-d.info'],
   updated: '2026-12-20',
 };
 
