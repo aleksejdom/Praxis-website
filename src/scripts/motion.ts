@@ -404,3 +404,12 @@ function initProjectShaders() {
     });
   });
 }
+
+// Scroll-Positionen neu berechnen, sobald Bilder/Schriften nachladen (verhindert falsche Trigger-Punkte)
+{
+  let t = 0;
+  const refresh = () => { clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 150); };
+  document.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', refresh, { once: true }); });
+  document.fonts?.ready.then(refresh);
+  window.addEventListener('load', refresh);
+}
