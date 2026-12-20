@@ -160,11 +160,12 @@ const schema = [
         <article class="tile t-relief" data-tile>
           <div class="i-badge"><Icon name="calendar" /></div>
           <h3>Entlasten</h3>
-          <p>FAQ, Online-Termine und Formulare beantworten Fragen, bevor das Telefon klingelt.</p>
+          <p>FAQ, Online-Termine, Formulare und Urlaubshinweise beantworten Fragen, bevor das Telefon klingelt. Urlaubstage tragen Sie in einer Minute selbst ein.</p>
           <div class="chat" aria-hidden="true" data-chat>
             <div class="bubble q">Haben Sie samstags geöffnet?</div>
             <div class="bubble a"><Icon name="check" /> Steht in den FAQ</div>
             <div class="toast"><Icon name="calendar" /> Termin online gebucht</div>
+            <div class="notice"><Icon name="clock" /><div><b>Praxisurlaub 23.12.–02.01.</b><small>Vertretung &amp; Notdienst siehe Hinweis</small></div></div>
           </div>
         </article>
         <article class="tile t-career" data-tile>
@@ -177,10 +178,16 @@ const schema = [
             <div class="app"><span class="av c">AT</span><div><b>Neue Bewerbung</b><small>Azubi MFA</small></div></div>
           </div>
         </article>
-        <article class="tile t-mini" data-tile><Icon name="server" /><span>Hosting in Deutschland</span></article>
-        <article class="tile t-mini" data-tile><Icon name="access" /><span>WCAG 2.2 AA</span></article>
-        <article class="tile t-mini" data-tile><Icon name="lock" /><span>Kein Plugin-Chaos</span></article>
-        <article class="tile t-mini" data-tile><Icon name="key" /><span>Website gehört Ihnen</span></article>
+        <div class="t-side">
+          <article class="tile t-mini" data-tile><Icon name="server" /><span>Hosting in Deutschland</span></article>
+          <article class="tile t-mini" data-tile><Icon name="access" /><span>WCAG 2.2 AA (Barrierefreiheit)</span></article>
+          <article class="tile t-mini" data-tile><Icon name="lock" /><span>Kein Plugin-Chaos</span></article>
+          <a class="tile t-cta" href="#angebot" data-tile>
+            <span class="cta-k">Angebot in 1 Minute</span>
+            <span class="cta-t">Jetzt Praxis entlasten</span>
+            <span class="cta-ico"><Icon name="arrow" /></span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -504,7 +511,20 @@ const schema = [
   .t-relief { grid-column: span 4; grid-row: span 2; background: var(--accent-soft); border: 0; }
   .t-relief .i-badge { background: var(--white); }
   .t-career { grid-column: span 4; grid-row: span 2; }
-  .t-mini { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 22px; font-weight: 500; font-size: .95rem; }
+  .t-side { grid-column: span 4; grid-row: span 2; display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; }
+  .t-mini { display: flex; align-items: center; gap: 14px; padding: 16px 20px; font-weight: 500; font-size: .95rem; }
+  .t-cta { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 150px; padding: 26px; background: var(--accent); color: var(--white); border: 0; text-decoration: none; }
+  .t-cta::after { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.18), transparent 60%); }
+  .cta-k { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #bfe0da; }
+  .cta-t { font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; letter-spacing: -0.01em; max-width: 12ch; }
+  .cta-ico { position: absolute; right: 22px; bottom: 22px; width: 48px; height: 48px; border-radius: 50%; background: var(--white); color: var(--ink); display: grid; place-items: center; transition: transform .5s var(--ease); }
+  .cta-ico :global(svg) { width: 20px; height: 20px; }
+  .t-cta:hover .cta-ico { transform: rotate(45deg) scale(1.08); }
+  .t-cta:hover { background: var(--accent-2); }
+  .notice { display: flex; gap: 10px; align-items: center; background: var(--white); border-radius: 14px; padding: 10px 14px; border-left: 3px solid var(--accent); }
+  .notice :global(svg) { width: 18px; height: 18px; color: var(--accent); flex: none; }
+  .notice b { display: block; font-size: .85rem; }
+  .notice small { font-size: .76rem; color: var(--ink-2); }
   .t-mini :global(svg) { color: var(--accent); }
   .serp { margin-top: 32px; background: #1e2529; border-radius: 16px; padding: 18px; display: grid; gap: 10px; max-width: 460px; }
   .serp-q { display: flex; gap: 10px; align-items: center; background: #2a3236; border-radius: 99px; padding: 10px 16px; font-size: .9rem; color: #d7dcde; }
@@ -537,6 +557,7 @@ const schema = [
   .float-chip :global(svg) { width: 18px; height: 18px; color: var(--accent); }
   @keyframes floaty { 50% { transform: translateY(-6px); } }
   .chat, .apps { margin-top: 24px; display: grid; gap: 8px; min-height: 132px; align-content: start; }
+  .chat { min-height: 196px; }
   .bubble { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: .88rem; display: inline-flex; gap: 6px; align-items: center; }
   .bubble :global(svg), .toast :global(svg) { width: 16px; height: 16px; }
   .bubble.q { background: var(--white); border-bottom-left-radius: 4px; justify-self: start; }
@@ -555,8 +576,8 @@ const schema = [
   .t-mini:hover::before { opacity: 1; animation: shine 1.4s var(--ease) forwards; }
   @keyframes shine { to { background-position: -50% 0; } }
   @media (prefers-reduced-motion: reduce) { .tile:hover { transform: none; } .float-chip, .caret { animation: none; } }
-  @media (max-width: 1000px) { .t-find, .t-convince { grid-column: span 12; } .t-relief, .t-career { grid-column: span 6; } .t-mini { grid-column: span 3; } }
-  @media (max-width: 620px) { .t-relief, .t-career { grid-column: span 12; } .t-mini { grid-column: span 6; } }
+  @media (max-width: 1000px) { .t-find, .t-convince { grid-column: span 12; } .t-relief, .t-career { grid-column: span 6; } .t-side { grid-column: span 12; grid-row: auto; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; } .t-cta { grid-column: 1 / -1; min-height: 120px; } }
+  @media (max-width: 620px) { .t-relief, .t-career { grid-column: span 12; } .t-side { grid-template-columns: 1fr; } }
 
   /* ACCORDION GRID */
   .services { background: var(--white); }

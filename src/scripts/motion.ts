@@ -170,13 +170,15 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     // Kachel „Entlasten“: Frage → Antwort → Termin
     const chat = document.querySelector<HTMLElement>('[data-chat]');
     if (chat) {
-      const [qb, ab, toast] = Array.from(chat.children) as HTMLElement[];
+      const [qb, ab, toast, notice] = Array.from(chat.children) as HTMLElement[];
+      const all = [qb, ab, toast, notice];
       const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.8, paused: true });
-      tl.set([qb, ab, toast], { autoAlpha: 0, y: 14, scale: .96 })
+      tl.set(all, { autoAlpha: 0, y: 14, scale: .96 })
         .to(qb, { autoAlpha: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(2)' }, .3)
         .to(ab, { autoAlpha: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(2)' }, '+=.7')
         .to(toast, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2.2)' }, '+=.6')
-        .to([qb, ab, toast], { autoAlpha: 0, y: -8, duration: .4, stagger: .05 }, '+=2.4');
+        .to(notice, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2)' }, '+=.7')
+        .to(all, { autoAlpha: 0, y: -8, duration: .4, stagger: .05 }, '+=2.6');
       ScrollTrigger.create({ trigger: chat, start: 'top 90%', end: 'bottom top', onToggle: (st) => st.isActive ? tl.play() : tl.pause() });
     }
 
