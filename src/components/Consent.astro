@@ -10,7 +10,7 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || '';
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
   window.__dmwLoadGtm = function () {
     if (!gtmId || window.__dmwGtm) return; window.__dmwGtm = true;
-    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); gtag('js', new Date());
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
     document.head.appendChild(s);
   };
