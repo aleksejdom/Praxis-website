@@ -23,3 +23,18 @@ for (const [name, url] of Object.entries(list)) {
   }
 }
 console.log(`[images] ${ok}/${Object.keys(list).length} bereit`);
+
+// Referenz-Videos unverändert übernehmen (public/vid/)
+const vids = JSON.parse(await fs.readFile(new URL('./videos.json', import.meta.url), 'utf8'));
+const vout = path.resolve('public/vid');
+await fs.mkdir(vout, { recursive: true });
+for (const [name, url] of Object.entries(vids)) {
+  const target = path.join(vout, `${name}.mp4`);
+  try { await fs.access(target); continue; } catch {}
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    await fs.writeFile(target, Buffer.from(await res.arrayBuffer()));
+    console.log('[videos]', name, 'ok');
+  } catch (e) { console.warn('[videos]', name, 'fehlgeschlagen:', e.message); }
+}

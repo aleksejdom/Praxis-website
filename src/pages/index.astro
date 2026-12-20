@@ -46,10 +46,10 @@ const faqs = [
 ];
 
 const projects = [
-  { img: IMG.cityplaza, name: 'Radiologie im CityPlaza', place: 'Stuttgart', text: 'Eigene Seite je Untersuchung mit FAQ, Online-Termin, Bildportal und virtuellem Rundgang.', tags: ['Relaunch', 'WordPress-Theme'], href: 'https://domowets.de/referenzen/radiologie-cityplaza/', big: true },
-  { img: IMG.omary, name: 'Haut + Venen Praxis Dr. med. Tariq Omary', place: 'München-Schwabing', text: 'Ruhiger Auftritt mit Doctolib-Termin und digitalem Hautkrebs-Screening im Fokus.', tags: ['Relaunch', 'Block-Theme'], href: 'https://domowets.de/referenzen/dr-omary/' },
-  { img: IMG.vaihingen, name: 'Praxis Vaihingen', place: 'Stuttgart-Vaihingen', text: 'Gemeinschaftspraxis mit zwei Fachrichtungen: eigene Landingpages, Silo-Struktur und SEO.', tags: ['SEO', 'Konzept', 'Block-Theme'], href: 'https://domowets.de/referenzen/praxis-vaihingen/' },
-  { img: IMG.meydanci, name: 'Mert Meydanci', place: 'Ernährungswissenschaft', text: 'Das Meydanci-System als Geschichte erzählt – mit Scroll-Sequenz, Monatsplaner und drei Sprachen.', tags: ['Neue Website', 'DE · EN · TR'], href: 'https://meydanci-ernaehrung.de/', big: true },
+  { img: IMG.cityplaza, video: '/vid/cityplaza.mp4', name: 'Radiologie im CityPlaza', place: 'Stuttgart', text: 'Eigene Seite je Untersuchung mit FAQ, Online-Termin, Bildportal und virtuellem Rundgang.', tags: ['Relaunch', 'WordPress-Theme'], href: 'https://domowets.de/referenzen/radiologie-cityplaza/', big: true },
+  { img: IMG.omary, video: '/vid/omary.mp4', name: 'Haut + Venen Praxis Dr. med. Tariq Omary', place: 'München-Schwabing', text: 'Ruhiger Auftritt mit Doctolib-Termin und digitalem Hautkrebs-Screening im Fokus.', tags: ['Relaunch', 'Block-Theme'], href: 'https://domowets.de/referenzen/dr-omary/' },
+  { img: IMG.vaihingen, video: '/vid/vaihingen.mp4', name: 'Praxis Vaihingen', place: 'Stuttgart-Vaihingen', text: 'Gemeinschaftspraxis mit zwei Fachrichtungen: eigene Landingpages, Silo-Struktur und SEO.', tags: ['SEO', 'Konzept', 'Block-Theme'], href: 'https://domowets.de/referenzen/praxis-vaihingen/' },
+  { img: IMG.meydanci, video: '/vid/meydanci.mp4', name: 'Mert Meydanci', place: 'Ernährungswissenschaft', text: 'Das Meydanci-System als Geschichte erzählt – mit Scroll-Sequenz, Monatsplaner und drei Sprachen.', tags: ['Neue Website', 'DE · EN · TR'], href: 'https://meydanci-ernaehrung.de/', big: true },
 ];
 
 const schema = [
@@ -376,18 +376,23 @@ const schema = [
       <p class="eyebrow"><span class="num">10</span> Projekte</p>
       <h2 id="projects-title" data-split>Ausgewählte Praxis&shy;websites.</h2>
       <p class="lead">Ein Auszug aus aktuellen Projekten – jeweils mit eigenem Design und eigenem WordPress-Block-Theme, ohne Baukasten.</p>
-      <div class="proj-grid">
+      <div class="rstack" data-stack>
         {projects.map((p, i) => (
-          <figure class={`proj ${p.big ? 'big' : ''} p${i}`}>
-            <a class="proj-link" href={p.href} target="_blank" rel="noopener" aria-label={`Projekt ansehen: ${p.name}`}>
-              <div class="proj-img" data-proj-frame><div class="proj-media" data-proj-media><img src={p.img} alt={`Startseite der Website ${p.name}, ${p.place}`} loading="lazy" width="1600" height="900" crossorigin="anonymous" data-proj-img /></div></div>
-            </a>
-            <figcaption data-proj-cap>
-              <span class="proj-cat">{p.name}<small>{p.place}</small></span>
-              <span class="tags">{p.tags.map((t) => <span>{t}</span>)}</span>
-              <span class="proj-text">{p.text}</span>
-            </figcaption>
-          </figure>
+          <article class="rstack-card" style={`--i:${i}`} data-rstack-card>
+            <div class="rstack-inner" data-rstack-inner>
+              <a class="rstack-media" href={p.href} target="_blank" rel="noopener" aria-label={`Projekt ansehen: ${p.name}`}>
+                <video muted loop playsinline preload="none" poster={p.img} data-src={p.video} aria-hidden="true"></video>
+              </a>
+              <div class="rstack-info">
+                <p class="rstack-num">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</p>
+                <h3>{p.name}</h3>
+                <p class="rstack-place">{p.place}</p>
+                <p class="rstack-text">{p.text}</p>
+                <span class="tags">{p.tags.map((t) => <span>{t}</span>)}</span>
+                <a class="rstack-link" href={p.href} target="_blank" rel="noopener">Projekt ansehen <Icon name="arrow" /></a>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
     </div>
@@ -712,31 +717,27 @@ const schema = [
   @media (max-width: 800px) { .tech-grid, .care-grid { grid-template-columns: 1fr; } }
 
   /* PROJECTS */
-  .proj-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 64px 24px; margin-top: 64px; }
-  .proj { margin: 0; }
-  .proj-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/10; background: var(--sand); }
-  .proj-link { display: block; color: inherit; }
-  .proj-img { position: relative; cursor: none; }
-  .proj-media { position: absolute; inset: -9% 0; }
-  .proj-media img, .proj-media :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .proj-media :global(canvas) { opacity: 0; transition: opacity .4s; }
-  .proj-media.gl :global(canvas) { opacity: 1; }
-  .proj-media.gl img { visibility: hidden; }
-  .proj-cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); background: rgba(255,255,255,.15); backdrop-filter: blur(2px); pointer-events: none; transform: scale(0); z-index: 3; }
-  @media (hover: none), (pointer: coarse) { .proj-img { cursor: auto; } }
-  @media (prefers-reduced-motion: reduce) { .proj-img { cursor: auto; } }
-  .p0 { grid-column: 1 / span 7; }
-  .p1 { grid-column: 8 / span 5; margin-top: 200px; }
-  .p2 { grid-column: 1 / span 5; margin-top: -40px; }
-  .p3 { grid-column: 6 / span 7; margin-top: 160px; }
-  figcaption { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
-  .proj-cat { font-family: var(--serif); font-size: 1.3rem; display: grid; gap: 2px; line-height: 1.25; }
-  .proj-cat small { font-family: var(--sans); font-size: .82rem; color: var(--ink-2); }
-  .proj-text { flex-basis: 100%; color: var(--ink-2); font-size: .95rem; line-height: 1.55; max-width: 52ch; }
-  .proj-media img { object-position: top center; }
+  .rstack { position: relative; margin-top: 64px; }
+  .rstack-card { position: sticky; top: calc(13vh + var(--i) * 22px); margin-bottom: 45vh; transform-origin: 50% 0%; will-change: transform; }
+  .rstack-card:last-child { margin-bottom: 8vh; }
+  .rstack-inner { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; padding: clamp(12px, 1.4vw, 18px); padding-right: clamp(20px, 3vw, 44px); background: var(--white); border: 1px solid var(--line); border-radius: 30px; box-shadow: 0 40px 80px -50px rgba(20,24,27,.45); transform-origin: 50% 100%; }
+  .rstack-media { display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--sand); }
+  .rstack-media video { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .rstack-num { font-size: .78rem; letter-spacing: .14em; color: var(--accent); margin: 0 0 14px; }
+  .rstack-info h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.15; margin: 0; }
+  .rstack-place { color: var(--ink-2); font-size: .9rem; margin: 6px 0 16px; }
+  .rstack-text { color: var(--ink-2); line-height: 1.6; margin: 0 0 18px; }
+  .rstack-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .rstack-link :global(svg) { width: 16px; height: 16px; transition: transform .3s; }
+  .rstack-link:hover :global(svg) { transform: translate(3px, -3px); }
+  @media (max-width: 900px) {
+    .rstack-card { top: calc(76px + var(--i) * 14px); margin-bottom: 30vh; }
+    .rstack-inner { grid-template-columns: 1fr; padding: 12px 12px 22px; gap: 18px; }
+    .rstack-info { padding: 0 8px; }
+    .rstack-text { display: none; }
+  }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
   .tags span { font-size: .8rem; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; }
-  @media (max-width: 800px) { .proj-grid { gap: 40px; grid-template-columns: 1fr; } .p0, .p1, .p2, .p3 { grid-column: 1 / -1; margin-top: 0; } }
 
   /* STACK */
   .stack { background: var(--white); }

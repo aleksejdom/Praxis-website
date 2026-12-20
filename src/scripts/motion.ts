@@ -298,19 +298,20 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     }
 
 
-    // Projekte: Reveal beim Scrollen + Parallax
-    $$('[data-proj-frame]').forEach((frame) => {
-      const media = frame.querySelector('[data-proj-media]');
-      const cap = frame.parentElement?.querySelector('[data-proj-cap]');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: frame, start: 'top 85%', end: 'bottom 8%', toggleActions: TA } });
-      tl.fromTo(frame, { clipPath: 'inset(100% 0% 0% 0% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.inOut' })
-        .fromTo(media, { scale: 1.35 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, '<.1');
-      if (cap) tl.from(cap.children, { autoAlpha: 0, y: 20, duration: .8, stagger: .1, ease: 'power3.out' }, '-=1.2');
-      gsap.fromTo(media, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
+    // Referenzen: Stapelkarten – wachsen beim Reinscrollen auf volle Größe, dann sticky
+    const cards = $$<HTMLElement>('[data-stack-card]');
+    cards.forEach((card, i) => {
+      const inner = card.querySelector<HTMLElement>('[data-stack-inner]')!;
+      const stickyTop = () => parseFloat(getComputedStyle(card).top) || 0;
+      gsap.fromTo(inner, { scale: .82, y: 60 }, { scale: 1, y: 0, ease: 'none', immediateRender: true,
+        scrollTrigger: { trigger: card, start: 'top bottom', end: () => `top ${stickyTop()}px`, scrub: .5, invalidateOnRefresh: true } });
+      const next = cards[i + 1];
+      if (next) {
+        const nextTop = () => parseFloat(getComputedStyle(next).top) || 0;
+        gsap.fromTo(card, { scale: 1, filter: 'brightness(1)' }, { scale: .93, filter: 'brightness(.94)', ease: 'none', immediateRender: false,
+          scrollTrigger: { trigger: next, start: 'top bottom', end: () => `top ${nextTop()}px`, scrub: .5, invalidateOnRefresh: true } });
+      }
     });
-
-    // Projekte: WebGL-Shader beim Mouse-over (Linse + leichter Farbversatz)
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) initProjectShaders();
 
     // Ablauf: Fortschrittslinie
     const prog = document.querySelector('[data-progress]');
@@ -318,92 +319,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   });
 });
 
-/* ---------- WebGL-Shader für Projektbilder ---------- */
-function initProjectShaders() {
-  const VS = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; v.y = 1. - v.y; gl_Position = vec4(p, 0., 1.); }`;
-  const FS = `precision mediump float;
-    varying vec2 v; uniform sampler2D t; uniform vec2 m; uniform float h; uniform float time; uniform vec2 cover;
-    void main(){
-      vec2 uv = (v - .5) * cover + .5;
-      vec2 d = v - m;
-      float dist = length(d * vec2(1.4, 1.));
-      float lens = h * smoothstep(.45, .0, dist);
-      uv -= d * lens * .18;
-      uv += vec2(sin(v.y * 12. + time * 1.6), cos(v.x * 10. + time * 1.3)) * .004 * h;
-      float shift = .006 * lens + .002 * h;
-      vec4 c = texture2D(t, uv);
-      c.r = texture2D(t, uv + vec2(shift, 0.)).r;
-      c.b = texture2D(t, uv - vec2(shift, 0.)).b;
-      c.rgb += lens * .06;
-      gl_FragColor = c;
-    }`;
-  $$<HTMLElement>('[data-proj-frame]').forEach((frame) => {
-    const media = frame.querySelector<HTMLElement>('[data-proj-media]')!;
-    const img = media.querySelector<HTMLImageElement>('img')!;
-    const canvas = document.createElement('canvas');
-    canvas.setAttribute('aria-hidden', 'true');
-    media.appendChild(canvas);
-    const gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: true });
-    if (!gl) { canvas.remove(); return; }
-    const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.remove(); return; }
-    gl.useProgram(prog);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = (n: string) => gl.getUniformLocation(prog, n);
-    const uM = U('m'), uH = U('h'), uT = U('time'), uC = U('cover');
-    const tex = gl.createTexture();
-    let ready = false;
-    const state = { mx: .5, my: .5, tx: .5, ty: .5, h: 0, th: 0 };
-    const size = () => {
-      const r = media.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      if (img.naturalWidth) {
-        const ca = r.width / r.height, ia = img.naturalWidth / img.naturalHeight;
-        gl.uniform2f(uC, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
-      }
-    };
-    const upload = () => {
-      try {
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        ready = true; size(); draw(0); media.classList.add('gl');
-      } catch { canvas.remove(); }
-    };
-    let raf = 0;
-    const draw = (t: number) => {
-      state.mx += (state.tx - state.mx) * .1; state.my += (state.ty - state.my) * .1; state.h += (state.th - state.h) * .08;
-      gl.uniform2f(uM, state.mx, state.my); gl.uniform1f(uH, state.h); gl.uniform1f(uT, t / 1000);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-    const loop = (t: number) => {
-      draw(t);
-      if (state.th > 0 || state.h > .002) raf = requestAnimationFrame(loop); else { raf = 0; state.h = 0; draw(t); }
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    if (img.complete && img.naturalWidth) upload(); else img.addEventListener('load', upload, { once: true });
-    new ResizeObserver(() => { if (ready) { size(); draw(performance.now()); } }).observe(media);
-
-    // Eigener Cursor-Ring
-    const cursor = document.createElement('span'); cursor.className = 'proj-cursor'; cursor.setAttribute('aria-hidden', 'true');
-    frame.appendChild(cursor);
-    frame.addEventListener('pointerenter', () => { state.th = 1; kick(); gsap.to(cursor, { scale: 1, duration: .4, ease: 'back.out(2)' }); });
-    frame.addEventListener('pointerleave', () => { state.th = 0; state.tx = .5; state.ty = .5; kick(); gsap.to(cursor, { scale: 0, duration: .3 }); });
-    frame.addEventListener('pointermove', (e) => {
-      const r = media.getBoundingClientRect(); const f = frame.getBoundingClientRect();
-      state.tx = (e.clientX - r.left) / r.width; state.ty = (e.clientY - r.top) / r.height;
-      gsap.to(cursor, { x: e.clientX - f.left, y: e.clientY - f.top, duration: .35, ease: 'power3.out' });
-      kick();
-    });
-  });
-}
 
 // Scroll-Positionen neu berechnen, sobald Bilder/Schriften nachladen (verhindert falsche Trigger-Punkte)
 {
@@ -412,4 +327,17 @@ function initProjectShaders() {
   document.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', refresh, { once: true }); });
   document.fonts?.ready.then(refresh);
   window.addEventListener('load', refresh);
+}
+
+// Referenz-Videos: erst laden/abspielen, wenn sichtbar
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) {
+      if (!v.src && v.dataset.src) { v.src = v.dataset.src; }
+      if (!reduce) v.play().catch(() => {});
+    } else v.pause();
+  }), { threshold: .25 });
+  document.querySelectorAll<HTMLVideoElement>('[data-stack] video').forEach((v) => io.observe(v));
 }
