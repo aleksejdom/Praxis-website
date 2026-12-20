@@ -70,7 +70,7 @@ const schema = [
         <p class="lead" data-stagger>Sie bringt die richtigen Patienten, entlastet Ihr Telefon und findet neue MFAs. Texte, Fotos, Technik und Pflege aus einer Hand.</p>
         <div class="btn-row" data-reveal>
           <Button href="#angebot">Angebot in 1 Minute</Button>
-          <Button variant="ghost" attrs={{ 'data-open-contact': '' }} href="#kontakt">Direkt anschreiben</Button>
+          <Button variant="ghost" href={`mailto:${SITE.email}?subject=Anfrage%20Praxiswebsite`}>Direkt anschreiben</Button>
         </div>
       </div>
       <ul class="hero-trust" data-reveal>
@@ -370,7 +370,7 @@ const schema = [
         <div class="final-alt">
           <p>Lieber direkt sprechen?</p>
           <a href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
-          <a href="#kontakt" data-open-contact><Icon name="chat" /> Direkt anschreiben</a>
+          <a href={`mailto:${SITE.email}?subject=Anfrage%20Praxiswebsite`}><Icon name="chat" /> {SITE.email}</a>
         </div>
       </div>
       <Configurator />

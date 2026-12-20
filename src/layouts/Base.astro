@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import ContactDialog from '../components/ContactDialog.astro';
 import { SITE, FACTS } from '../config/site';
 interface Props { title: string; description: string; schema?: object[] }
 const { title, description, schema = [] } = Astro.props;
@@ -92,10 +91,8 @@ const org = {
 
   <nav class="mobile-cta" aria-label="Schnellkontakt" data-mobile-cta>
     <a href="/#angebot">Angebot in 1 Min.</a>
-    <a href="#kontakt" data-open-contact>Direkt anschreiben</a>
+    <a href={`mailto:${SITE.email}?subject=Anfrage%20Praxiswebsite`}>Direkt anschreiben</a>
   </nav>
-
-  <ContactDialog />
 
   <script>
     import '../scripts/motion.ts';

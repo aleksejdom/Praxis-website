@@ -36,26 +36,6 @@ if (acc) {
   });
 }
 
-/* ---------- Kontakt-Dialog ---------- */
-const dialog = document.getElementById('kontakt') as HTMLDialogElement | null;
-$$('[data-open-contact]').forEach((el) => el.addEventListener('click', (e) => {
-  if (!dialog?.showModal) return;
-  e.preventDefault();
-  dialog.showModal();
-}));
-dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-
-const cform = document.querySelector<HTMLFormElement>('[data-contact-form]');
-cform?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const status = cform.querySelector('.status')!;
-  if (!cform.checkValidity()) { status.textContent = 'Bitte Name, Kontakt und Einwilligung angeben.'; return; }
-  status.textContent = 'Wird gesendet …';
-  const res = await fetch('/api/kontakt', { method: 'POST', body: new FormData(cform) }).catch(() => null);
-  status.textContent = res?.ok ? 'Danke! Ich melde mich am selben Werktag.' : 'Das hat nicht geklappt. Bitte rufen Sie kurz an oder schreiben Sie per WhatsApp.';
-  if (res?.ok) cform.reset();
-});
-
 /* ---------- Konfigurator (Schritt für Schritt) ---------- */
 const cfg = document.querySelector<HTMLFormElement>('[data-cfg]');
 if (cfg) {
