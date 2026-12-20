@@ -46,6 +46,35 @@ if (acc) {
   });
 }
 
+
+/* ---------- Öffnungszeiten-Simulation (Beispielpraxis) ---------- */
+const hoursEl = document.querySelector<HTMLElement>('[data-hours]');
+if (hoursEl) {
+  // Beispiel-Öffnungszeiten: [Tag]: [[von, bis], ...] in Minuten
+  const H: Record<number, [number, number][]> = {
+    1: [[480, 720], [840, 1080]], 2: [[480, 720], [840, 1080]], 3: [[480, 720]], 4: [[480, 720], [840, 1080]], 5: [[480, 720]], 6: [], 0: [],
+  };
+  const fmt = (m: number) => `${Math.floor(m / 60)}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} Uhr`;
+  const parts = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const map: Record<string, number> = { So: 0, Mo: 1, Di: 2, Mi: 3, Do: 4, Fr: 5, Sa: 6 };
+  const wd = map[(parts.find((p) => p.type === 'weekday')?.value || 'Mo').replace('.', '')] ?? 1;
+  const now = Number(parts.find((p) => p.type === 'hour')?.value) * 60 + Number(parts.find((p) => p.type === 'minute')?.value);
+  hoursEl.querySelector(`[data-d="${wd}"]`)?.classList.add('today');
+  const slot = H[wd].find(([a, b]) => now >= a && now < b);
+  const text = hoursEl.querySelector('[data-hours-text]')!;
+  if (slot) text.textContent = `Heute geöffnet · bis ${fmt(slot[1])}`;
+  else {
+    hoursEl.classList.add('closed');
+    const later = H[wd].find(([a]) => a > now);
+    if (later) text.textContent = `Gerade geschlossen · ab ${fmt(later[0])} wieder da`;
+    else {
+      let d = (wd + 1) % 7, n = 1; while (!H[d].length && n < 7) { d = (d + 1) % 7; n++; }
+      const names = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+      text.textContent = `Heute geschlossen · ${n === 1 ? 'morgen' : names[d]} ab ${fmt(H[d][0][0])}`;
+    }
+  }
+}
+
 /* ---------- Konfigurator (Schritt für Schritt) ---------- */
 const cfg = document.querySelector<HTMLFormElement>('[data-cfg]');
 if (cfg) {
@@ -172,13 +201,15 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     // Kachel „Entlasten“: Frage → Antwort → Termin
     const chat = document.querySelector<HTMLElement>('[data-chat]');
     if (chat) {
-      const [qb, ab, toast, notice] = Array.from(chat.children) as HTMLElement[];
-      const all = [qb, ab, toast, notice];
+      const [qb, ab, hrs, toast, notice] = Array.from(chat.children) as HTMLElement[];
+      const all = [qb, ab, hrs, toast, notice];
       const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.8, paused: true });
       tl.set(all, { autoAlpha: 0, y: 14, scale: .96 })
         .to(qb, { autoAlpha: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(2)' }, .3)
         .to(ab, { autoAlpha: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(2)' }, '+=.7')
-        .to(toast, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2.2)' }, '+=.6')
+        .to(hrs, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2)' }, '+=.5')
+        .from(hrs.querySelectorAll('.h-days span'), { y: 8, autoAlpha: 0, duration: .3, stagger: .05 }, '<.1')
+        .to(toast, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2.2)' }, '+=.9')
         .to(notice, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2)' }, '+=.7')
         .to(all, { autoAlpha: 0, y: -8, duration: .4, stagger: .05 }, '+=2.6');
       ScrollTrigger.create({ trigger: chat, start: 'top 90%', end: 'bottom top', onToggle: (st) => st.isActive ? tl.play() : tl.pause() });
