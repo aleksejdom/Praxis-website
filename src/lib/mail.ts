@@ -18,8 +18,10 @@ export async function sendMail(opts: { to: string; subject: string; text: string
   const t = nodemailer.createTransport({
     host, port: Number(env('SMTP_PORT') || 587), secure: Number(env('SMTP_PORT')) === 465,
     auth: { user: env('SMTP_USER'), pass: env('SMTP_PASS') },
+    connectionTimeout: 15000, greetingTimeout: 15000, socketTimeout: 20000,
   });
-  await t.sendMail({ from: env('MAIL_FROM') || env('SMTP_USER'), ...opts });
+  const info = await t.sendMail({ from: env('MAIL_FROM') || env('SMTP_USER'), ...opts });
+  console.log('[mail] gesendet an', opts.to, info.response);
   return true;
 }
 

@@ -29,12 +29,12 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const id = await store('anfragen', { status: 'neu', createdAt: new Date().toISOString(), praxis, name, email, plz, url, need, size, extras, care, quote });
 
   const lines = quote.lines.map((l) => `- ${l.label}: ${eur(l.amount)}`).join('\n');
-  await sendMail({
+  void sendMail({
     to: owner(), replyTo: email,
     subject: `Neue Angebotsanfrage: ${praxis} (${eur(quote.once)})`,
     text: `Anfrage ${id}\n\nPraxis: ${praxis}\nName: ${name}\nE-Mail: ${email}\nPLZ: ${plz || '–'}\nWebsite: ${url || '–'}\n\nKalkulation (netto):\n${lines}\nEinmalig: ${eur(quote.once)}\n${quote.monthly ? `Monatlich: ${eur(quote.monthly)} (${LABELS.care[care]}${extras.includes('sea') || extras.includes('recruiting') ? ' + Kampagnenbetreuung, zzgl. Werbebudget' : ''})` : 'Ohne laufende Kosten'}\n${quote.travelNote ?? ''}\n\nBitte prüfen und Angebot freigeben.`,
   }).catch((e) => console.error('[mail owner]', e));
-  await sendMail({
+  void sendMail({
     to: email,
     subject: `Ihre Anfrage bei ${SITE.brand}`,
     text: `Guten Tag ${name},\n\nvielen Dank für Ihre Anfrage für ${praxis}. Ich prüfe Ihre Angaben persönlich und sende Ihnen Ihr Angebot innerhalb von 24 Stunden.\n\nViele Grüße\n${SITE.person}\n${SITE.brand}`,
