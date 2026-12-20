@@ -10,8 +10,8 @@ export const SITE = {
   whatsapp: 'https://wa.me/4915906372543',
   email: 'mail@dmw-d.de',
   // Impressum – BITTE AUSFÜLLEN (ladungsfähige Anschrift ist Pflicht)
-  street: '[Straße Hausnummer]',
-  zip: '[PLZ]',
+  street: 'Arnoldstr. 16',
+  zip: '70378',
   vatId: '', // USt-IdNr., falls vorhanden – sonst leer lassen
   smallBusiness: false, // true = Kleinunternehmer nach § 19 UStG
   sameAs: ['https://www.ad-d.info', 'https://domowets.de'],
