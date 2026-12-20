@@ -21,28 +21,28 @@ const services = [
     text: 'Recruiting über die Website verbindet eine Karriereseite, Stellenanzeigen mit Google-for-Jobs-Markup und Kampagnen auf Google, Instagram oder Facebook. Bewerberinnen und Bewerber schicken ihre Bewerbung in rund zwei Minuten vom Smartphone, ganz ohne Anschreiben.' },
   { id: 'technik', icon: 'server', title: 'Technik & Hosting', img: IMG.technik,
     text: 'Ihre Website läuft entweder auf Astro, einer modernen und sehr schnellen Technik ohne angreifbare Plugins, oder auf WordPress mit einem eigenen Theme ohne Abhängigkeit von Drittanbieter-Plugins. Gehostet wird auf Servern von Hetzner in Deutschland.' },
-  { id: 'pflege', icon: 'shield', title: 'Pflege & Support', img: IMG.pflege,
-    text: 'Nach dem Go-live kümmert sich die Pflege um Updates, Backups, Sicherheit und kleine Änderungen. Bei Fragen gibt es einen festen Ansprechpartner mit Antwort am selben Werktag. Die Pflege ist monatlich kündbar.' },
+  { id: 'pflege', icon: 'shield', title: 'Wartungsvertrag & Support', img: IMG.pflege,
+    text: 'Nach dem Go-live kümmert sich ein Wartungsvertrag um Updates, Backups, Sicherheit und kleine Änderungen wie Urlaubshinweise. Bei Fragen gibt es einen festen Ansprechpartner mit Antwort am selben Werktag. Jeder Wartungsvertrag ist monatlich kündbar.' },
 ];
 
 const steps = [
   { t: 'Erstgespräch', d: 'In 30 Minuten klären wir Ziele, Umfang und Zeitplan. Danach erhalten Sie ein Festpreis-Angebot.', time: '30 Min.' },
   { t: 'Interview statt Textarbeit', d: 'Sie erzählen, ich schreibe. Aus rund einer Stunde Gespräch entstehen alle Texte Ihrer Website.', time: 'ca. 1 Std.' },
   { t: 'Design & Shooting', d: 'Sie sehen das Design früh als klickbaren Entwurf. Das Fotoshooting findet an einem Termin in Ihrer Praxis statt.', time: '2–4 Wochen' },
-  { t: 'Go-live & Pflege', d: 'Die Website geht online, Google-Profil und Weiterleitungen werden eingerichtet. Danach übernimmt die Pflege.', time: 'laufend' },
+  { t: 'Go-live & Wartung', d: 'Die Website geht online, Google-Profil und Weiterleitungen werden eingerichtet. Danach übernimmt auf Wunsch ein Wartungsvertrag.', time: 'laufend' },
 ];
 
 const faqs = [
-  { q: 'Was kostet eine Praxiswebsite?', a: 'Eine individuelle Praxiswebsite kostet bei ' + SITE.brand + ' für eine Einzelpraxis ab 1.200 € netto, für eine Gemeinschaftspraxis ab 4.400 € und für ein MVZ ab 6.500 €. Texte, Fotoshooting und Pflege kommen je nach Wunsch dazu. Ein persönliches Angebot erhalten Sie über den Konfigurator innerhalb von 24 Stunden.' },
+  { q: 'Was kostet eine Praxiswebsite?', a: 'Eine individuelle Praxiswebsite kostet bei ' + SITE.brand + ' für eine Einzelpraxis ab 1.200 € netto, für eine Gemeinschaftspraxis ab 4.400 € und für ein MVZ ab 6.500 €. Texte, Fotoshooting und ein Wartungsvertrag kommen je nach Wunsch dazu. Ein persönliches Angebot erhalten Sie über den Konfigurator innerhalb von 24 Stunden.' },
   { q: 'Wie lange dauert es, bis die Website online ist?', a: 'Eine Praxiswebsite ist in der Regel 3–6 Wochen nach dem Erstgespräch online. Eine erste Version kann auf Wunsch schon nach etwa 7 Tagen live gehen; Fotos und weitere Seiten werden dann nachgereicht.' },
   { q: 'Muss ich die Texte selbst schreiben?', a: 'Nein. Die Texte entstehen aus einem Interview von rund einer Stunde. Sie liefern das Fachwissen, ' + SITE.brand + ' schreibt und strukturiert die Inhalte, Sie geben sie anschließend frei.' },
   { q: 'Kann ich Online-Terminbuchung wie Doctolib einbinden?', a: 'Ja. Gängige Terminsysteme wie Doctolib lassen sich als Button oder eingebettetes Widget einbinden. Dabei wird auf eine datenschutzfreundliche Einbindung geachtet, die erst nach Zustimmung lädt.' },
   { q: 'Lohnt sich Google Ads für eine Arztpraxis?', a: 'Google Ads lohnt sich für Arztpraxen vor allem bei Leistungen, für die Patientinnen und Patienten aktiv suchen und die gut planbar sind, etwa Implantate, Prophylaxe oder Privatleistungen. ' + SITE.brand + ' richtet dafür Leistungs-Kampagnen mit eigener Landingpage und Conversion-Tracking ein; die Anzeigentexte werden nach Heilmittelwerbegesetz und Berufsordnung formuliert.' },
   { q: 'Wie finde ich über meine Website neue MFAs?', a: 'Neue MFAs findet eine Praxis über eine eigene Karriereseite, Stellenanzeigen mit Google-for-Jobs-Markup und Recruiting-Kampagnen auf Google, Instagram oder Facebook. Entscheidend ist eine kurze Bewerbung vom Smartphone in rund zwei Minuten, ohne Anschreiben.' },
   { q: 'Muss eine Praxiswebsite barrierefrei sein?', a: 'Ob eine Praxiswebsite gesetzlich barrierefrei sein muss, hängt vom Einzelfall ab; das Barrierefreiheitsstärkungsgesetz (BFSG) gilt nur für bestimmte Dienstleistungen. Unabhängig davon setzt ' + SITE.brand + ' jede Website nach WCAG 2.2 Stufe AA um, weil viele Patientinnen und Patienten davon profitieren.' },
-  { q: 'Ist die Website DSGVO-konform?', a: 'Die Website wird auf Servern in Deutschland gehostet, Schriften liegen auf dem eigenen Server und externe Dienste laden erst nach Einwilligung. Für Hosting und Pflege erhalten Sie einen Auftragsverarbeitungsvertrag (AVV).' },
-  { q: 'Gehört mir die Website?', a: 'Ja. Code, Texte, Fotos und Domain gehören Ihrer Praxis. Wenn Sie die Pflege kündigen, erhalten Sie alle Dateien und Zugänge.' },
-  { q: 'Astro oder WordPress – was ist besser für meine Praxis?', a: 'Astro ist sehr schnell und sicher, weil keine Datenbank und keine Plugins angreifbar sind; Änderungen übernimmt die Pflege. WordPress eignet sich, wenn Sie Texte regelmäßig selbst ändern möchten. Beide Varianten kosten gleich viel.' },
+  { q: 'Ist die Website DSGVO-konform?', a: 'Die Website wird auf Servern in Deutschland gehostet, Schriften liegen auf dem eigenen Server und externe Dienste laden erst nach Einwilligung. Für Hosting und Wartung erhalten Sie einen Auftragsverarbeitungsvertrag (AVV).' },
+  { q: 'Gehört mir die Website?', a: 'Ja. Code, Texte, Fotos und Domain gehören Ihrer Praxis. Wenn Sie den Wartungsvertrag kündigen, erhalten Sie alle Dateien und Zugänge.' },
+  { q: 'Astro oder WordPress – was ist besser für meine Praxis?', a: 'Astro ist sehr schnell und sicher, weil keine Datenbank und keine Plugins angreifbar sind; Änderungen übernimmt der Wartungsvertrag. WordPress eignet sich, wenn Sie Texte regelmäßig selbst ändern möchten. Beide Varianten kosten gleich viel.' },
 ];
 
 const projects = [
@@ -59,7 +59,7 @@ const schema = [
 ---
 <Base
   title={`Website für Arztpraxis aus Stuttgart | ${SITE.brand}`}
-  description={`${FACTS.what} Texte, Fotos, SEO, GEO und Pflege aus einer Hand. Persönliches Angebot in 24 Stunden.`}
+  description={`${FACTS.what} Texte, Fotos, SEO, GEO und Wartung aus einer Hand. Persönliches Angebot in 24 Stunden.`}
   schema={schema}
 >
   <!-- 01 HERO · Editorial Image Layout -->
@@ -71,7 +71,7 @@ const schema = [
       <div class="hero-card">
         <p class="eyebrow"><span class="num">01</span> Websites für Arztpraxen, Zahnärzte & MVZ</p>
         <h1 id="hero-title" data-split>Ihre Praxis&shy;website, die <em>mitarbeitet.</em></h1>
-        <p class="lead" data-stagger>Sie bringt die richtigen Patienten, entlastet Ihr Telefon und findet neue MFAs. Texte, Fotos, Technik und Pflege aus einer Hand.</p>
+        <p class="lead" data-stagger>Sie bringt die richtigen Patienten, entlastet Ihr Telefon und findet neue MFAs. Texte, Fotos, Technik und Wartung aus einer Hand.</p>
         <div class="btn-row" data-reveal>
           <Button href="#angebot">Angebot in 1 Minute</Button>
           <Button variant="ghost" href={`mailto:${SITE.email}?subject=Anfrage%20Praxiswebsite`}>Direkt anschreiben</Button>
@@ -80,7 +80,7 @@ const schema = [
       <ul class="hero-trust" data-reveal>
         <li><Icon name="server" /> Hosting in Deutschland</li>
         <li><Icon name="access" /> Barrierefrei nach WCAG 2.2 AA</li>
-        <li><Icon name="clock" /> Pflege monatlich kündbar</li>
+        <li><Icon name="clock" /> Wartung monatlich kündbar</li>
       </ul>
     </div>
   </section>
@@ -331,7 +331,7 @@ const schema = [
         <article class="tech-card" data-reveal>
           <div class="i-badge"><Icon name="code" /></div>
           <h3>Modern mit Astro</h3>
-          <p>Astro erzeugt schlanke, statische Seiten ohne Datenbank. Das macht die Website sehr schnell und kaum angreifbar. Änderungen übernimmt die Pflege.</p>
+          <p>Astro erzeugt schlanke, statische Seiten ohne Datenbank. Das macht die Website sehr schnell und kaum angreifbar. Änderungen übernimmt der Wartungsvertrag.</p>
           <ul class="checks"><li><Icon name="check" />Ladezeit meist unter einer Sekunde</li><li><Icon name="check" />Keine Plugin-Updates nötig</li><li><Icon name="check" />Ideal für SEO und GEO</li></ul>
         </article>
         <article class="tech-card" data-reveal>
@@ -352,9 +352,9 @@ const schema = [
       <p class="lead">Aus Rücksicht auf unsere Kunden zeigen wir Projekte ohne Praxisnamen.</p>
       <div class="proj-grid">
         {projects.map((p, i) => (
-          <figure class={`proj ${p.big ? 'big' : ''} p${i}`} data-reveal>
-            <div class="proj-img"><img src={p.img} alt={`Website-Projekt: ${p.cat} in ${p.place}`} loading="lazy" width="1600" height="1000" data-proj-img /></div>
-            <figcaption>
+          <figure class={`proj ${p.big ? 'big' : ''} p${i}`}>
+            <div class="proj-img" data-proj-frame><div class="proj-media" data-proj-media><img src={p.img} alt={`Website-Projekt: ${p.cat} in ${p.place}`} loading="lazy" width="1600" height="1000" crossorigin="anonymous" data-proj-img /></div></div>
+            <figcaption data-proj-cap>
               <span class="proj-cat">{p.cat} · {p.place}</span>
               <span class="tags">{p.tags.map((t) => <span>{t}</span>)}</span>
             </figcaption>
@@ -373,8 +373,8 @@ const schema = [
         <p class="lead">Kein Koordinieren zwischen Fotograf, Texter, Webdesigner und IT. Ein Ansprechpartner, ein Festpreis.</p>
         <Button href="#angebot">Ihr Angebot in 24 Stunden</Button>
       </div>
-      <ul class="stack-list" data-reveal>
-        {['Individuelles Webdesign für Ihre Praxis', 'Texte aus Ihrem Fachwissen', 'Fotoshooting und Praxisfilm vor Ort', 'Barrierefreiheit nach WCAG 2.2 AA', 'DSGVO-konforme Umsetzung inkl. AVV', 'SEO, GEO und Google-Unternehmensprofil', 'Online-Termine und Karriereseite', 'Hosting auf Servern in Deutschland', 'Pflege, Backups und Updates', 'Ein fester Ansprechpartner'].map((x) => <li><Icon name="check" />{x}</li>)}
+      <ul class="stack-list" data-list>
+        {['Individuelles Webdesign für Ihre Praxis', 'Texte aus Ihrem Fachwissen', 'Fotoshooting und Praxisfilm vor Ort', 'Barrierefreiheit nach WCAG 2.2 AA', 'DSGVO-konforme Umsetzung inkl. AVV', 'SEO, GEO und Google-Unternehmensprofil', 'Online-Termine und Karriereseite', 'Hosting auf Servern in Deutschland', 'Wartungsvertrag mit Backups und Updates', 'Ein fester Ansprechpartner'].map((x) => <li><Icon name="check" />{x}</li>)}
       </ul>
     </div>
   </section>
@@ -384,32 +384,35 @@ const schema = [
     <div class="wrap">
       <p class="eyebrow light"><span class="num">12</span> Ihr Risiko: gering</p>
       <h2 id="g-title" data-split>Sie zahlen die zweite Hälfte erst, wenn Ihre Website online ist.</h2>
-      <div class="g-grid">
-        <div data-reveal><Icon name="clock" /><h3>50 / 50</h3><p>50 % bei Auftrag, 50 % beim Go-live.</p></div>
-        <div data-reveal><Icon name="calendar" /><h3>Monatlich kündbar</h3><p>Die Pflege ist ohne Mindestlaufzeit.</p></div>
-        <div data-reveal><Icon name="key" /><h3>Gehört Ihnen</h3><p>Code, Inhalte und Domain gehören Ihrer Praxis.</p></div>
+      <div class="g-grid" data-g>
+        <div class="g-item"><span class="g-line"></span><Icon name="clock" /><h3>50 / 50</h3><p>50 % bei Auftrag, 50 % beim Go-live.</p></div>
+        <div class="g-item"><span class="g-line"></span><Icon name="calendar" /><h3>Monatlich kündbar</h3><p>Wartungsverträge ohne Mindestlaufzeit.</p></div>
+        <div class="g-item"><span class="g-line"></span><Icon name="shield" /><h3>Festpreis</h3><p>Der Preis im Angebot gilt – ohne Nachverhandeln.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 12 PFLEGE -->
-  <section class="section care" aria-labelledby="care-title">
+  <!-- 13 WARTUNGSVERTRÄGE -->
+  <section class="section care" id="wartung" aria-labelledby="care-title">
     <div class="wrap">
       <div class="head-asym">
-        <p class="eyebrow"><span class="num">13</span> Pflege</p>
-        <h2 id="care-title" data-split>Nach dem Launch geht es erst los.</h2>
+        <p class="eyebrow"><span class="num">13</span> Wartungsverträge</p>
+        <h2 id="care-title" data-split>Wartungsverträge, <em>monatlich kündbar.</em></h2>
+        <p class="lead">Ein Wartungsvertrag hält Ihre Praxiswebsite nach dem Launch sicher, schnell und aktuell. Sie wählen zwischen zwei Paketen und können jeden Monat kündigen.</p>
       </div>
-      <div class="care-grid">
-        <article class="care-card" data-reveal>
+      <div class="care-grid" data-care>
+        <article class="care-card">
+          <p class="care-k">Wartungsvertrag</p>
           <h3>Basis</h3>
           <p class="muted">Für Praxen, deren Inhalte sich selten ändern.</p>
           <ul class="checks"><li><Icon name="check" />Hosting in Deutschland & SSL</li><li><Icon name="check" />Tägliche Backups</li><li><Icon name="check" />Updates & Sicherheits-Monitoring</li><li><Icon name="check" />Monatlich kündbar</li></ul>
         </article>
-        <article class="care-card featured" data-reveal>
+        <article class="care-card featured">
           <p class="badge">Empfohlen</p>
+          <p class="care-k">Wartungsvertrag</p>
           <h3>Rundum</h3>
           <p class="muted">Für Praxen, die sich um nichts kümmern möchten.</p>
-          <ul class="checks"><li><Icon name="check" />Alles aus Basis</li><li><Icon name="check" />1 Stunde Änderungen pro Monat</li><li><Icon name="check" />Antwort am selben Werktag</li><li><Icon name="check" />Kurzer Monatsbericht</li></ul>
+          <ul class="checks"><li><Icon name="check" />Alles aus Basis</li><li><Icon name="check" />1 Stunde Änderungen pro Monat, z. B. Urlaubshinweise</li><li><Icon name="check" />Antwort am selben Werktag</li><li><Icon name="check" />Kurzer Monatsbericht</li><li><Icon name="check" />Monatlich kündbar</li></ul>
         </article>
       </div>
     </div>
@@ -666,7 +669,15 @@ const schema = [
   .proj-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 64px 24px; margin-top: 64px; }
   .proj { margin: 0; }
   .proj-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/11; background: var(--sand); }
-  .proj-img img { width: 100%; height: 118%; object-fit: cover; }
+  .proj-img { position: relative; cursor: none; }
+  .proj-media { position: absolute; inset: -9% 0; }
+  .proj-media img, .proj-media :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .proj-media :global(canvas) { opacity: 0; transition: opacity .4s; }
+  .proj-media.gl :global(canvas) { opacity: 1; }
+  .proj-media.gl img { visibility: hidden; }
+  .proj-cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); background: rgba(255,255,255,.15); backdrop-filter: blur(2px); pointer-events: none; transform: scale(0); z-index: 3; }
+  @media (hover: none), (pointer: coarse) { .proj-img { cursor: auto; } }
+  @media (prefers-reduced-motion: reduce) { .proj-img { cursor: auto; } }
   .p0 { grid-column: 1 / span 7; }
   .p1 { grid-column: 9 / span 4; margin-top: 160px; }
   .p1 .proj-img, .p2 .proj-img { aspect-ratio: 4/5; }
@@ -694,13 +705,17 @@ const schema = [
   .light .num { color: var(--white); }
   .light::after { background: #3f807a; }
   .g-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
-  .g-grid > div { border-top: 1px solid #3f807a; padding-top: 24px; }
+  .g-item { position: relative; padding-top: 24px; }
+  .g-line { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #5fa39b; transform-origin: left; }
   .g-grid :global(svg) { width: 32px; height: 32px; color: #bfe0da; }
   .g-grid h3 { margin: 16px 0 6px; }
   .g-grid p { color: #d5ebe7; margin: 0; }
   @media (max-width: 800px) { .g-grid { grid-template-columns: 1fr; } }
 
   /* CARE */
+  .care-k { margin: 0; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .care-card.featured .care-k { color: #8fd0c6; }
+  .care-card h3 { margin-top: 6px !important; }
   .care-card.featured { background: var(--ink); color: var(--white); border: 0; }
   .care-card.featured .muted { color: #b9c0c4; }
   .care-card.featured :global(.checks svg) { color: #8fd0c6; }

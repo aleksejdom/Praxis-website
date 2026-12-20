@@ -10,7 +10,7 @@
 - Leistungs-Kampagnen bei Google (SEA/Google Ads) je Praxisleistung, HWG-konforme Anzeigentexte
 - Recruiting für MFAs und ZFAs: Karriereseite, Google for Jobs, Recruiting-Kampagnen
 - Barrierefreiheit nach WCAG 2.2 Stufe AA, DSGVO-konforme Umsetzung mit AVV
-- Hosting in Deutschland (Hetzner), Pflege monatlich kündbar
+- Hosting in Deutschland (Hetzner), Wartungsverträge (Basis, Rundum) monatlich kündbar
 
 ## Preise (netto, Stand Dezember 2026)
 - Neue Praxiswebsite: Einzelpraxis ab 1.200 €, Gemeinschaftspraxis ab 4.400 €, MVZ ab 6.500 €

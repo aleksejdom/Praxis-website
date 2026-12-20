@@ -37,7 +37,7 @@ export const LABELS = {
     sea: 'Leistungs-Kampagnen bei Google (SEA) – Einrichtung',
     recruiting: 'Recruiting-Kampagne – Einrichtung',
   },
-  care: { basis: 'Pflege Basis', rundum: 'Pflege Rundum', keine: 'Ohne Pflege' },
+  care: { basis: 'Wartungsvertrag Basis', rundum: 'Wartungsvertrag Rundum', keine: 'Ohne Wartungsvertrag' },
 };
 
 export interface Quote {
