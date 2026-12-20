@@ -3,7 +3,7 @@
 const u = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
 export const IMG = {
   hero: u('1758691462878-6edc3d3da1be', 2000),
-  portrait: u('1621024994326-91782bb4a5ba', 1000),
+  portrait: '/img/aleksej-domowets.webp', // eigenes Foto
   consult: u('1631217868264-e5b90bb7e133'),
   writing: u('1758691461990-03b49d969495'),
   camera: u('1552168324-d612d77725e3', 1200),

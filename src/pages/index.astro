@@ -100,13 +100,13 @@ const schema = [
     <div class="wrap split">
       <div class="split-sticky">
         <figure class="portrait">
-          <img src={IMG.portrait} alt={`Porträt von ${SITE.person}`} width="1000" height="1500" loading="lazy" />
+          <img src={IMG.portrait} alt={`${SITE.person} am Arbeitsplatz`} width="836" height="941" loading="lazy" />
           <figcaption><strong>{SITE.person}</strong><span>{SITE.role}, {SITE.city}</span></figcaption>
         </figure>
       </div>
       <div class="split-scroll">
-        <p class="eyebrow"><span class="num">03</span> Warum Praxen</p>
-        <h2 id="story-title" data-split>Ich kenne Praxen <em>von innen.</em></h2>
+        <p class="eyebrow"><span class="num">03</span> Warum bei mir</p>
+        <h2 id="story-title" data-split>Warum Ihre Praxis&shy;website <em>bei mir</em> entwickeln lassen?</h2>
         <div class="story-block" data-reveal>
           <h3>Mehrere Jahre im IT-Systemhaus für Arztpraxen</h3>
           <p>{FACTS.who} Dort habe ich Websites, Kampagnen und Praxis-IT für Arztpraxen, Zahnarztpraxen und MVZ betreut – und täglich gesehen, womit Praxisteams wirklich kämpfen.</p>
@@ -420,7 +420,7 @@ const schema = [
   .split { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
   .split-sticky { position: sticky; top: 110px; }
   .portrait { margin: 0; border-radius: var(--radius); overflow: hidden; position: relative; aspect-ratio: 4/5; }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
   .portrait figcaption { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(246,244,239,.94); border-radius: 16px; padding: 14px 18px; display: grid; }
   .portrait figcaption span { font-size: .88rem; color: var(--ink-2); }
   .story-block { padding: 40px 0; border-top: 1px solid var(--line); }
