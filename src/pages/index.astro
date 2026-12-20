@@ -78,7 +78,7 @@ const schema = [
         </div>
       </div>
       <ul class="hero-trust" data-reveal>
-        <li><Icon name="pen" /> Moderne Praxiswebsite nach Ihrem Wunsch</li>
+        <li><Icon name="pen" /> <span>Moderne Praxiswebsite nach<br />Ihrem Wunsch</span></li>
         <li><Icon name="server" /> Hosting in Deutschland</li>
         <li><Icon name="access" /> Barrierefrei nach WCAG 2.2 AA</li>
         <li><Icon name="shield" /> Pflegeverträge möglich</li>
@@ -493,7 +493,7 @@ const schema = [
   .hero-trust li { display: flex; align-items: center; gap: 12px; }
   .hero-trust :global(svg) { width: 22px; height: 22px; color: var(--accent); }
   @media (max-width: 900px) {
-    .hero { align-items: flex-start; padding-top: 100px; }
+    .hero { align-items: flex-start; padding-top: 100px; min-height: 0; padding-bottom: 30px; }
     .hero-media { position: relative; width: 100%; height: 46vh; border-radius: 0 0 28px 28px; order: -1; }
     .hero { flex-direction: column; }
     .hero-grid { grid-template-columns: 1fr; margin-top: -40px; padding-left: 0; }
@@ -766,6 +766,7 @@ const schema = [
 
   /* FINAL */
   .final { position: relative; padding: clamp(96px, 12vw, 160px) 0; color: var(--white); overflow: hidden; }
+  @media (max-width: 800px) { .final { padding: 60px 0; } }
   .final-media { position: absolute; inset: 0; }
   .final-media img { width: 100%; height: 100%; object-fit: cover; }
   .final-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(14,24,24,.92) 0%, rgba(14,24,24,.78) 45%, rgba(14,24,24,.45) 100%); }

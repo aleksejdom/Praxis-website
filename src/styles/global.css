@@ -44,6 +44,11 @@ em { font-style: italic; color: var(--accent); }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 .section { padding: clamp(88px, 12vw, 168px) 0; position: relative; }
+/* Mobil: einheitlich ~60px zwischen Abschnitten (30px + 30px); farbige Abschnitte innen 60px */
+@media (max-width: 800px) {
+  .section { padding: 30px 0; }
+  .section.services, .section.stack, .section.guarantee { padding: 60px 0; }
+}
 .lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); color: var(--ink-2); line-height: 1.55; }
 .muted { color: var(--ink-2); }
 
