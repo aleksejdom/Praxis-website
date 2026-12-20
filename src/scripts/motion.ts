@@ -255,6 +255,23 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
         .from(grid.querySelectorAll('.badge'), { scale: 0, duration: .5, ease: 'back.out(3)' }, .7);
     });
 
+
+    // CTA-Kachel: filigrane Outline zeichnet sich im Loop
+    const art = document.querySelector<SVGSVGElement>('[data-cta-art]');
+    if (art) {
+      const shapes = Array.from(art.querySelectorAll<SVGGeometryElement>('rect, path, circle'));
+      shapes.forEach((el) => { const l = el.getTotalLength(); gsap.set(el, { strokeDasharray: l, strokeDashoffset: l }); });
+      const base = shapes.filter((e) => !e.classList.contains('hl'));
+      const hl = shapes.filter((e) => e.classList.contains('hl'));
+      const tl = gsap.timeline({ repeat: -1, repeatDelay: .8, paused: true });
+      tl.to(base, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: .06 })
+        .to(hl, { strokeDashoffset: 0, duration: 1, ease: 'power2.out', stagger: .25 })
+        .to(art, { opacity: .35, duration: .6 }, '+=1.6')
+        .add(() => shapes.forEach((el) => gsap.set(el, { strokeDashoffset: el.getTotalLength() })))
+        .set(art, { opacity: 1 });
+      ScrollTrigger.create({ trigger: art, start: 'top 95%', end: 'bottom top', onToggle: (st) => st.isActive ? tl.play() : tl.pause() });
+    }
+
     // Wachstum: Balken füllen sich
     $$('[data-bars]').forEach((el) => gsap.from(el.querySelectorAll('i'), { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'expo.out', stagger: .15,
       scrollTrigger: { trigger: el, start: 'top 90%', end: 'bottom 8%', toggleActions: TA } }));
@@ -263,7 +280,32 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     const hero = document.querySelector('[data-parallax]');
     if (hero) {
       gsap.from(hero, { clipPath: 'inset(0 0 0 100% round 40px)', duration: 1.6, ease: 'expo.inOut' });
-      gsap.to(hero.querySelector('img'), { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to(hero, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      // Loop: langsamer Kamera-Push wie eine Echtzeitaufnahme
+      gsap.fromTo(hero.querySelector('[data-hero-img]'), { scale: 1.02, xPercent: 0 }, { scale: 1.1, xPercent: -2, duration: 18, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    }
+    const fx = document.querySelector<HTMLElement>('[data-hero-fx]');
+    if (fx) {
+      // Wanderndes Tageslicht
+      gsap.to(fx.querySelector('.light'), { xPercent: 60, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      // Abstrakter Ring dreht langsam
+      gsap.to(fx.querySelector('.ring'), { rotate: 360, duration: 60, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+      // Puls-Linie zeichnet sich wiederholt
+      const ecg = fx.querySelector<SVGPathElement>('.ecg path')!;
+      const len = ecg.getTotalLength();
+      gsap.set(ecg, { strokeDasharray: len, strokeDashoffset: len });
+      gsap.timeline({ repeat: -1, repeatDelay: .6 })
+        .to(ecg, { strokeDashoffset: 0, duration: 2.4, ease: 'power2.inOut' })
+        .to(ecg, { strokeDashoffset: -len, duration: 1.6, ease: 'power2.in' }, '+=.8');
+      // Benachrichtigungen im Wechsel
+      const notes = Array.from(fx.querySelectorAll<HTMLElement>('.note'));
+      const nt = gsap.timeline({ repeat: -1, delay: 1.4 });
+      notes.forEach((n) => {
+        nt.fromTo(n, { autoAlpha: 0, y: 24, scale: .94, filter: 'blur(6px)' }, { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: .7, ease: 'back.out(1.8)' })
+          .to(n, { y: -6, duration: 1.8, ease: 'sine.inOut' })
+          .to(n, { autoAlpha: 0, y: -24, filter: 'blur(6px)', duration: .5, ease: 'power2.in' });
+      });
+      ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onToggle: (st) => st.isActive ? nt.play() : nt.pause() });
     }
 
     // Projekte: Reveal beim Scrollen + Parallax

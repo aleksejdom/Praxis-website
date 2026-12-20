@@ -65,7 +65,18 @@ const schema = [
   <!-- 01 HERO · Editorial Image Layout -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media" data-parallax>
-      <img src={IMG.hero} alt="Stethoskop neben einem Laptop mit einer ruhigen, modernen Praxiswebsite" width="2000" height="1125" fetchpriority="high" />
+      <img src={IMG.hero} alt="Stethoskop neben einem Laptop mit einer ruhigen, modernen Praxiswebsite" width="2000" height="1125" fetchpriority="high" data-hero-img />
+      <div class="hero-fx" aria-hidden="true" data-hero-fx>
+        <span class="light"></span>
+        <svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" /><circle cx="100" cy="100" r="70" /></svg>
+        <svg class="ecg" viewBox="0 0 600 80" preserveAspectRatio="none"><path d="M0 40 H170 L190 40 L205 8 L222 72 L238 22 L250 40 H330 L345 40 L355 28 L365 40 H600" /></svg>
+        <div class="notes">
+          <div class="note"><span class="n-ico"><Icon name="calendar" /></span><div><b>Neue Terminanfrage</b><small>Heute · 14:30 Uhr</small></div></div>
+          <div class="note"><span class="n-ico"><Icon name="team" /></span><div><b>Bewerbung eingegangen</b><small>MFA · Vollzeit</small></div></div>
+          <div class="note"><span class="n-ico"><Icon name="search" /></span><div><b>Bei Google gefunden</b><small>„Hautarzt in meiner Nähe“</small></div></div>
+          <div class="note"><span class="n-ico"><Icon name="spark" /></span><div><b>In KI-Antwort genannt</b><small>Empfehlung mit Quelle</small></div></div>
+        </div>
+      </div>
     </div>
     <div class="wrap hero-grid">
       <div class="hero-card">
@@ -78,9 +89,10 @@ const schema = [
         </div>
       </div>
       <ul class="hero-trust" data-reveal>
+        <li><Icon name="pen" /> Moderne Praxiswebsite nach Ihrem Wunsch</li>
         <li><Icon name="server" /> Hosting in Deutschland</li>
         <li><Icon name="access" /> Barrierefrei nach WCAG 2.2 AA</li>
-        <li><Icon name="clock" /> Wartung monatlich kündbar</li>
+        <li><Icon name="shield" /> Pflegeverträge möglich</li>
       </ul>
     </div>
   </section>
@@ -190,6 +202,17 @@ const schema = [
           <article class="tile t-mini" data-tile><Icon name="lock" /><span>Kein Plugin-Chaos</span></article>
           <a class="tile t-cta" href="#angebot" data-tile>
             <span class="cta-k">Angebot in 1 Minute</span>
+            <svg class="cta-art" viewBox="0 0 240 130" aria-hidden="true" data-cta-art>
+              <rect x="1" y="1" width="238" height="128" rx="12" />
+              <path d="M1 22 H239" /><circle cx="14" cy="11.5" r="3" /><circle cx="25" cy="11.5" r="3" /><circle cx="36" cy="11.5" r="3" />
+              <rect x="16" y="36" width="88" height="78" rx="8" />
+              <path d="M16 54 H104 M38 36 V30 M82 36 V30" />
+              <rect x="26" y="64" width="16" height="14" rx="3" /><rect x="52" y="64" width="16" height="14" rx="3" /><rect x="78" y="64" width="16" height="14" rx="3" />
+              <rect x="26" y="88" width="16" height="14" rx="3" /><rect x="52" y="88" width="16" height="14" rx="3" class="hl" /><rect x="78" y="88" width="16" height="14" rx="3" />
+              <path class="hl" d="M55 95 l3.5 3.5 l7 -7" />
+              <path d="M120 44 H222 M120 58 H198 M120 72 H210" />
+              <path class="hl" d="M120 100 H150 L158 100 L165 84 L173 114 L180 92 L186 100 H222" />
+            </svg>
             <span class="cta-t">Jetzt Praxis entlasten</span>
             <span class="cta-ico"><Icon name="arrow" /></span>
           </a>
@@ -234,7 +257,7 @@ const schema = [
     <div class="wrap">
       <div class="head-asym">
         <p class="eyebrow"><span class="num">06</span> Wachstum</p>
-        <h2 id="growth-title" data-split>Mehr Patienten. <em>Mehr Personal.</em></h2>
+        <h2 id="growth-title" data-split>Mehr Patienten.<br /> <em>Mehr Personal.</em></h2>
         <p class="lead">Eine Website allein reicht oft nicht. Mit Leistungs-Kampagnen bei Google und gezieltem Recruiting wird sie zum Werkzeug, das aktiv Anfragen und Bewerbungen bringt.</p>
       </div>
       <div class="growth-grid">
@@ -467,6 +490,19 @@ const schema = [
   .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 48px; overflow: hidden; }
   .hero-media { position: absolute; top: 0; right: 0; width: 64%; height: 88%; border-bottom-left-radius: 40px; overflow: hidden; }
   .hero-media img { width: 100%; height: 115%; object-fit: cover; object-position: 88% 85%; }
+  .hero-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hero-fx .light { position: absolute; inset: -20%; background: linear-gradient(110deg, transparent 35%, rgba(255,244,220,.28) 48%, transparent 60%); mix-blend-mode: soft-light; transform: translateX(-60%); }
+  .hero-fx .ring { position: absolute; width: 38%; right: -10%; top: -14%; fill: none; stroke: rgba(15,93,87,.55); stroke-width: .8; stroke-dasharray: 4 6; }
+  .hero-fx .ring circle + circle { stroke: rgba(255,255,255,.55); stroke-dasharray: none; stroke-width: .6; }
+  .hero-fx .ecg { position: absolute; left: 28%; right: 4%; top: 13%; height: 70px; width: 68%; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(15,93,87,.35)); }
+  .notes { position: absolute; left: 31%; top: 24%; width: min(300px, 40%); height: 80px; }
+  .note { position: absolute; inset: 0 auto auto 0; width: 100%; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: rgba(246,244,239,.86); backdrop-filter: blur(10px); box-shadow: 0 20px 40px -20px rgba(20,24,27,.45); opacity: 0; }
+  .note b { display: block; font-size: .88rem; font-weight: 600; }
+  .note small { font-size: .78rem; color: var(--ink-2); }
+  .n-ico { width: 36px; height: 36px; border-radius: 11px; background: var(--accent); color: var(--white); display: grid; place-items: center; flex: none; }
+  .n-ico :global(svg) { width: 18px; height: 18px; }
+  @media (prefers-reduced-motion: reduce) { .note:first-child { opacity: 1; } }
+  @media (max-width: 900px) { .notes { left: 6%; top: 26%; width: min(280px, 80%); } .hero-fx .ecg { left: 6%; width: 88%; top: 14%; } }
   .hero-grid { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 40px; }
   .hero-card { background: var(--bg); padding: clamp(24px, 3vw, 48px) clamp(0px, 3vw, 48px) 0 0; border-top-right-radius: 40px; }
   .hero h1 { max-width: 12ch; font-size: clamp(2.8rem, 6.2vw, 5.8rem); }
@@ -525,6 +561,8 @@ const schema = [
   .t-mini { display: flex; align-items: center; gap: 14px; padding: 16px 20px; font-weight: 500; font-size: .95rem; }
   .t-cta { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 150px; padding: 26px; background: var(--accent); color: var(--white); border: 0; text-decoration: none; }
   .t-cta::after { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.18), transparent 60%); }
+  .cta-art { width: 100%; max-width: 300px; height: auto; fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; align-self: center; }
+  .cta-art .hl { stroke: #8fd0c6; stroke-width: 1.4; }
   .cta-k { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #bfe0da; }
   .cta-t { font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; letter-spacing: -0.01em; max-width: 12ch; }
   .cta-ico { position: absolute; right: 22px; bottom: 22px; width: 48px; height: 48px; border-radius: 50%; background: var(--white); color: var(--ink); display: grid; place-items: center; transition: transform .5s var(--ease); }
