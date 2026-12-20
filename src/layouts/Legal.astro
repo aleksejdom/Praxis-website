@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; updated?: string }
+const { title, description, updated = 'Dezember 2026' } = Astro.props;
+---
+<Base title={`${title} | DMW – Praxiswebsites`} description={description}>
+  <article class="legal wrap">
+    <p class="eyebrow">Rechtliches</p>
+    <h1>{title}</h1>
+    <p class="legal-meta">Stand: {updated}</p>
+    <slot />
+  </article>
+</Base>
+<style>
+  .legal { max-width: 760px; padding-top: 140px; padding-bottom: 120px; }
+  .legal h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: .2em 0 .2em; }
+  .legal-meta { color: var(--ink-2); margin-bottom: 3em; }
+  .legal :global(h2) { font-size: 1.55rem; margin: 2.2em 0 .6em; }
+  .legal :global(h3) { font-size: 1.15rem; margin: 1.6em 0 .4em; }
+  .legal :global(p), .legal :global(li) { line-height: 1.7; color: var(--ink); }
+  .legal :global(ul), .legal :global(ol) { padding-left: 1.2em; }
+  .legal :global(a) { color: var(--accent); }
+  .legal :global(.todo) { background: #fbe9c6; padding: 0 .25em; border-radius: 4px; }
+</style>

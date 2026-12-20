@@ -1,0 +1,87 @@
+---
+// Consent-Banner + Google Tag Manager mit Consent Mode v2.
+// GTM wird erst nach ausdrücklicher Einwilligung geladen (§ 25 TDDDG).
+const gtmId = import.meta.env.PUBLIC_GTM_ID || '';
+---
+<script is:inline define:vars={{ gtmId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+  window.__dmwLoadGtm = function () {
+    if (!gtmId || window.__dmwGtm) return; window.__dmwGtm = true;
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+    document.head.appendChild(s);
+  };
+  var c = null; try { c = JSON.parse(localStorage.getItem('dmw-consent') || 'null'); } catch (e) {}
+  if (c && c.analytics) { gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: c.marketing ? 'granted' : 'denied', ad_user_data: c.marketing ? 'granted' : 'denied', ad_personalization: c.marketing ? 'granted' : 'denied' }); window.__dmwLoadGtm(); }
+</script>
+
+<div class="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-text" data-consent hidden>
+  <p id="consent-title" class="consent-h">Darf ich messen, wie die Seite genutzt wird?</p>
+  <p id="consent-text" class="consent-t">Mit Ihrer Einwilligung setze ich Google Analytics über den Google Tag Manager ein, um zu verstehen, welche Inhalte hilfreich sind. Dabei können Daten in die USA übertragen werden. Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ im Footer ändern. Mehr in der <a href="/datenschutz#analyse">Datenschutzerklärung</a>.</p>
+  <fieldset class="consent-opts" data-consent-opts hidden>
+    <legend class="sr-only">Kategorien</legend>
+    <label><input type="checkbox" checked disabled /> <span><b>Notwendig</b> – speichert nur Ihre Auswahl</span></label>
+    <label><input type="checkbox" data-c="analytics" /> <span><b>Statistik</b> – Google Analytics 4</span></label>
+    <label><input type="checkbox" data-c="marketing" /> <span><b>Marketing</b> – Google-Ads-Conversion-Messung</span></label>
+  </fieldset>
+  <div class="consent-btns">
+    <button type="button" class="c-btn" data-c-deny>Nur notwendige</button>
+    <button type="button" class="c-btn" data-c-settings>Einstellungen</button>
+    <button type="button" class="c-btn" data-c-save hidden>Auswahl speichern</button>
+    <button type="button" class="c-btn c-primary" data-c-all>Alle akzeptieren</button>
+  </div>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-consent]')!;
+  const opts = box.querySelector<HTMLElement>('[data-consent-opts]')!;
+  const save = box.querySelector<HTMLButtonElement>('[data-c-save]')!;
+  const settings = box.querySelector<HTMLButtonElement>('[data-c-settings]')!;
+  const cb = (k: string) => box.querySelector<HTMLInputElement>(`[data-c="${k}"]`)!;
+  const read = () => { try { return JSON.parse(localStorage.getItem('dmw-consent') || 'null'); } catch { return null; } };
+  const apply = (analytics: boolean, marketing: boolean) => {
+    const v = { analytics, marketing, ts: new Date().toISOString(), v: 1 };
+    try { localStorage.setItem('dmw-consent', JSON.stringify(v)); } catch {}
+    const g = (window as any).gtag;
+    const a = analytics ? 'granted' : 'denied', m = marketing ? 'granted' : 'denied';
+    g?.('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
+    if (analytics || marketing) (window as any).__dmwLoadGtm?.();
+    else if ((window as any).__dmwGtm) location.reload(); // Widerruf: Tags sofort stoppen
+    box.hidden = true;
+  };
+  const open = (detail = false) => {
+    const c = read();
+    cb('analytics').checked = !!c?.analytics; cb('marketing').checked = !!c?.marketing;
+    opts.hidden = !detail; save.hidden = !detail; settings.hidden = detail;
+    box.hidden = false;
+  };
+  box.querySelector('[data-c-deny]')!.addEventListener('click', () => apply(false, false));
+  box.querySelector('[data-c-all]')!.addEventListener('click', () => apply(true, true));
+  settings.addEventListener('click', () => open(true));
+  save.addEventListener('click', () => apply(cb('analytics').checked, cb('marketing').checked));
+  document.querySelectorAll('[data-consent-open]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); open(true); }));
+  if (!read()) open(false);
+</script>
+
+<style>
+  .consent { position: fixed; z-index: 90; left: 20px; bottom: 20px; width: min(440px, calc(100vw - 40px)); padding: 22px 22px 18px; border-radius: 20px; background: var(--white, #fff); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(20,24,27,.45); font-size: .9rem; }
+  .consent[hidden] { display: none; }
+  .consent-h { font-family: var(--serif); font-size: 1.2rem; margin: 0 0 .4em; line-height: 1.25; }
+  .consent-t { color: var(--ink-2); line-height: 1.55; margin: 0 0 14px; }
+  .consent-t a { color: inherit; }
+  .consent-opts { border: 0; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; }
+  .consent-opts[hidden] { display: none; }
+  .consent-opts label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .consent-opts input { accent-color: var(--accent); width: 18px; height: 18px; margin-top: 1px; }
+  .consent-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c-btn { flex: 1 1 auto; font: inherit; font-weight: 600; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+  .c-btn[hidden] { display: none; }
+  .c-btn:hover { background: var(--sand, #e8e1d5); }
+  .c-primary { background: var(--ink); color: var(--bg); }
+  .c-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .c-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 700px) { .consent { left: 10px; right: 10px; bottom: 76px; width: auto; } }
+</style>

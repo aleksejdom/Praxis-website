@@ -1,0 +1,49 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE } from '../config/site';
+---
+<Legal title="Datenschutzerklärung" description="Datenschutzerklärung von DMW – Praxiswebsites: Hosting, Angebotsformular, E-Mail, Google Tag Manager und Google Analytics.">
+  <h2>1. Verantwortlicher</h2>
+  <p>
+    Aleksej Domowets, {SITE.brand}<br />
+    {SITE.street}, {SITE.zip} {SITE.city}<br />
+    E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · Telefon: {SITE.phoneDisplay}
+  </p>
+  <p>Ein Datenschutzbeauftragter ist gesetzlich nicht vorgeschrieben und nicht benannt.</p>
+
+  <h2>2. Überblick</h2>
+  <p>Diese Website verarbeitet so wenige personenbezogene Daten wie möglich. Schriften und Bilder werden vom eigenen Server ausgeliefert, es werden keine Inhalte von Drittanbietern ohne Ihre Einwilligung geladen. Statistik-Werkzeuge von Google kommen nur zum Einsatz, wenn Sie im Cookie-Banner zustimmen.</p>
+
+  <h2>3. Hosting und Server-Logfiles</h2>
+  <p>Die Website wird auf Servern der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, in Deutschland betrieben. Mit Hetzner besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+  <p>Beim Aufruf der Website werden technisch notwendige Daten verarbeitet: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Referrer, Browser und Betriebssystem. Das dient der sicheren und stabilen Auslieferung der Seite. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt im sicheren Betrieb der Website. Logdaten werden nach spätestens 14 Tagen gelöscht, sofern sie nicht zur Aufklärung eines Sicherheitsvorfalls benötigt werden.</p>
+  <p>Die Verbindung ist per TLS verschlüsselt (erkennbar an „https://“).</p>
+
+  <h2>4. Angebotsformular („Angebot in 1 Minute“)</h2>
+  <p>Wenn Sie das Formular nutzen, verarbeite ich Ihre Angaben zur Praxis (Art, Größe, gewünschte Leistungen, Wartungsvertrag), Praxisname, Ihren Namen, Ihre E-Mail-Adresse, optional die PLZ und die bestehende Website. Die Daten werden auf dem Server in Deutschland gespeichert, um Ihnen ein Angebot zu erstellen. Sie erhalten eine Bestätigung per E-Mail.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen auf Ihre Anfrage) sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie jederzeit per E-Mail widerrufen können. Kommt kein Vertrag zustande, lösche ich die Anfrage spätestens 12 Monate nach dem letzten Kontakt. Bei Vertragsschluss gelten die gesetzlichen Aufbewahrungsfristen (bis zu 10 Jahre nach HGB und AO).</p>
+
+  <h2>5. Kontakt per E-Mail, Telefon und WhatsApp</h2>
+  <p>Wenn Sie mich per E-Mail oder Telefon kontaktieren, verarbeite ich Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO). E-Mails werden über den Anbieter STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, versendet und empfangen; mit STRATO besteht ein Vertrag zur Auftragsverarbeitung.</p>
+  <p>Der WhatsApp-Link ist ein einfacher Link. Erst wenn Sie ihn anklicken, werden Sie zu WhatsApp (WhatsApp Ireland Limited, Meta) weitergeleitet. Dort gelten die Datenschutzbestimmungen von WhatsApp; Daten können dabei in die USA übermittelt werden. Bitte senden Sie über WhatsApp keine Gesundheitsdaten.</p>
+
+  <h2>6. Cookie-Banner und Einwilligungen</h2>
+  <p>Ihre Auswahl im Cookie-Banner wird im lokalen Speicher Ihres Browsers (localStorage) unter „dmw-consent“ mit Zeitpunkt gespeichert, damit der Banner nicht bei jedem Besuch erscheint. Diese Speicherung ist technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. c DSGVO). Sie können Ihre Einwilligung jederzeit über <a href="#" data-consent-open>Cookie-Einstellungen</a> im Footer ändern oder widerrufen.</p>
+
+  <h2 id="analyse">7. Google Tag Manager und Google Analytics 4</h2>
+  <p>Nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG) setze ich den Google Tag Manager und Google Analytics 4 ein. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Ohne Einwilligung wird der Tag Manager nicht geladen.</p>
+  <p><strong>Google Tag Manager</strong> verwaltet die eingebundenen Tags. Er selbst setzt keine Cookies, verarbeitet aber beim Laden Ihre IP-Adresse.</p>
+  <p><strong>Google Analytics 4</strong> erstellt Statistiken darüber, wie die Website genutzt wird, zum Beispiel aufgerufene Seiten, Verweildauer, ungefähre Region, Gerät und Browser. Dazu werden Cookies (z. B. „_ga“, „_ga_*“) mit einer Laufzeit von bis zu 2 Jahren gesetzt. IP-Adressen werden in Google Analytics 4 nicht gespeichert. Die Daten werden nach 14 Monaten gelöscht. Google Signals und personalisierte Werbung sind deaktiviert.</p>
+  <p>Wenn Sie zusätzlich der Kategorie „Marketing“ zustimmen, kann gemessen werden, ob eine Anfrage über eine Google-Ads-Anzeige zustande kam (Conversion-Messung).</p>
+  <p>Es kann eine Übermittlung in die USA stattfinden. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert; damit besteht ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Mit Google besteht ein Vertrag zur Auftragsverarbeitung. Weitere Informationen: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
+
+  <h2>8. Schriften und Bilder</h2>
+  <p>Die verwendeten Schriften (Fraunces, Inter) und alle Bilder liegen auf dem eigenen Server. Es wird keine Verbindung zu Google Fonts oder anderen Drittanbietern aufgebaut.</p>
+
+  <h2>9. Ihre Rechte</h2>
+  <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3). Eine E-Mail an <a href={`mailto:${SITE.email}`}>{SITE.email}</a> genügt.</p>
+  <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.</p>
+
+  <h2>10. Keine automatisierte Entscheidungsfindung</h2>
+  <p>Der Konfigurator berechnet eine Preisschätzung. Das verbindliche Angebot erstelle ich persönlich; es findet keine automatisierte Entscheidung im Sinne von Art. 22 DSGVO statt.</p>
+</Legal>

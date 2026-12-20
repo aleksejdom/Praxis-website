@@ -9,6 +9,11 @@ export const SITE = {
   phoneDisplay: '0159 06372543',
   whatsapp: 'https://wa.me/4915906372543',
   email: 'mail@dmw-d.de',
+  // Impressum – BITTE AUSFÜLLEN (ladungsfähige Anschrift ist Pflicht)
+  street: '[Straße Hausnummer]',
+  zip: '[PLZ]',
+  vatId: '', // USt-IdNr., falls vorhanden – sonst leer lassen
+  smallBusiness: false, // true = Kleinunternehmer nach § 19 UStG
   sameAs: ['https://www.ad-d.info', 'https://domowets.de'],
   updated: '2026-12-20',
 };

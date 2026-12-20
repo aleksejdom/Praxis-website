@@ -1,0 +1,43 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE } from '../config/site';
+const todo = (v: string) => v.startsWith('[');
+---
+<Legal title="Impressum" description="Impressum von DMW – Praxiswebsites, Aleksej Domowets, Stuttgart.">
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    Aleksej Domowets<br />
+    {SITE.brand}<br />
+    <span class:list={{ todo: todo(SITE.street) }}>{SITE.street}</span><br />
+    <span class:list={{ todo: todo(SITE.zip) }}>{SITE.zip}</span> {SITE.city}<br />
+    Deutschland
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br />
+    E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  </p>
+
+  <h2>Umsatzsteuer</h2>
+  {SITE.vatId
+    ? <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {SITE.vatId}</p>
+    : SITE.smallBusiness
+      ? <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
+      : <p><span class="todo">[Umsatzsteuer-ID eintragen oder Kleinunternehmer-Hinweis aktivieren]</span></p>}
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>Aleksej Domowets, Anschrift wie oben</p>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Mein Angebot richtet sich ausschließlich an Unternehmer, insbesondere Arztpraxen, Zahnarztpraxen und Medizinische Versorgungszentren.</p>
+
+  <h2>Haftung für Inhalte</h2>
+  <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Ich bin jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Sobald mir Rechtsverletzungen bekannt werden, entferne ich die betreffenden Inhalte umgehend.</p>
+
+  <h2>Haftung für Links</h2>
+  <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Bei Bekanntwerden von Rechtsverletzungen entferne ich derartige Links umgehend.</p>
+
+  <h2>Urheberrecht</h2>
+  <p>Die auf dieser Website erstellten Inhalte, Texte, Grafiken und das Design unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung. Einzelne Illustrationen wurden mit KI-Werkzeugen erstellt und nachbearbeitet.</p>
+</Legal>

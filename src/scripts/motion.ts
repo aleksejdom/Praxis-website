@@ -87,7 +87,11 @@ if (cfg) {
   const nextLabel = next.querySelector('span')!;
   const status = cfg.querySelector<HTMLElement>('[data-cfg-status]')!;
   let cur = 0;
+  let autoT = 0;
+  let shownAt = 0;
   const show = (i: number) => {
+    clearTimeout(autoT);
+    shownAt = Date.now();
     cur = i;
     steps.forEach((s, j) => s.classList.toggle('active', j === i));
     bar.style.width = `${((i + 1) / steps.length) * 100}%`;
@@ -107,15 +111,19 @@ if (cfg) {
   // Einfachauswahl springt automatisch weiter
   steps.forEach((s, i) => {
     if (s.hasAttribute('data-multi') || s.hasAttribute('data-last')) return;
-    $$<HTMLInputElement>('input[type=radio]', s).forEach((r) => r.addEventListener('change', () => setTimeout(() => show(Math.min(i + 1, steps.length - 1)), 260)));
+    $$<HTMLInputElement>('input[type=radio]', s).forEach((r) => r.addEventListener('change', () => { clearTimeout(autoT); autoT = window.setTimeout(() => { if (cur === i) show(Math.min(i + 1, steps.length - 1)); }, 260); }));
   });
   back.addEventListener('click', () => show(Math.max(0, cur - 1)));
   cfg.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // Doppelklick-Schutz: direkt nach automatischem Weiterspringen nicht nochmal springen
+    if (Date.now() - shownAt < 700) return;
     if (!valid(cur)) { status.textContent = cur === steps.length - 1 ? 'Bitte Praxisname, Name, E-Mail und Einwilligung angeben.' : 'Bitte wählen Sie eine Antwort.'; return; }
     if (cur < steps.length - 1) { show(cur + 1); return; }
     status.textContent = 'Wird gesendet …';
-    const res = await fetch('/api/anfrage', { method: 'POST', body: new FormData(cfg), headers: { accept: 'application/json' } }).catch(() => null);
+    const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 20000);
+    const res = await fetch('/api/anfrage', { method: 'POST', body: new FormData(cfg), headers: { accept: 'application/json' }, signal: ctrl.signal }).catch(() => null);
+    clearTimeout(to);
     if (!res?.ok) { status.textContent = 'Das hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie direkt.'; return; }
     const data = await res.json().catch(() => ({}));
     cfg.classList.add('sent');
