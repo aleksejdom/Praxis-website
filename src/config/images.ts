@@ -13,6 +13,6 @@ export const IMG = {
   recruiting: g('recruiting'),
   technik: g('technik'),
   pflege: g('pflege'),
-  // Projekte – PLATZHALTER (Unsplash, beim Build lokal gespeichert); durch echte Screenshots ersetzen
-  p1: g('p1'), p2: g('p2'), p3: g('p3'), p4: g('p4'),
+  // Referenzen (Screenshots von domowets.de/referenzen, beim Build lokal gespeichert)
+  cityplaza: g('proj-cityplaza'), omary: g('proj-omary'), vaihingen: g('proj-vaihingen'), meydanci: g('proj-meydanci'),
 };
