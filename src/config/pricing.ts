@@ -6,8 +6,8 @@ export type Care = 'basis' | 'rundum' | 'keine';
 
 export const PRICING = {
   base: {
-    neu: { einzel: 3200, gemeinschaft: 4400, mvz: 6500 },
-    relaunch: { einzel: 3600, gemeinschaft: 4800, mvz: 6900 }, // neu + 400 €
+    neu: { einzel: 1200, gemeinschaft: 4400, mvz: 6500 },
+    relaunch: { einzel: 1600, gemeinschaft: 4800, mvz: 6900 }, // neu + 400 €
     verbessern: { einzel: 990, gemeinschaft: 1490, mvz: 2290 },
   },
   texte: { einzel: 900, gemeinschaft: 1300, mvz: 2000 },
