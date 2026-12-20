@@ -15,8 +15,10 @@ const services = [
     text: 'Das Design wird für Ihre Praxis entworfen, nicht aus einer Vorlage übernommen. Jede Seite wird nach WCAG 2.2 Stufe AA umgesetzt: gut lesbare Schrift, ausreichende Kontraste und vollständige Bedienbarkeit per Tastatur.' },
   { id: 'seo', icon: 'search', title: 'SEO & GEO', img: IMG.tablet,
     text: 'SEO sorgt dafür, dass Ihre Praxis bei Google gefunden wird. GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT oder Google-KI-Übersichten Ihre Praxis korrekt nennen. Dazu gehören klare Faktensätze, strukturierte Daten und ein gepflegtes Google-Unternehmensprofil.' },
-  { id: 'ads', icon: 'spark', title: 'Google Ads', img: IMG.sign,
-    text: 'Google Ads bringt schneller Anfragen, solange die organische Sichtbarkeit wächst – etwa für Privatleistungen oder offene Stellen. Kampagnen werden mit Conversion-Tracking aufgesetzt und monatlich ausgewertet.' },
+  { id: 'ads', icon: 'spark', title: 'Leistungs-Kampagnen (SEA)', img: IMG.sign,
+    text: 'Leistungs-Kampagnen bei Google bringen gezielt Anfragen für einzelne Leistungen, etwa Implantate, Prophylaxe, Vorsorge oder Privatleistungen. Jede Kampagne erhält eine eigene Landingpage, Conversion-Tracking und einen monatlichen Bericht. Die Anzeigentexte werden nach Heilmittelwerbegesetz (HWG) und ärztlicher Berufsordnung formuliert.' },
+  { id: 'recruiting', icon: 'team', title: 'Recruiting für MFAs & ZFAs', img: IMG.consult,
+    text: 'Recruiting über die Website verbindet eine Karriereseite, Stellenanzeigen mit Google-for-Jobs-Markup und Kampagnen auf Google, Instagram oder Facebook. Bewerberinnen und Bewerber schicken ihre Bewerbung in rund zwei Minuten vom Smartphone, ganz ohne Anschreiben.' },
   { id: 'technik', icon: 'server', title: 'Technik & Hosting', img: IMG.xray,
     text: 'Ihre Website läuft entweder auf Astro, einer modernen und sehr schnellen Technik ohne angreifbare Plugins, oder auf WordPress mit einem eigenen Theme ohne Abhängigkeit von Drittanbieter-Plugins. Gehostet wird auf Servern von Hetzner in Deutschland.' },
   { id: 'pflege', icon: 'shield', title: 'Pflege & Support', img: IMG.room,
@@ -35,6 +37,8 @@ const faqs = [
   { q: 'Wie lange dauert es, bis die Website online ist?', a: 'Eine Praxiswebsite ist in der Regel 3–6 Wochen nach dem Erstgespräch online. Eine erste Version kann auf Wunsch schon nach etwa 7 Tagen live gehen; Fotos und weitere Seiten werden dann nachgereicht.' },
   { q: 'Muss ich die Texte selbst schreiben?', a: 'Nein. Die Texte entstehen aus einem Interview von rund einer Stunde. Sie liefern das Fachwissen, ' + SITE.brand + ' schreibt und strukturiert die Inhalte, Sie geben sie anschließend frei.' },
   { q: 'Kann ich Online-Terminbuchung wie Doctolib einbinden?', a: 'Ja. Gängige Terminsysteme wie Doctolib lassen sich als Button oder eingebettetes Widget einbinden. Dabei wird auf eine datenschutzfreundliche Einbindung geachtet, die erst nach Zustimmung lädt.' },
+  { q: 'Lohnt sich Google Ads für eine Arztpraxis?', a: 'Google Ads lohnt sich für Arztpraxen vor allem bei Leistungen, für die Patientinnen und Patienten aktiv suchen und die gut planbar sind, etwa Implantate, Prophylaxe oder Privatleistungen. ' + SITE.brand + ' richtet dafür Leistungs-Kampagnen mit eigener Landingpage und Conversion-Tracking ein; die Anzeigentexte werden nach Heilmittelwerbegesetz und Berufsordnung formuliert.' },
+  { q: 'Wie finde ich über meine Website neue MFAs?', a: 'Neue MFAs findet eine Praxis über eine eigene Karriereseite, Stellenanzeigen mit Google-for-Jobs-Markup und Recruiting-Kampagnen auf Google, Instagram oder Facebook. Entscheidend ist eine kurze Bewerbung vom Smartphone in rund zwei Minuten, ohne Anschreiben.' },
   { q: 'Muss eine Praxiswebsite barrierefrei sein?', a: 'Ob eine Praxiswebsite gesetzlich barrierefrei sein muss, hängt vom Einzelfall ab; das Barrierefreiheitsstärkungsgesetz (BFSG) gilt nur für bestimmte Dienstleistungen. Unabhängig davon setzt ' + SITE.brand + ' jede Website nach WCAG 2.2 Stufe AA um, weil viele Patientinnen und Patienten davon profitieren.' },
   { q: 'Ist die Website DSGVO-konform?', a: 'Die Website wird auf Servern in Deutschland gehostet, Schriften liegen auf dem eigenen Server und externe Dienste laden erst nach Einwilligung. Für Hosting und Pflege erhalten Sie einen Auftragsverarbeitungsvertrag (AVV).' },
   { q: 'Gehört mir die Website?', a: 'Ja. Code, Texte, Fotos und Domain gehören Ihrer Praxis. Wenn Sie die Pflege kündigen, erhalten Sie alle Dateien und Zugänge.' },
@@ -212,11 +216,62 @@ const schema = [
     </div>
   </section>
 
-  <!-- 06 ABLAUF · Sticky Split Section -->
+  <!-- 06 WACHSTUM · Recruiting & SEA -->
+  <section class="section growth" id="wachstum" aria-labelledby="growth-title">
+    <div class="wrap">
+      <div class="head-asym">
+        <p class="eyebrow"><span class="num">06</span> Wachstum</p>
+        <h2 id="growth-title" data-split>Mehr Patienten. <em>Mehr Personal.</em></h2>
+        <p class="lead">Eine Website allein reicht oft nicht. Mit Leistungs-Kampagnen bei Google und gezieltem Recruiting wird sie zum Werkzeug, das aktiv Anfragen und Bewerbungen bringt.</p>
+      </div>
+      <div class="growth-grid">
+        <article class="g-card" data-tile data-reveal>
+          <div class="g-top">
+            <div class="i-badge"><Icon name="spark" /></div>
+            <p class="g-tag">SEA · Google Ads</p>
+          </div>
+          <h3>Leistungs-Kampagnen bei Google</h3>
+          <p>Leistungs-Kampagnen sind Google-Ads-Kampagnen für einzelne Leistungen Ihrer Praxis. Sie erscheinen genau dann, wenn jemand in Ihrer Region danach sucht.</p>
+          <ul class="checks">
+            <li><Icon name="check" />Eine Kampagne je Leistung, z. B. Implantate, Prophylaxe, Vorsorge oder Privatleistungen</li>
+            <li><Icon name="check" />Eigene Landingpage mit Terminbuchung je Kampagne</li>
+            <li><Icon name="check" />Conversion-Tracking, Budgetkontrolle und Monatsbericht</li>
+            <li><Icon name="check" />Anzeigentexte konform mit HWG und Berufsordnung</li>
+          </ul>
+          <div class="ad-mock" aria-hidden="true">
+            <p class="ad-label">Gesponsert</p>
+            <p class="ad-title">Zahnimplantate in Ihrer Nähe – Termin online</p>
+            <p class="ad-url">ihre-praxis.de/implantate</p>
+            <div class="ad-bars" data-bars><span><i style="width:82%"></i></span><span><i style="width:64%"></i></span><span><i style="width:91%"></i></span></div>
+          </div>
+        </article>
+        <article class="g-card dark" data-tile data-reveal>
+          <div class="g-top">
+            <div class="i-badge"><Icon name="team" /></div>
+            <p class="g-tag">Recruiting</p>
+          </div>
+          <h3>Recruiting für MFAs & ZFAs</h3>
+          <p>Recruiting über die Website macht Ihre Praxis als Arbeitgeber sichtbar und bringt Bewerbungen direkt in Ihr Postfach – ohne teure Stellenportale.</p>
+          <ul class="checks">
+            <li><Icon name="check" />Karriereseite mit Team, Benefits und echten Fotos</li>
+            <li><Icon name="check" />Stellenanzeigen mit Google-for-Jobs-Markup</li>
+            <li><Icon name="check" />Recruiting-Kampagnen auf Google, Instagram und Facebook</li>
+            <li><Icon name="check" />Bewerbung in rund 2 Minuten vom Smartphone</li>
+          </ul>
+          <div class="job-mock" aria-hidden="true">
+            <div class="job"><b>MFA (m/w/d) · Vollzeit</b><small>Ihre Praxis · Stuttgart</small><span>Jetzt bewerben</span></div>
+            <div class="job"><b>ZFA (m/w/d) · Teilzeit</b><small>Ihre Praxis · Stuttgart</small><span>Jetzt bewerben</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ABLAUF · Sticky Split Section -->
   <section class="section process" id="ablauf" aria-labelledby="process-title">
     <div class="wrap split">
       <div class="split-sticky process-head">
-        <p class="eyebrow"><span class="num">06</span> Ablauf</p>
+        <p class="eyebrow"><span class="num">07</span> Ablauf</p>
         <h2 id="process-title" data-split>In vier Schritten online.</h2>
         <p class="lead">Ihr eigener Aufwand: rund zwei Stunden – für Erstgespräch, Interview und Freigaben.</p>
         <div class="progress" aria-hidden="true"><span data-progress></span></div>
@@ -239,7 +294,7 @@ const schema = [
   <!-- 07 EINWÄNDE -->
   <section class="section beliefs" aria-labelledby="beliefs-title">
     <div class="wrap">
-      <p class="eyebrow"><span class="num">07</span> Ehrliche Antworten</p>
+      <p class="eyebrow"><span class="num">08</span> Ehrliche Antworten</p>
       <h2 id="beliefs-title" data-split>Drei Gedanken, die fast jede Praxis hat.</h2>
       <div class="belief-grid">
         <article class="belief" data-reveal>
@@ -262,7 +317,7 @@ const schema = [
   <section class="section tech" aria-labelledby="tech-title">
     <div class="wrap">
       <div class="head-asym">
-        <p class="eyebrow"><span class="num">08</span> Technik</p>
+        <p class="eyebrow"><span class="num">09</span> Technik</p>
         <h2 id="tech-title" data-split>Zwei Wege. <em>Sie entscheiden.</em></h2>
       </div>
       <div class="tech-grid">
@@ -285,7 +340,7 @@ const schema = [
   <!-- 09 PROJEKTE · Editorial Image Layouts -->
   <section class="section projects" id="projekte" aria-labelledby="projects-title">
     <div class="wrap">
-      <p class="eyebrow"><span class="num">09</span> Projekte</p>
+      <p class="eyebrow"><span class="num">10</span> Projekte</p>
       <h2 id="projects-title" data-split>Ausgewählte Praxis&shy;websites.</h2>
       <p class="lead">Aus Rücksicht auf unsere Kunden zeigen wir Projekte ohne Praxisnamen.</p>
       <div class="proj-grid">
@@ -306,7 +361,7 @@ const schema = [
   <section class="section stack" aria-labelledby="stack-title">
     <div class="wrap stack-grid">
       <div>
-        <p class="eyebrow"><span class="num">10</span> Das bekommen Sie</p>
+        <p class="eyebrow"><span class="num">11</span> Das bekommen Sie</p>
         <h2 id="stack-title" data-split>Alles aus einer Hand.</h2>
         <p class="lead">Kein Koordinieren zwischen Fotograf, Texter, Webdesigner und IT. Ein Ansprechpartner, ein Festpreis.</p>
         <Button href="#angebot">Ihr Angebot in 24 Stunden</Button>
@@ -320,7 +375,7 @@ const schema = [
   <!-- 11 GARANTIE -->
   <section class="section guarantee" aria-labelledby="g-title">
     <div class="wrap">
-      <p class="eyebrow light"><span class="num">11</span> Ihr Risiko: gering</p>
+      <p class="eyebrow light"><span class="num">12</span> Ihr Risiko: gering</p>
       <h2 id="g-title" data-split>Sie zahlen die zweite Hälfte erst, wenn Ihre Website online ist.</h2>
       <div class="g-grid">
         <div data-reveal><Icon name="clock" /><h3>50 / 50</h3><p>50 % bei Auftrag, 50 % beim Go-live.</p></div>
@@ -334,7 +389,7 @@ const schema = [
   <section class="section care" aria-labelledby="care-title">
     <div class="wrap">
       <div class="head-asym">
-        <p class="eyebrow"><span class="num">12</span> Pflege</p>
+        <p class="eyebrow"><span class="num">13</span> Pflege</p>
         <h2 id="care-title" data-split>Nach dem Launch geht es erst los.</h2>
       </div>
       <div class="care-grid">
@@ -357,7 +412,7 @@ const schema = [
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
       <div>
-        <p class="eyebrow"><span class="num">13</span> Häufige Fragen</p>
+        <p class="eyebrow"><span class="num">14</span> Häufige Fragen</p>
         <h2 id="faq-title" data-split>Was Praxen vorher wissen möchten.</h2>
         <p class="muted small">Zuletzt aktualisiert: <time datetime={SITE.updated}>20. Dezember 2026</time> · {SITE.person}</p>
       </div>
@@ -377,7 +432,7 @@ const schema = [
     <div class="final-media"><img src={IMG.dental} alt="" loading="lazy" width="2000" height="1336" /></div>
     <div class="wrap final-grid">
       <div class="final-copy">
-        <p class="eyebrow light"><span class="num">14</span> Ihr persönliches Angebot</p>
+        <p class="eyebrow light"><span class="num">15</span> Ihr persönliches Angebot</p>
         <h2 id="final-title" data-stagger>Lassen Sie Ihre Website für Ihre Praxis arbeiten.</h2>
         <p>5 kurze Fragen, unverbindlich. Sie erhalten Ihr Angebot innerhalb von 24 Stunden.</p>
         <div class="final-alt">
@@ -525,6 +580,36 @@ const schema = [
   .acc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
   .acc-media img.on { opacity: 1; transform: scale(1); }
   @media (max-width: 900px) { .acc-grid { grid-template-columns: 1fr; } .acc-media { display: none; } .acc-panel p { padding-left: 0; } .acc-item button { grid-template-columns: 28px 1fr 40px; } .acc-n { display: none; } }
+
+
+  /* GROWTH */
+  .growth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .g-card { position: relative; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; }
+  .g-card h3 { margin-top: 24px; }
+  .g-card > p { color: var(--ink-2); }
+  .g-card.dark { background: var(--ink); color: var(--white); border: 0; }
+  .g-card.dark > p { color: #b9c0c4; }
+  .g-card.dark .i-badge { background: #22302f; color: #8fd0c6; }
+  .g-card.dark :global(.checks svg) { color: #8fd0c6; }
+  .g-top { display: flex; justify-content: space-between; align-items: center; }
+  .g-tag { margin: 0; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  .g-card.dark .g-tag { color: #8fd0c6; }
+  .ad-mock, .job-mock { margin-top: auto; padding-top: 32px; }
+  .ad-mock { display: grid; gap: 4px; }
+  .ad-mock > * { margin: 0; }
+  .ad-label { font-size: .75rem; font-weight: 600; }
+  .ad-title { font-size: 1.1rem; color: #1a0dab; }
+  .ad-url { font-size: .85rem; color: #0f5d57; }
+  .ad-bars { display: grid; gap: 8px; margin-top: 16px; }
+  .ad-bars span { height: 8px; border-radius: 8px; background: var(--accent-soft); overflow: hidden; }
+  .ad-bars i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+  .job-mock { display: grid; gap: 10px; }
+  .job { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; background: #1e2529; border-radius: 14px; padding: 14px 16px; transition: transform .5s var(--ease); }
+  .job small { color: #9aa3a8; grid-column: 1; }
+  .job span { grid-row: 1 / span 2; grid-column: 2; font-size: .8rem; font-weight: 600; background: #8fd0c6; color: var(--ink); padding: 7px 12px; border-radius: 99px; }
+  .g-card:hover .job:nth-child(1) { transform: translateX(6px); }
+  .g-card:hover .job:nth-child(2) { transform: translateX(12px); }
+  @media (max-width: 860px) { .growth-grid { grid-template-columns: 1fr; } }
 
   /* PROCESS */
   .progress { margin-top: 40px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; max-width: 360px; }

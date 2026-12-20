@@ -1,7 +1,7 @@
 // Preismodell – alle Preise netto in Euro. Hier anpassen, der Rest rechnet automatisch.
 export type Need = 'neu' | 'relaunch' | 'verbessern';
 export type Size = 'einzel' | 'gemeinschaft' | 'mvz';
-export type Extra = 'texte' | 'foto' | 'fotovideo' | 'google' | 'termine' | 'karriere';
+export type Extra = 'texte' | 'foto' | 'fotovideo' | 'google' | 'termine' | 'karriere' | 'sea' | 'recruiting';
 export type Care = 'basis' | 'rundum' | 'keine';
 
 export const PRICING = {
@@ -16,6 +16,9 @@ export const PRICING = {
   google: 790,
   termine: 290,
   karriere: 590,
+  sea: 490, // Einrichtung Leistungs-Kampagne(n)
+  recruiting: 590, // Einrichtung Recruiting-Kampagne
+  monthlyExtra: { sea: 290, recruiting: 190 }, // Betreuung pro Monat, zzgl. Werbebudget
   anfahrt: { proKm: 0.5, freiKm: 30, startPlz: '70173' }, // hin + zurück
   care: { basis: 59, rundum: 129, mvzFaktor: 1.5 },
   optional: { seo: 390, ads: 290 },
@@ -31,6 +34,8 @@ export const LABELS = {
     google: 'Google-Sichtbarkeit (Profil, lokales SEO, GEO)',
     termine: 'Online-Termine einbinden',
     karriere: 'Karriereseite',
+    sea: 'Leistungs-Kampagnen bei Google (SEA) – Einrichtung',
+    recruiting: 'Recruiting-Kampagne – Einrichtung',
   },
   care: { basis: 'Pflege Basis', rundum: 'Pflege Rundum', keine: 'Ohne Pflege' },
 };
@@ -59,7 +64,9 @@ export function calcQuote(need: Need, size: Size, extras: Extra[], care: Care, k
     travelNote = 'Anfahrt wird nach Entfernung ergänzt (erste 30 km frei).';
   }
   const once = lines.reduce((s, l) => s + l.amount, 0);
-  const monthly = care === 'keine' ? 0 : Math.round(PRICING.care[care] * (size === 'mvz' ? PRICING.care.mvzFaktor : 1));
+  let monthly = care === 'keine' ? 0 : Math.round(PRICING.care[care] * (size === 'mvz' ? PRICING.care.mvzFaktor : 1));
+  if (ex.has('sea')) monthly += PRICING.monthlyExtra.sea;
+  if (ex.has('recruiting')) monthly += PRICING.monthlyExtra.recruiting;
   return { lines, once, monthly, travelNote };
 }
 

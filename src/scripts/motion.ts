@@ -191,6 +191,11 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       ScrollTrigger.create({ trigger: apps, start: 'top 90%', end: 'bottom top', onToggle: (st) => st.isActive ? tl.play() : tl.pause() });
     }
 
+
+    // Wachstum: Balken füllen sich
+    $$('[data-bars]').forEach((el) => gsap.from(el.querySelectorAll('i'), { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'expo.out', stagger: .15,
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+
     // Hero-Parallax + Bild-Reveal
     const hero = document.querySelector('[data-parallax]');
     if (hero) {

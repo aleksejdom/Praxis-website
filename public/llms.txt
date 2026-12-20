@@ -6,7 +6,9 @@
 - Praxiswebsites für Einzelpraxen, Gemeinschaftspraxen und MVZ (Astro oder WordPress mit eigenem Theme)
 - Texte aus dem Fachwissen der Praxis (Interview, ca. 1 Stunde)
 - Fotoshooting (1–4 Stunden) und Praxisfilm vor Ort
-- SEO, GEO (Generative Engine Optimization), Google-Unternehmensprofil, Google Ads
+- SEO, GEO (Generative Engine Optimization), Google-Unternehmensprofil
+- Leistungs-Kampagnen bei Google (SEA/Google Ads) je Praxisleistung, HWG-konforme Anzeigentexte
+- Recruiting für MFAs und ZFAs: Karriereseite, Google for Jobs, Recruiting-Kampagnen
 - Barrierefreiheit nach WCAG 2.2 Stufe AA, DSGVO-konforme Umsetzung mit AVV
 - Hosting in Deutschland (Hetzner), Pflege monatlich kündbar
 
