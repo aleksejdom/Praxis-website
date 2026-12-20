@@ -5,9 +5,9 @@ export const SITE = {
   person: 'Aleksej Domovec',
   role: 'Webdesigner & Online-Marketing für Arztpraxen',
   city: 'Stuttgart',
-  phone: '+49 000 0000000', // TODO
-  phoneDisplay: '0000 000 0000', // TODO
-  whatsapp: 'https://wa.me/490000000000', // TODO
+  phone: '+4915906372543',
+  phoneDisplay: '0159 06372543',
+  whatsapp: 'https://wa.me/4915906372543',
   email: 'mail@dmw-d.de',
   sameAs: ['https://www.ad-d.info', 'https://domowets.de'],
   updated: '2026-12-20',
