@@ -1,7 +1,7 @@
 // Zentrale Angaben – Name, Kontakt und Kern-Faktensätze an EINER Stelle pflegen.
 // Die Faktensätze bitte wortgleich auch im Google-Profil, auf LinkedIn usw. verwenden (GEO).
 export const SITE = {
-  brand: 'Domovec Praxisweb', // Arbeitstitel, bis Domain/Marke feststeht
+  brand: 'DMW – Praxiswebsites',
   person: 'Aleksej Domovec',
   role: 'Webdesigner & Online-Marketing für Arztpraxen',
   city: 'Stuttgart',
