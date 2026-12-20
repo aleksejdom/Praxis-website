@@ -15,7 +15,10 @@ for (const [name, url] of Object.entries(list)) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const buf = Buffer.from(await res.arrayBuffer());
-    await sharp(buf).resize({ width: 2000, withoutEnlargement: true }).webp({ quality: 78 }).toFile(target);
+    let img = sharp(buf);
+    // Referenz-Screenshots: schwarze Balken (Letterbox) oben/unten abschneiden
+    if (name.startsWith('proj-')) img = sharp(await img.trim({ background: '#000000', threshold: 30 }).toBuffer());
+    await img.resize({ width: 2000, withoutEnlargement: true }).webp({ quality: 80 }).toFile(target);
     ok++;
     console.log('[images]', name, 'ok');
   } catch (e) {
