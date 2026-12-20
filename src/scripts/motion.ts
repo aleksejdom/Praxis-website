@@ -329,15 +329,29 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   window.addEventListener('load', refresh);
 }
 
-// Referenz-Videos: erst laden/abspielen, wenn sichtbar
+// Referenz-Videos: nur die aktive (oberste) Karte spielt ihr Video ab
 {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting) {
-      if (!v.src && v.dataset.src) { v.src = v.dataset.src; }
-      if (!reduce) v.play().catch(() => {});
-    } else v.pause();
-  }), { threshold: .25 });
-  document.querySelectorAll<HTMLVideoElement>('[data-stack] video').forEach((v) => io.observe(v));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-stack-card]'));
+  const vids = cards.map((c) => c.querySelector('video') as HTMLVideoElement);
+  let active = -1;
+  const load = (v?: HTMLVideoElement) => { if (v && !v.src && v.dataset.src) v.src = v.dataset.src; };
+  const setActive = (i: number) => {
+    if (i === active) return;
+    active = i;
+    vids.forEach((v, k) => {
+      if (k === i) { load(v); load(vids[k + 1]); if (!reduce) { v.currentTime = 0; v.play().catch(() => {}); } }
+      else v.pause();
+    });
+  };
+  cards.forEach((card, i) => {
+    ScrollTrigger.create({
+      trigger: card,
+      start: () => `top ${(parseFloat(getComputedStyle(card).top) || 0) + window.innerHeight * 0.25}px`,
+      endTrigger: cards[i + 1] || card,
+      end: () => cards[i + 1] ? `top ${(parseFloat(getComputedStyle(cards[i + 1]).top) || 0) + window.innerHeight * 0.25}px` : 'bottom top',
+      invalidateOnRefresh: true,
+      onToggle: (st) => { if (st.isActive) setActive(i); else if (active === i) { vids[i].pause(); active = -1; } },
+    });
+  });
 }
