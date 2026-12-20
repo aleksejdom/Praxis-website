@@ -114,15 +114,15 @@ const schema = [
         <h2 id="story-title" data-split>Warum Ihre Praxis&shy;website <em>bei mir</em> entwickeln lassen?</h2>
         <div class="story-block" data-reveal>
           <h3>Mehrere Jahre im IT-Systemhaus für Arztpraxen</h3>
-          <p>{FACTS.who} Dort habe ich Websites, Kampagnen und Praxis-IT für Arztpraxen, Zahnarztpraxen und MVZ betreut – und täglich gesehen, womit Praxisteams wirklich kämpfen.</p>
+          <p>{FACTS.who} Dort habe ich <mark class="mk" data-mark>Websites, Kampagnen und Praxis-IT</mark> für Arztpraxen, Zahnarztpraxen und MVZ betreut – und täglich gesehen, womit Praxisteams wirklich kämpfen.</p>
         </div>
         <div class="story-block" data-reveal>
           <h3>Woran Praxiswebsites scheitern</h3>
-          <p>Selten am Design. Meist fehlt die Zeit für Texte, niemand fühlt sich für Updates zuständig, und die Agentur ist nach dem Launch nicht mehr erreichbar. Das Ergebnis: veraltete Seiten, Sicherheitslücken und ein Telefon, das nicht stillsteht.</p>
+          <p>Selten am Design. <mark class="mk" data-mark>Meist fehlt die Zeit</mark> für Texte, niemand fühlt sich für Updates zuständig, und die Agentur ist nach dem Launch nicht mehr erreichbar. Das Ergebnis: <mark class="mk" data-mark>veraltete Seiten, Sicherheitslücken</mark> und ein Telefon, das nicht stillsteht.</p>
         </div>
         <div class="story-block" data-reveal>
           <h3>Daraus ist dieses System entstanden</h3>
-          <p>Ein fester Ansprechpartner, der Texte aus Ihrem Fachwissen schreibt, selbst fotografiert, die Technik versteht und Ihre Website auch nach dem Launch pflegt. Kein „KI-mal-schnell-Projekt“, sondern eine Website, die Sie auch in kommenden Jahrzehnten nutzen können.</p>
+          <p><mark class="mk" data-mark>Ein fester Ansprechpartner</mark>, der Texte aus Ihrem Fachwissen schreibt, selbst fotografiert, die Technik versteht und Ihre Website auch nach dem Launch pflegt. <mark class="mk" data-mark>Kein „KI-mal-schnell-Projekt“</mark>, sondern eine Website, die Sie auch in kommenden Jahrzehnten nutzen können.</p>
         </div>
       </div>
     </div>
@@ -504,6 +504,11 @@ const schema = [
   .split-sticky { position: sticky; top: 110px; }
   .portrait { margin: 0; border-radius: var(--radius); overflow: hidden; position: relative; aspect-ratio: 4/5; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
+  :global(.mk) { color: inherit; padding: 0 .12em; margin: 0 -.06em; border-radius: .3em .5em .4em .6em;
+    background-image: linear-gradient(100deg, rgba(255,230,110,0) 0%, rgba(255,230,110,.72) 1.5%, rgba(253,224,95,.58) 45%, rgba(255,230,110,.75) 97%, rgba(255,230,110,0) 100%);
+    background-repeat: no-repeat; background-size: 0% 72%; background-position: 0 70%;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  @media (prefers-reduced-motion: reduce) { :global(.mk) { background-size: 100% 72%; } }
   .portrait figcaption { position: absolute; left: 16px; bottom: 16px; width: fit-content; max-width: min(72%, 280px); background: rgba(246,244,239,.94); border-radius: 14px; padding: 12px 16px; display: grid; gap: 6px; line-height: 1.35; }
   .portrait figcaption strong { font-size: .98rem; }
   .portrait figcaption span { font-size: .84rem; color: var(--ink-2); white-space: nowrap; }

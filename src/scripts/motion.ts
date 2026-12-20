@@ -280,6 +280,12 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       ScrollTrigger.create({ trigger: art, start: 'top 95%', end: 'bottom top', onToggle: (st) => st.isActive ? tl.play() : tl.pause() });
     }
 
+    // Textmarker (Copic gelb) – zieht beim Scrollen über die Schlüsselwörter
+    document.querySelectorAll<HTMLElement>('[data-mark]').forEach((m) => {
+      gsap.fromTo(m, { backgroundSize: '0% 72%' }, { backgroundSize: '100% 72%', duration: .9, ease: 'power2.inOut',
+        scrollTrigger: { trigger: m, start: 'top 78%', toggleActions: TA } });
+    });
+
     // Wachstum: Balken füllen sich
     $$('[data-bars]').forEach((el) => gsap.from(el.querySelectorAll('i'), { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'expo.out', stagger: .15,
       scrollTrigger: { trigger: el, start: 'top 90%', end: 'bottom 8%', toggleActions: TA } }));
