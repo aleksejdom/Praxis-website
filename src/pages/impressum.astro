@@ -19,12 +19,10 @@ const todo = (v: string) => v.startsWith('[');
     E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
   </p>
 
-  <h2>Umsatzsteuer</h2>
-  {SITE.vatId
-    ? <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {SITE.vatId}</p>
-    : SITE.smallBusiness
-      ? <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
-      : <p><span class="todo">[Umsatzsteuer-ID eintragen oder Kleinunternehmer-Hinweis aktivieren]</span></p>}
+  {SITE.vatId && <>
+    <h2>Umsatzsteuer</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {SITE.vatId}</p>
+  </>}
 
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <p>Aleksej Domowets, Anschrift wie oben</p>
