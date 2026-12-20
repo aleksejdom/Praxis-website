@@ -291,9 +291,24 @@ const schema = [
             <li><Icon name="check" />Recruiting-Kampagnen auf Google, Instagram und Facebook</li>
             <li><Icon name="check" />Bewerbung in rund 2 Minuten vom Smartphone</li>
           </ul>
-          <div class="job-mock" aria-hidden="true">
-            <div class="job"><b>MFA (m/w/d) · Vollzeit</b><small>Ihre Praxis · Stuttgart</small><span>Jetzt bewerben</span></div>
-            <div class="job"><b>ZFA (m/w/d) · Teilzeit</b><small>Ihre Praxis · Stuttgart</small><span>Jetzt bewerben</span></div>
+          <div class="job-mock" aria-hidden="true" data-jobdemo>
+            <div class="jm-screen jm-list">
+              <div class="job" data-job1><b>MFA (m/w/d) · Vollzeit</b><small>Ihre Praxis · Stuttgart</small><span data-apply>Jetzt bewerben</span></div>
+              <div class="job"><b>ZFA (m/w/d) · Teilzeit</b><small>Ihre Praxis · Stuttgart</small><span>Jetzt bewerben</span></div>
+            </div>
+            <div class="jm-screen jm-form">
+              <p class="jm-h">Bewerbung · MFA Vollzeit <em data-step>1/3</em></p>
+              <div class="jm-field"><small>Ihr Name</small><span data-type></span><i class="jm-caret"></i></div>
+              <div class="jm-chips"><small>Berufserfahrung</small><span>0–2 J.</span><span data-chip>3–5 J.</span><span>5+ J.</span></div>
+              <div class="jm-upload"><small>Lebenslauf (optional)</small><span><b data-file>lebenslauf.pdf</b><i data-bar></i></span></div>
+              <span class="jm-send" data-send>Bewerbung senden</span>
+            </div>
+            <div class="jm-screen jm-done">
+              <span class="jm-ok" data-ok><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <p><b>Bewerbung gesendet</b><small>in 1:48 Minuten · ohne Anschreiben</small></p>
+            </div>
+            <div class="jm-toast" data-toast><span class="jm-dot"></span><p><b>Neue Bewerbung</b><small>Laura M. · MFA Vollzeit · Postfach der Praxis</small></p></div>
+            <span class="jm-cursor" data-cursor></span>
           </div>
         </article>
       </div>
@@ -668,12 +683,40 @@ const schema = [
   .ad-bars { display: grid; gap: 8px; margin-top: 16px; }
   .ad-bars span { height: 8px; border-radius: 8px; background: var(--accent-soft); overflow: hidden; }
   .ad-bars i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
-  .job-mock { display: grid; gap: 10px; }
+  .job-mock { position: relative; height: 290px; }
+  @media (max-width: 700px) { .job-mock { height: 350px; } .jm-toast { left: 0; right: 0; } }
+  .jm-screen { position: absolute; left: 0; right: 0; top: 32px; display: grid; gap: 10px; }
+  .jm-form, .jm-done { opacity: 0; visibility: hidden; }
+  .jm-form { background: #1e2529; border-radius: 16px; padding: 14px 16px; gap: 10px; }
+  .jm-h { margin: 0; font-size: .85rem; font-weight: 600; display: flex; justify-content: space-between; }
+  .jm-h em { font-style: normal; color: #8fd0c6; font-weight: 500; }
+  .jm-field, .jm-chips, .jm-upload { display: grid; gap: 4px; font-size: .85rem; }
+  .jm-form small { color: #9aa3a8; font-size: .72rem; }
+  .jm-field { position: relative; grid-template-columns: auto 1fr; }
+  .jm-field small { grid-column: 1 / -1; }
+  .jm-field span { min-height: 1.3em; border-bottom: 1px solid #39444a; padding-bottom: 3px; grid-column: 1; }
+  .jm-caret { width: 1.5px; height: 1em; background: #8fd0c6; align-self: center; animation: blink 1s steps(1) infinite; }
+  .jm-chips { grid-template-columns: repeat(3, auto) 1fr; gap: 6px; align-items: center; }
+  .jm-chips small { grid-column: 1 / -1; }
+  .jm-chips span { padding: 4px 10px; border: 1px solid #39444a; border-radius: 99px; font-size: .75rem; transition: background .3s, color .3s; }
+  .jm-chips span.on { background: #8fd0c6; color: var(--ink); border-color: #8fd0c6; }
+  .jm-upload > span { position: relative; overflow: hidden; border: 1px dashed #39444a; border-radius: 10px; padding: 6px 10px; font-size: .75rem; }
+  .jm-upload b { font-weight: 500; opacity: 0; }
+  .jm-upload i { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #8fd0c6; transform: scaleX(0); transform-origin: left; }
+  .jm-send { justify-self: start; font-size: .8rem; font-weight: 600; background: #8fd0c6; color: var(--ink); padding: 8px 14px; border-radius: 99px; }
+  .jm-done { justify-items: center; text-align: center; padding-top: 24px; }
+  .jm-done p { margin: 0; display: grid; gap: 2px; }
+  .jm-done small { color: #9aa3a8; }
+  .jm-ok { width: 56px; height: 56px; border-radius: 50%; background: #8fd0c6; display: grid; place-items: center; }
+  .jm-ok svg { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; }
+  .jm-toast { position: absolute; left: 8%; right: 8%; bottom: 0; display: flex; gap: 12px; align-items: center; background: var(--white); color: var(--ink); border-radius: 14px; padding: 10px 14px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.6); opacity: 0; }
+  .jm-toast p { margin: 0; display: grid; font-size: .82rem; line-height: 1.3; }
+  .jm-toast small { color: var(--ink-2); font-size: .72rem; }
+  .jm-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 4px var(--accent-soft); }
+  .jm-cursor { position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.25); border: 1.5px solid rgba(255,255,255,.9); pointer-events: none; opacity: 0; z-index: 3; }
   .job { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; background: #1e2529; border-radius: 14px; padding: 14px 16px; transition: transform .5s var(--ease); }
   .job small { color: #9aa3a8; grid-column: 1; }
   .job span { grid-row: 1 / span 2; grid-column: 2; font-size: .8rem; font-weight: 600; background: #8fd0c6; color: var(--ink); padding: 7px 12px; border-radius: 99px; }
-  .g-card:hover .job:nth-child(1) { transform: translateX(6px); }
-  .g-card:hover .job:nth-child(2) { transform: translateX(12px); }
   @media (max-width: 860px) { .growth-grid { grid-template-columns: 1fr; } }
 
   /* PROCESS */
@@ -696,6 +739,15 @@ const schema = [
   .b-q { font-family: var(--serif); font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.2; letter-spacing: -0.01em; font-style: italic; margin: 0; }
   .b-a { color: var(--ink-2); margin: 0; }
   @media (max-width: 900px) { .belief-grid { grid-template-columns: 1fr; } .belief:nth-child(2) { transform: none; } }
+  /* Mobil: Gedanke als Zitat-Feld (Sprechblase) */
+  @media (max-width: 700px) {
+    .belief-grid { margin-top: 32px; gap: 14px; }
+    .belief { padding: 22px; }
+    .belief > .b-label:first-child { display: none; }
+    .b-q { position: relative; background: var(--sand); border-radius: 18px 18px 18px 4px; padding: 30px 20px 18px; font-size: 1.35rem; }
+    .b-q::before { content: '“'; position: absolute; left: 14px; top: -6px; font-family: var(--serif); font-style: normal; font-size: 3.6rem; line-height: 1; color: var(--accent); }
+    .b-label.t { margin-top: 18px; padding-top: 0; border-top: 0; }
+  }
 
   /* TECH */
   .tech-grid, .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

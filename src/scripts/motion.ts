@@ -365,3 +365,45 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     });
   });
 }
+
+// Recruiting-Demo: Bewerbung in 2 Minuten – als Loop
+{
+  const box = document.querySelector<HTMLElement>('[data-jobdemo]');
+  if (box && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const q = <T extends Element = HTMLElement>(s: string) => box.querySelector(s) as T;
+    const list = q('.jm-list'), form = q('.jm-form'), done = q('.jm-done');
+    const cursor = q('[data-cursor]'), apply = q('[data-apply]'), job1 = q('[data-job1]');
+    const typeEl = q('[data-type]'), chip = q('[data-chip]'), file = q('[data-file]'), bar = q('[data-bar]');
+    const send = q('[data-send]'), ok = box.querySelector('.jm-ok path') as SVGPathElement, toast = q('[data-toast]'), step = q('[data-step]');
+    const pos = (el: HTMLElement) => { const b = box.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - b.left + r.width * .6 - 11, y: r.top - b.top + r.height * .5 - 11 }; };
+    const moveTo = (el: HTMLElement, d = .8) => ({ x: () => pos(el).x, y: () => pos(el).y, duration: d, ease: 'power2.inOut' });
+    const click = (el: HTMLElement) => [{ scale: .8, duration: .12 }, { scale: 1, duration: .2 }];
+    const name = 'Laura M.';
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: .6, paused: true, defaults: { ease: 'power2.out' } });
+    tl.set([form, done], { autoAlpha: 0 }).set(list, { autoAlpha: 1, y: 0 }).set(toast, { autoAlpha: 0, y: 20 })
+      .set(cursor, { autoAlpha: 0, x: () => box.clientWidth * .5, y: 220 }).set(typeEl, { textContent: '' })
+      .call(() => { chip.classList.remove('on'); step.textContent = '1/3'; })
+      .set(file, { opacity: 0 }).set(bar, { scaleX: 0 }).set(ok, { strokeDashoffset: 24 })
+      .to(cursor, { autoAlpha: 1, duration: .3 }, '+=.5')
+      .to(cursor, moveTo(apply, 1))
+      .to(job1, { x: 4, duration: .3 }, '<.6')
+      .to(cursor, click(apply)[0]).to(apply, { scale: .92, duration: .12 }, '<').to(cursor, click(apply)[1]).to(apply, { scale: 1, duration: .2 }, '<')
+      .to(list, { autoAlpha: 0, y: -16, duration: .4 }, '+=.1').set(job1, { x: 0 })
+      .fromTo(form, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .45 }, '<.15')
+      .to(cursor, moveTo(typeEl, .6), '<')
+      .to({ n: 0 }, { n: name.length, duration: 1.1, ease: 'none', onUpdate() { typeEl.textContent = name.slice(0, Math.round((this.targets()[0] as any).n)); } })
+      .call(() => { step.textContent = '2/3'; })
+      .to(cursor, moveTo(chip, .6)).to(cursor, click(chip)[0]).call(() => chip.classList.add('on')).to(cursor, click(chip)[1])
+      .call(() => { step.textContent = '3/3'; })
+      .to(cursor, moveTo(file, .6)).to(cursor, click(file)[0]).to(cursor, click(file)[1])
+      .to(file, { opacity: 1, duration: .2 }).to(bar, { scaleX: 1, duration: .9, ease: 'power1.inOut' }, '<')
+      .to(cursor, moveTo(send, .6)).to(cursor, click(send)[0]).to(send, { scale: .92, duration: .12 }, '<').to(cursor, click(send)[1]).to(send, { scale: 1, duration: .2 }, '<')
+      .to(form, { autoAlpha: 0, y: -16, duration: .4 }, '+=.1').to(cursor, { autoAlpha: 0, duration: .3 }, '<')
+      .fromTo(done, { autoAlpha: 0, scale: .94 }, { autoAlpha: 1, scale: 1, duration: .5, ease: 'back.out(1.6)' })
+      .to(ok, { strokeDashoffset: 0, duration: .5 }, '<.2')
+      .to(toast, { autoAlpha: 1, y: 0, duration: .5, ease: 'back.out(1.6)' }, '+=.4')
+      .to([done, toast], { autoAlpha: 0, duration: .4 }, '+=2.2')
+      .fromTo(list, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .45 });
+    ScrollTrigger.create({ trigger: box, start: 'top 90%', end: 'bottom top', onToggle: (st) => (st.isActive ? tl.play() : tl.pause()) });
+  }
+}
