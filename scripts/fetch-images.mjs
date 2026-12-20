@@ -12,8 +12,11 @@ async function cropBars(buf) {
   const { data, info } = await sharp(buf).greyscale().raw().toBuffer({ resolveWithObject: true });
   const rowMean = (y) => { let s = 0; for (let x = 0; x < info.width; x++) s += data[y * info.width + x]; return s / info.width; };
   let top = 0, bottom = info.height - 1;
-  while (top < info.height / 4 && rowMean(top) < 28) top++;
-  while (bottom > info.height * 3 / 4 && rowMean(bottom) < 28) bottom--;
+  while (top < info.height / 4 && rowMean(top) < 40) top++;
+  while (bottom > info.height * 3 / 4 && rowMean(bottom) < 40) bottom--;
+  // Mindestens 5,5 % oben/unten (Letterbox der 16:9-Vorschaubilder), plus 2 px Sicherheit
+  const minBar = Math.round(info.height * 0.055);
+  top = Math.max(top + 2, minBar); bottom = Math.min(bottom - 2, info.height - 1 - minBar);
   const height = bottom - top + 1;
   console.log('[images] Balken entfernt:', top, info.height - 1 - bottom);
   return sharp(buf).extract({ left: 0, top, width: info.width, height });
