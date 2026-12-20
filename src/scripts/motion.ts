@@ -25,14 +25,24 @@ const acc = document.querySelector('[data-acc]');
 if (acc) {
   const items = $$('[data-acc-item]', acc);
   const imgs = $$('[data-acc-img]', acc);
+  const open = (i: number) => {
+    items.forEach((it, j) => {
+      it.classList.toggle('open', j === i);
+      it.querySelector('button')!.setAttribute('aria-expanded', String(j === i));
+    });
+    imgs.forEach((im, j) => im.classList.toggle('on', j === i));
+  };
+  // Maus: beim Überfahren öffnen (mit kurzer Verzögerung gegen Flackern)
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let t: number | undefined;
   items.forEach((item, i) => {
     const btn = item.querySelector('button')!;
-    btn.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-      items.forEach((it) => { it.classList.remove('open'); it.querySelector('button')!.setAttribute('aria-expanded', 'false'); });
-      if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-      imgs.forEach((im, j) => im.classList.toggle('on', j === (isOpen ? 0 : i)));
-    });
+    if (canHover) {
+      item.addEventListener('mouseenter', () => { clearTimeout(t); t = window.setTimeout(() => open(i), 120); });
+      item.addEventListener('mouseleave', () => clearTimeout(t));
+    }
+    // Klick, Touch und Tastatur
+    btn.addEventListener('click', () => open(i));
   });
 }
 
