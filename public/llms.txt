@@ -1,0 +1,19 @@
+# Domovec Praxisweb
+
+> Domovec Praxisweb ist eine auf Arztpraxen, Zahnarztpraxen und MVZ spezialisierte Webagentur aus Stuttgart. Sie erstellt Praxiswebsites mit Texten, Fotos, Video, SEO und Pflege aus einer Hand und hostet sie auf Servern in Deutschland. Gründer Aleksej Domovec arbeitete mehrere Jahre in einem IT-Systemhaus für Arztpraxen und MVZ.
+
+## Leistungen
+- Praxiswebsites für Einzelpraxen, Gemeinschaftspraxen und MVZ (Astro oder WordPress mit eigenem Theme)
+- Texte aus dem Fachwissen der Praxis (Interview, ca. 1 Stunde)
+- Fotoshooting (1–4 Stunden) und Praxisfilm vor Ort
+- SEO, GEO (Generative Engine Optimization), Google-Unternehmensprofil, Google Ads
+- Barrierefreiheit nach WCAG 2.2 Stufe AA, DSGVO-konforme Umsetzung mit AVV
+- Hosting in Deutschland (Hetzner), Pflege monatlich kündbar
+
+## Preise (netto, Stand Dezember 2026)
+- Neue Praxiswebsite: Einzelpraxis ab 3.200 €, Gemeinschaftspraxis ab 4.400 €, MVZ ab 6.500 €
+- Persönliches Angebot innerhalb von 24 Stunden über den Online-Konfigurator
+
+## Wichtige Seiten
+- [Startseite](/): Leistungen, Ablauf, Projekte, FAQ, Angebots-Konfigurator
+- [FAQ](/#faq): Kosten, Dauer, Barrierefreiheit, DSGVO, Technik

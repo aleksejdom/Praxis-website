@@ -1,0 +1,577 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Configurator from '../components/Configurator.astro';
+import { SITE, FACTS } from '../config/site';
+import { IMG } from '../config/images';
+
+const services = [
+  { id: 'texte', icon: 'pen', title: 'Texte aus Ihrem Fachwissen', img: IMG.writing,
+    text: 'In einem Interview von rund einer Stunde erzählen Sie, was Ihre Praxis ausmacht. Daraus entstehen verständliche, suchmaschinenfreundliche Texte für jede Leistung. Bestehende Texte werden überarbeitet, fehlende Bereiche neu geschrieben, Sie geben alles frei.' },
+  { id: 'foto', icon: 'camera', title: 'Fotoshooting & Praxisfilm', img: IMG.camera,
+    text: 'Echte Bilder von Ihrem Team und Ihren Räumen schaffen mehr Vertrauen als Stockfotos. Das Fotoshooting dauert 1–4 Stunden und findet in Ihrer Praxis statt, auf Wunsch mit einem kurzen Praxisfilm von 60–90 Sekunden.' },
+  { id: 'design', icon: 'access', title: 'Webdesign & Barrierefreiheit', img: IMG.waiting,
+    text: 'Das Design wird für Ihre Praxis entworfen, nicht aus einer Vorlage übernommen. Jede Seite wird nach WCAG 2.2 Stufe AA umgesetzt: gut lesbare Schrift, ausreichende Kontraste und vollständige Bedienbarkeit per Tastatur.' },
+  { id: 'seo', icon: 'search', title: 'SEO & GEO', img: IMG.tablet,
+    text: 'SEO sorgt dafür, dass Ihre Praxis bei Google gefunden wird. GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT oder Google-KI-Übersichten Ihre Praxis korrekt nennen. Dazu gehören klare Faktensätze, strukturierte Daten und ein gepflegtes Google-Unternehmensprofil.' },
+  { id: 'ads', icon: 'spark', title: 'Google Ads', img: IMG.sign,
+    text: 'Google Ads bringt schneller Anfragen, solange die organische Sichtbarkeit wächst – etwa für Privatleistungen oder offene Stellen. Kampagnen werden mit Conversion-Tracking aufgesetzt und monatlich ausgewertet.' },
+  { id: 'technik', icon: 'server', title: 'Technik & Hosting', img: IMG.xray,
+    text: 'Ihre Website läuft entweder auf Astro, einer modernen und sehr schnellen Technik ohne angreifbare Plugins, oder auf WordPress mit einem eigenen Theme ohne Abhängigkeit von Drittanbieter-Plugins. Gehostet wird auf Servern von Hetzner in Deutschland.' },
+  { id: 'pflege', icon: 'shield', title: 'Pflege & Support', img: IMG.room,
+    text: 'Nach dem Go-live kümmert sich die Pflege um Updates, Backups, Sicherheit und kleine Änderungen. Bei Fragen gibt es einen festen Ansprechpartner mit Antwort am selben Werktag. Die Pflege ist monatlich kündbar.' },
+];
+
+const steps = [
+  { t: 'Erstgespräch', d: 'In 30 Minuten klären wir Ziele, Umfang und Zeitplan. Danach erhalten Sie ein Festpreis-Angebot.', time: '30 Min.' },
+  { t: 'Interview statt Textarbeit', d: 'Sie erzählen, ich schreibe. Aus rund einer Stunde Gespräch entstehen alle Texte Ihrer Website.', time: 'ca. 1 Std.' },
+  { t: 'Design & Shooting', d: 'Sie sehen das Design früh als klickbaren Entwurf. Das Fotoshooting findet an einem Termin in Ihrer Praxis statt.', time: '2–4 Wochen' },
+  { t: 'Go-live & Pflege', d: 'Die Website geht online, Google-Profil und Weiterleitungen werden eingerichtet. Danach übernimmt die Pflege.', time: 'laufend' },
+];
+
+const faqs = [
+  { q: 'Was kostet eine Praxiswebsite?', a: 'Eine individuelle Praxiswebsite kostet bei ' + SITE.brand + ' für eine Einzelpraxis ab 3.200 € netto, für eine Gemeinschaftspraxis ab 4.400 € und für ein MVZ ab 6.500 €. Texte, Fotoshooting und Pflege kommen je nach Wunsch dazu. Ein persönliches Angebot erhalten Sie über den Konfigurator innerhalb von 24 Stunden.' },
+  { q: 'Wie lange dauert es, bis die Website online ist?', a: 'Eine Praxiswebsite ist in der Regel 3–6 Wochen nach dem Erstgespräch online. Eine erste Version kann auf Wunsch schon nach etwa 7 Tagen live gehen; Fotos und weitere Seiten werden dann nachgereicht.' },
+  { q: 'Muss ich die Texte selbst schreiben?', a: 'Nein. Die Texte entstehen aus einem Interview von rund einer Stunde. Sie liefern das Fachwissen, ' + SITE.brand + ' schreibt und strukturiert die Inhalte, Sie geben sie anschließend frei.' },
+  { q: 'Kann ich Online-Terminbuchung wie Doctolib einbinden?', a: 'Ja. Gängige Terminsysteme wie Doctolib lassen sich als Button oder eingebettetes Widget einbinden. Dabei wird auf eine datenschutzfreundliche Einbindung geachtet, die erst nach Zustimmung lädt.' },
+  { q: 'Muss eine Praxiswebsite barrierefrei sein?', a: 'Ob eine Praxiswebsite gesetzlich barrierefrei sein muss, hängt vom Einzelfall ab; das Barrierefreiheitsstärkungsgesetz (BFSG) gilt nur für bestimmte Dienstleistungen. Unabhängig davon setzt ' + SITE.brand + ' jede Website nach WCAG 2.2 Stufe AA um, weil viele Patientinnen und Patienten davon profitieren.' },
+  { q: 'Ist die Website DSGVO-konform?', a: 'Die Website wird auf Servern in Deutschland gehostet, Schriften liegen auf dem eigenen Server und externe Dienste laden erst nach Einwilligung. Für Hosting und Pflege erhalten Sie einen Auftragsverarbeitungsvertrag (AVV).' },
+  { q: 'Gehört mir die Website?', a: 'Ja. Code, Texte, Fotos und Domain gehören Ihrer Praxis. Wenn Sie die Pflege kündigen, erhalten Sie alle Dateien und Zugänge.' },
+  { q: 'Astro oder WordPress – was ist besser für meine Praxis?', a: 'Astro ist sehr schnell und sicher, weil keine Datenbank und keine Plugins angreifbar sind; Änderungen übernimmt die Pflege. WordPress eignet sich, wenn Sie Texte regelmäßig selbst ändern möchten. Beide Varianten kosten gleich viel.' },
+];
+
+const projects = [
+  { img: IMG.dental, cat: 'Zahnarztpraxis', place: 'Raum Tübingen', tags: ['Neue Website', 'Texte', 'Barrierefrei'], big: true },
+  { img: IMG.consult, cat: 'Hautarztpraxis', place: 'München', tags: ['WordPress-Theme', 'SEO'] },
+  { img: IMG.waiting, cat: 'Gemeinschaftspraxis', place: 'Stuttgart', tags: ['SEO', 'Google-Profil'] },
+  { img: IMG.xray, cat: 'Radiologie', place: 'Stuttgart', tags: ['Relaunch', 'Eigenes Theme'], big: true },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ...services.map((s) => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.text, provider: { '@id': `${Astro.site}#org` }, areaServed: 'DE', audience: { '@type': 'Audience', audienceType: 'Arztpraxen, Zahnarztpraxen, MVZ' } })),
+];
+---
+<Base
+  title={`Website für Arztpraxis – Praxiswebsites aus Stuttgart | ${SITE.brand}`}
+  description={`${FACTS.what} Texte, Fotos, SEO, GEO und Pflege aus einer Hand. Persönliches Angebot in 24 Stunden.`}
+  schema={schema}
+>
+  <!-- 01 HERO · Editorial Image Layout -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" data-parallax>
+      <img src={IMG.hero} alt="Ärztin im Gespräch mit einem Patienten im Behandlungszimmer" width="2000" height="1125" fetchpriority="high" />
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-card">
+        <p class="eyebrow"><span class="num">01</span> Websites für Arztpraxen, Zahnärzte & MVZ</p>
+        <h1 id="hero-title" data-split>Ihre Praxis&shy;website, die <em>mitarbeitet.</em></h1>
+        <p class="lead" data-stagger>Sie bringt die richtigen Patienten, entlastet Ihr Telefon und findet neue MFAs. Texte, Fotos, Technik und Pflege aus einer Hand.</p>
+        <div class="btn-row" data-reveal>
+          <Button href="#angebot">Angebot in 1 Minute</Button>
+          <Button variant="ghost" attrs={{ 'data-open-contact': '' }} href="#kontakt">Direkt anschreiben</Button>
+        </div>
+      </div>
+      <ul class="hero-trust" data-reveal>
+        <li><Icon name="server" /> Hosting in Deutschland</li>
+        <li><Icon name="access" /> Barrierefrei nach WCAG 2.2 AA</li>
+        <li><Icon name="clock" /> Pflege monatlich kündbar</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 PROBLEM · Scroll Text Highlight -->
+  <section class="section problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">02</span> Kennen Sie das?</p>
+      <h2 id="problem-title" class="sr">Typische Probleme von Praxiswebsites</h2>
+      <p class="highlight" data-highlight>
+        Das Telefon klingelt wegen Öffnungszeiten, die längst online stehen könnten. Die Stellenanzeige für eine MFA bleibt seit Monaten ohne Bewerbung. Die Website hat seit Jahren niemand angefasst – und bei Google steht die Praxis nebenan ganz oben.
+      </p>
+      <div class="problem-foot" data-reveal>
+        <p class="muted">Eine Praxiswebsite ist heute der erste Eindruck für neue Patientinnen, Patienten und Bewerberinnen. Wenn sie veraltet ist, kostet sie Ihr Team jeden Tag Zeit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 STORY · Sticky Split Section -->
+  <section class="section story" aria-labelledby="story-title">
+    <div class="wrap split">
+      <div class="split-sticky">
+        <figure class="portrait">
+          <img src={IMG.portrait} alt={`Porträt von ${SITE.person}`} width="1000" height="1500" loading="lazy" />
+          <figcaption><strong>{SITE.person}</strong><span>{SITE.role}, {SITE.city}</span></figcaption>
+        </figure>
+      </div>
+      <div class="split-scroll">
+        <p class="eyebrow"><span class="num">03</span> Warum Praxen</p>
+        <h2 id="story-title" data-split>Ich kenne Praxen <em>von innen.</em></h2>
+        <div class="story-block" data-reveal>
+          <h3>Mehrere Jahre im IT-Systemhaus für Arztpraxen</h3>
+          <p>{FACTS.who} Dort habe ich Websites, Kampagnen und Praxis-IT für Arztpraxen, Zahnarztpraxen und MVZ betreut – und täglich gesehen, womit Praxisteams wirklich kämpfen.</p>
+        </div>
+        <div class="story-block" data-reveal>
+          <h3>Woran Praxiswebsites scheitern</h3>
+          <p>Selten am Design. Meist fehlt die Zeit für Texte, niemand fühlt sich für Updates zuständig, und die Agentur ist nach dem Launch nicht mehr erreichbar. Das Ergebnis: veraltete Seiten, Sicherheitslücken und ein Telefon, das nicht stillsteht.</p>
+        </div>
+        <div class="story-block" data-reveal>
+          <h3>Daraus ist dieses System entstanden</h3>
+          <p>Ein fester Ansprechpartner, der Texte aus Ihrem Fachwissen schreibt, selbst fotografiert, die Technik versteht und Ihre Website auch nach dem Launch pflegt. Kein „KI-mal-schnell-Projekt“, sondern eine Website, die Sie in den kommenden Jahren nutzen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 LÖSUNG · Asymmetric Bento Grid -->
+  <section class="section solution" aria-labelledby="solution-title">
+    <div class="wrap">
+      <div class="head-asym">
+        <p class="eyebrow"><span class="num">04</span> Die Lösung</p>
+        <h2 id="solution-title" data-split>Eine Website, drei Aufgaben.</h2>
+        <p class="lead">Eine gute Praxiswebsite wird gefunden, überzeugt in Sekunden und nimmt Ihrem Team Arbeit ab.</p>
+      </div>
+      <div class="bento" data-bento>
+        <article class="tile t-find">
+          <div class="i-badge"><Icon name="search" /></div>
+          <h3>Gefunden werden</h3>
+          <p>Bei Google, in Google Maps und in KI-Antworten. Mit SEO, GEO und einem gepflegten Google-Unternehmensprofil.</p>
+          <div class="serp" aria-hidden="true">
+            <div class="serp-q"><Icon name="search" /> Hautarzt in meiner Nähe</div>
+            <div class="serp-r on"><span></span><b>Ihre Praxis</b><i>★★★★★</i></div>
+            <div class="serp-r"><span></span><b></b><i></i></div>
+            <div class="serp-r"><span></span><b></b><i></i></div>
+          </div>
+        </article>
+        <article class="tile t-convince">
+          <img src={IMG.consult} alt="" loading="lazy" width="1600" height="1040" />
+          <div class="tile-over">
+            <h3>Überzeugen</h3>
+            <p>Echte Fotos, verständliche Texte, klare Wege zum Termin.</p>
+          </div>
+        </article>
+        <article class="tile t-relief">
+          <div class="i-badge"><Icon name="calendar" /></div>
+          <h3>Entlasten</h3>
+          <p>FAQ, Online-Termine und Formulare beantworten Fragen, bevor das Telefon klingelt.</p>
+        </article>
+        <article class="tile t-career">
+          <div class="i-badge"><Icon name="team" /></div>
+          <h3>Neue MFAs finden</h3>
+          <p>Eine Karriereseite, die zeigt, warum man bei Ihnen arbeiten möchte – mit Bewerbung in zwei Minuten.</p>
+        </article>
+        <article class="tile t-mini"><Icon name="server" /><span>Hosting in Deutschland</span></article>
+        <article class="tile t-mini"><Icon name="access" /><span>WCAG 2.2 AA</span></article>
+        <article class="tile t-mini"><Icon name="lock" /><span>Kein Plugin-Chaos</span></article>
+        <article class="tile t-mini"><Icon name="key" /><span>Website gehört Ihnen</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 LEISTUNGEN · Accordion Grid mit Bildwechsel -->
+  <section class="section services" id="leistungen" aria-labelledby="services-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">05</span> Leistungen</p>
+      <h2 id="services-title" data-split>Alles, was eine Praxis&shy;website braucht.</h2>
+      <p class="lead services-lead">{FACTS.how}</p>
+      <div class="acc-grid" data-acc>
+        <div class="acc-list">
+          {services.map((s, i) => (
+            <div class={`acc-item${i === 0 ? ' open' : ''}`} data-acc-item data-img={s.img}>
+              <h3>
+                <button aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`acc-${s.id}`} id={`acc-btn-${s.id}`}>
+                  <span class="acc-n">{String(i + 1).padStart(2, '0')}</span>
+                  <Icon name={s.icon} />
+                  <span class="acc-t">{s.title}</span>
+                  <span class="acc-plus"><Icon name="plus" /></span>
+                </button>
+              </h3>
+              <div class="acc-panel" id={`acc-${s.id}`} role="region" aria-labelledby={`acc-btn-${s.id}`}>
+                <div><p>{s.text}</p></div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="acc-media" aria-hidden="true">
+          {services.map((s, i) => <img src={s.img} alt="" loading="lazy" class={i === 0 ? 'on' : ''} data-acc-img width="1600" height="1100" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 ABLAUF · Sticky Split Section -->
+  <section class="section process" id="ablauf" aria-labelledby="process-title">
+    <div class="wrap split">
+      <div class="split-sticky process-head">
+        <p class="eyebrow"><span class="num">06</span> Ablauf</p>
+        <h2 id="process-title" data-split>In vier Schritten online.</h2>
+        <p class="lead">Ihr eigener Aufwand: rund zwei Stunden – für Erstgespräch, Interview und Freigaben.</p>
+        <div class="progress" aria-hidden="true"><span data-progress></span></div>
+      </div>
+      <ol class="steps" data-steps>
+        {steps.map((s, i) => (
+          <li class="step" data-reveal>
+            <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <p class="step-time">{s.time}</p>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07 EINWÄNDE -->
+  <section class="section beliefs" aria-labelledby="beliefs-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">07</span> Ehrliche Antworten</p>
+      <h2 id="beliefs-title" data-split>Drei Gedanken, die fast jede Praxis hat.</h2>
+      <div class="belief-grid">
+        <article class="belief" data-reveal>
+          <p class="b-label">Gedanke</p><p class="b-q">„Eine Website bringt doch keine Patienten.“</p>
+          <p class="b-label t">Tatsache</p><p class="b-a">Die meisten Patientinnen und Patienten suchen online, bevor sie anrufen. Wer bei Google und in KI-Antworten oben steht und dort überzeugt, bekommt die Anfrage.</p>
+        </article>
+        <article class="belief" data-reveal>
+          <p class="b-label">Gedanke</p><p class="b-q">„Dafür habe ich keine Zeit.“</p>
+          <p class="b-label t">Tatsache</p><p class="b-a">Sie brauchen insgesamt rund zwei Stunden. Texte, Fotos, Technik und Abstimmung mit Ihrem Team übernimmt {SITE.brand}.</p>
+        </article>
+        <article class="belief" data-reveal>
+          <p class="b-label">Gedanke</p><p class="b-q">„Technik ist mir zu unsicher.“</p>
+          <p class="b-label t">Tatsache</p><p class="b-a">Darum gibt es keine Plugin-Sammlung, sondern eigenen Code, Hosting in Deutschland, tägliche Backups und einen festen Ansprechpartner.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 TECHNIK -->
+  <section class="section tech" aria-labelledby="tech-title">
+    <div class="wrap">
+      <div class="head-asym">
+        <p class="eyebrow"><span class="num">08</span> Technik</p>
+        <h2 id="tech-title" data-split>Zwei Wege. <em>Sie entscheiden.</em></h2>
+      </div>
+      <div class="tech-grid">
+        <article class="tech-card" data-reveal>
+          <div class="i-badge"><Icon name="code" /></div>
+          <h3>Modern mit Astro</h3>
+          <p>Astro erzeugt schlanke, statische Seiten ohne Datenbank. Das macht die Website sehr schnell und kaum angreifbar. Änderungen übernimmt die Pflege.</p>
+          <ul class="checks"><li><Icon name="check" />Ladezeit meist unter einer Sekunde</li><li><Icon name="check" />Keine Plugin-Updates nötig</li><li><Icon name="check" />Ideal für SEO und GEO</li></ul>
+        </article>
+        <article class="tech-card" data-reveal>
+          <div class="i-badge"><Icon name="wp" /></div>
+          <h3>WordPress mit eigenem Theme</h3>
+          <p>Ein eigenes WordPress-Theme ohne Abhängigkeit von Drittanbieter-Plugins. Sie ändern Texte und Bilder selbst im gewohnten Editor.</p>
+          <ul class="checks"><li><Icon name="check" />Inhalte selbst pflegen</li><li><Icon name="check" />Sicher durch minimalen Plugin-Einsatz</li><li><Icon name="check" />Gleicher Preis wie Astro</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 PROJEKTE · Editorial Image Layouts -->
+  <section class="section projects" id="projekte" aria-labelledby="projects-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">09</span> Projekte</p>
+      <h2 id="projects-title" data-split>Ausgewählte Praxis&shy;websites.</h2>
+      <p class="lead">Aus Rücksicht auf unsere Kunden zeigen wir Projekte ohne Praxisnamen.</p>
+      <div class="proj-grid">
+        {projects.map((p, i) => (
+          <figure class={`proj ${p.big ? 'big' : ''} p${i}`} data-reveal>
+            <div class="proj-img"><img src={p.img} alt={`Website-Projekt: ${p.cat} in ${p.place}`} loading="lazy" width="1600" height="1000" data-proj-img /></div>
+            <figcaption>
+              <span class="proj-cat">{p.cat} · {p.place}</span>
+              <span class="tags">{p.tags.map((t) => <span>{t}</span>)}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 VALUE STACK -->
+  <section class="section stack" aria-labelledby="stack-title">
+    <div class="wrap stack-grid">
+      <div>
+        <p class="eyebrow"><span class="num">10</span> Das bekommen Sie</p>
+        <h2 id="stack-title" data-split>Alles aus einer Hand.</h2>
+        <p class="lead">Kein Koordinieren zwischen Fotograf, Texter, Webdesigner und IT. Ein Ansprechpartner, ein Festpreis.</p>
+        <Button href="#angebot">Ihr Angebot in 24 Stunden</Button>
+      </div>
+      <ul class="stack-list" data-reveal>
+        {['Individuelles Webdesign für Ihre Praxis', 'Texte aus Ihrem Fachwissen', 'Fotoshooting und Praxisfilm vor Ort', 'Barrierefreiheit nach WCAG 2.2 AA', 'DSGVO-konforme Umsetzung inkl. AVV', 'SEO, GEO und Google-Unternehmensprofil', 'Online-Termine und Karriereseite', 'Hosting auf Servern in Deutschland', 'Pflege, Backups und Updates', 'Ein fester Ansprechpartner'].map((x) => <li><Icon name="check" />{x}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 GARANTIE -->
+  <section class="section guarantee" aria-labelledby="g-title">
+    <div class="wrap">
+      <p class="eyebrow light"><span class="num">11</span> Ihr Risiko: gering</p>
+      <h2 id="g-title" data-split>Sie zahlen die zweite Hälfte erst, wenn Ihre Website online ist.</h2>
+      <div class="g-grid">
+        <div data-reveal><Icon name="clock" /><h3>50 / 50</h3><p>50 % bei Auftrag, 50 % beim Go-live.</p></div>
+        <div data-reveal><Icon name="calendar" /><h3>Monatlich kündbar</h3><p>Die Pflege ist ohne Mindestlaufzeit.</p></div>
+        <div data-reveal><Icon name="key" /><h3>Gehört Ihnen</h3><p>Code, Inhalte und Domain gehören Ihrer Praxis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 PFLEGE -->
+  <section class="section care" aria-labelledby="care-title">
+    <div class="wrap">
+      <div class="head-asym">
+        <p class="eyebrow"><span class="num">12</span> Pflege</p>
+        <h2 id="care-title" data-split>Nach dem Launch geht es erst los.</h2>
+      </div>
+      <div class="care-grid">
+        <article class="care-card" data-reveal>
+          <h3>Basis</h3>
+          <p class="muted">Für Praxen, deren Inhalte sich selten ändern.</p>
+          <ul class="checks"><li><Icon name="check" />Hosting in Deutschland & SSL</li><li><Icon name="check" />Tägliche Backups</li><li><Icon name="check" />Updates & Sicherheits-Monitoring</li><li><Icon name="check" />Monatlich kündbar</li></ul>
+        </article>
+        <article class="care-card featured" data-reveal>
+          <p class="badge">Empfohlen</p>
+          <h3>Rundum</h3>
+          <p class="muted">Für Praxen, die sich um nichts kümmern möchten.</p>
+          <ul class="checks"><li><Icon name="check" />Alles aus Basis</li><li><Icon name="check" />1 Stunde Änderungen pro Monat</li><li><Icon name="check" />Antwort am selben Werktag</li><li><Icon name="check" />Kurzer Monatsbericht</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow"><span class="num">13</span> Häufige Fragen</p>
+        <h2 id="faq-title" data-split>Was Praxen vorher wissen möchten.</h2>
+        <p class="muted small">Zuletzt aktualisiert: <time datetime={SITE.updated}>20. Dezember 2026</time> · {SITE.person}</p>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary><h3>{f.q}</h3><span class="acc-plus"><Icon name="plus" /></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 ABSCHLUSS-CTA + KONFIGURATOR -->
+  <section class="final" id="angebot" aria-labelledby="final-title">
+    <div class="final-media"><img src={IMG.dental} alt="" loading="lazy" width="2000" height="1336" /></div>
+    <div class="wrap final-grid">
+      <div class="final-copy">
+        <p class="eyebrow light"><span class="num">14</span> Ihr persönliches Angebot</p>
+        <h2 id="final-title" data-stagger>Lassen Sie Ihre Website für Ihre Praxis arbeiten.</h2>
+        <p>5 kurze Fragen, unverbindlich. Sie erhalten Ihr Angebot innerhalb von 24 Stunden.</p>
+        <div class="final-alt">
+          <p>Lieber direkt sprechen?</p>
+          <a href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
+          <a href="#kontakt" data-open-contact><Icon name="chat" /> Direkt anschreiben</a>
+        </div>
+      </div>
+      <Configurator />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 48px; overflow: hidden; }
+  .hero-media { position: absolute; top: 0; right: 0; width: 64%; height: 88%; border-bottom-left-radius: 40px; overflow: hidden; }
+  .hero-media img { width: 100%; height: 115%; object-fit: cover; }
+  .hero-grid { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 40px; }
+  .hero-card { background: var(--bg); padding: clamp(24px, 3vw, 48px) clamp(0px, 3vw, 48px) 0 0; border-top-right-radius: 40px; }
+  .hero h1 { max-width: 12ch; font-size: clamp(2.8rem, 6.2vw, 5.8rem); }
+  .hero .lead { max-width: 46ch; margin-bottom: 32px; }
+  .hero-trust { list-style: none; padding: 20px 24px; margin: 0; display: grid; gap: 12px; justify-self: end; background: rgba(246,244,239,.92); backdrop-filter: blur(8px); border-radius: 20px; font-size: .95rem; }
+  .hero-trust li { display: flex; align-items: center; gap: 12px; }
+  .hero-trust :global(svg) { width: 22px; height: 22px; color: var(--accent); }
+  @media (max-width: 900px) {
+    .hero { align-items: flex-start; padding-top: 100px; }
+    .hero-media { position: relative; width: 100%; height: 46vh; border-radius: 0 0 28px 28px; order: -1; }
+    .hero { flex-direction: column; }
+    .hero-grid { grid-template-columns: 1fr; margin-top: -40px; padding-left: 0; }
+    .hero-card { border-radius: 0 28px 0 0; padding: 28px 20px 0 var(--pad); }
+    .hero-trust { justify-self: stretch; }
+  }
+
+  /* PROBLEM */
+  .highlight { font-family: var(--serif); font-size: clamp(1.8rem, 4.2vw, 3.6rem); line-height: 1.18; letter-spacing: -0.02em; max-width: 24ch; margin: 0; }
+  .problem-foot { margin-top: 56px; margin-left: auto; max-width: 520px; }
+
+  /* SPLIT */
+  .split { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
+  .split-sticky { position: sticky; top: 110px; }
+  .portrait { margin: 0; border-radius: var(--radius); overflow: hidden; position: relative; aspect-ratio: 4/5; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait figcaption { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(246,244,239,.94); border-radius: 16px; padding: 14px 18px; display: grid; }
+  .portrait figcaption span { font-size: .88rem; color: var(--ink-2); }
+  .story-block { padding: 40px 0; border-top: 1px solid var(--line); }
+  .story-block:first-of-type { margin-top: 24px; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .split-sticky { position: relative; top: 0; } .portrait { aspect-ratio: 1; max-width: 420px; } }
+
+  /* HEAD ASYM */
+  .head-asym { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 64px; }
+  .head-asym .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
+  .head-asym h2 { margin: 0; }
+  .head-asym .lead { margin: 0 0 .4em; }
+  @media (max-width: 800px) { .head-asym { grid-template-columns: 1fr; } }
+
+  /* BENTO */
+  .bento { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(120px, auto); gap: 16px; }
+  .tile { background: var(--white); border-radius: var(--radius); padding: 32px; position: relative; overflow: hidden; border: 1px solid var(--line); }
+  .tile h3 { margin-top: 20px; }
+  .tile p { color: var(--ink-2); margin: 0; }
+  .t-find { grid-column: span 7; grid-row: span 3; background: var(--ink); color: var(--white); border: 0; }
+  .t-find p { color: #b9c0c4; max-width: 40ch; }
+  .t-find .i-badge { background: #22302f; color: #8fd0c6; }
+  .t-convince { grid-column: span 5; grid-row: span 3; padding: 0; min-height: 380px; }
+  .t-convince img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tile-over { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(246,244,239,.95); border-radius: 16px; padding: 20px 22px; }
+  .tile-over h3 { margin: 0 0 6px; }
+  .t-relief { grid-column: span 4; grid-row: span 2; background: var(--accent-soft); border: 0; }
+  .t-relief .i-badge { background: var(--white); }
+  .t-career { grid-column: span 4; grid-row: span 2; }
+  .t-mini { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 22px; font-weight: 500; font-size: .95rem; }
+  .t-mini :global(svg) { color: var(--accent); }
+  .serp { margin-top: 32px; background: #1e2529; border-radius: 16px; padding: 18px; display: grid; gap: 10px; max-width: 460px; }
+  .serp-q { display: flex; gap: 10px; align-items: center; background: #2a3236; border-radius: 99px; padding: 10px 16px; font-size: .9rem; color: #d7dcde; }
+  .serp-q :global(svg) { width: 18px; height: 18px; }
+  .serp-r { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 12px; }
+  .serp-r span { width: 34px; height: 34px; border-radius: 10px; background: #2a3236; }
+  .serp-r b { height: 10px; border-radius: 6px; background: #2a3236; font-weight: 500; }
+  .serp-r.on { background: #0f5d57; }
+  .serp-r.on span { background: #8fd0c6; }
+  .serp-r.on b { background: none; height: auto; color: var(--white); }
+  .serp-r i { font-style: normal; color: #f3c969; font-size: .85rem; letter-spacing: 2px; }
+  @media (max-width: 1000px) { .t-find, .t-convince { grid-column: span 12; } .t-relief, .t-career { grid-column: span 6; } .t-mini { grid-column: span 3; } }
+  @media (max-width: 620px) { .t-relief, .t-career { grid-column: span 12; } .t-mini { grid-column: span 6; } }
+
+  /* ACCORDION GRID */
+  .services { background: var(--white); }
+  .services-lead { margin-bottom: 56px; }
+  .acc-grid { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .acc-item { border-top: 1px solid var(--line); }
+  .acc-item:last-child { border-bottom: 1px solid var(--line); }
+  .acc-item h3 { margin: 0; font-size: inherit; }
+  .acc-item button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 36px 28px 1fr 40px; gap: 16px; align-items: center; padding: 24px 0; cursor: pointer; font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -0.01em; }
+  .acc-item button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .acc-n { font-family: var(--sans); font-size: .85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .acc-item button > :global(svg) { color: var(--accent); }
+  .acc-plus { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform .45s var(--ease), background .3s; }
+  .acc-plus :global(svg) { width: 18px; height: 18px; }
+  .acc-item.open .acc-plus { transform: rotate(45deg); background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+  .acc-panel > div { overflow: hidden; }
+  .acc-panel p { padding: 0 0 28px 80px; color: var(--ink-2); margin: 0; }
+  .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+  .acc-media { position: sticky; top: 110px; aspect-ratio: 4/5; border-radius: var(--radius); overflow: hidden; background: var(--sand); }
+  .acc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
+  .acc-media img.on { opacity: 1; transform: scale(1); }
+  @media (max-width: 900px) { .acc-grid { grid-template-columns: 1fr; } .acc-media { display: none; } .acc-panel p { padding-left: 0; } .acc-item button { grid-template-columns: 28px 1fr 40px; } .acc-n { display: none; } }
+
+  /* PROCESS */
+  .progress { margin-top: 40px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; max-width: 360px; }
+  .progress span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: 32px; padding: 48px 0; border-top: 1px solid var(--line); }
+  .step-n { font-family: var(--serif); font-size: clamp(3.5rem, 7vw, 6rem); line-height: .9; color: var(--accent); font-style: italic; }
+  .step-time { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+  .step h3 { margin-bottom: 10px; }
+  .step p:last-child { color: var(--ink-2); margin: 0; }
+
+  /* BELIEFS */
+  .beliefs { background: var(--bg-2); }
+  .belief-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .belief { background: var(--bg); border-radius: var(--radius); padding: 36px; }
+  .belief:nth-child(2) { transform: translateY(40px); }
+  .b-label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+  .b-label.t { color: var(--accent); margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .b-q { font-family: var(--serif); font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.2; letter-spacing: -0.01em; font-style: italic; margin: 0; }
+  .b-a { color: var(--ink-2); margin: 0; }
+  @media (max-width: 900px) { .belief-grid { grid-template-columns: 1fr; } .belief:nth-child(2) { transform: none; } }
+
+  /* TECH */
+  .tech-grid, .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tech-card, .care-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(28px, 4vw, 48px); position: relative; }
+  .tech-card h3, .care-card h3 { margin-top: 24px; }
+  .checks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .checks li { display: flex; gap: 12px; align-items: flex-start; }
+  .checks :global(svg) { width: 22px; height: 22px; color: var(--accent); flex: none; margin-top: 2px; }
+  @media (max-width: 800px) { .tech-grid, .care-grid { grid-template-columns: 1fr; } }
+
+  /* PROJECTS */
+  .proj-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 64px 24px; margin-top: 64px; }
+  .proj { margin: 0; }
+  .proj-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/11; background: var(--sand); }
+  .proj-img img { width: 100%; height: 118%; object-fit: cover; }
+  .p0 { grid-column: 1 / span 7; }
+  .p1 { grid-column: 9 / span 4; margin-top: 160px; }
+  .p1 .proj-img, .p2 .proj-img { aspect-ratio: 4/5; }
+  .p2 { grid-column: 2 / span 4; margin-top: -180px; }
+  .p3 { grid-column: 6 / span 7; margin-top: 80px; }
+  figcaption { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+  .proj-cat { font-family: var(--serif); font-size: 1.25rem; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tags span { font-size: .8rem; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; }
+  @media (max-width: 800px) { .proj-grid { gap: 40px; grid-template-columns: 1fr; } .p0, .p1, .p2, .p3 { grid-column: 1 / -1; margin-top: 0; } }
+
+  /* STACK */
+  .stack { background: var(--white); }
+  .stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .stack-grid .lead { margin-bottom: 32px; }
+  .stack-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .stack-list li { display: flex; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 1.08rem; }
+  .stack-list :global(svg) { color: var(--accent); width: 24px; height: 24px; }
+  @media (max-width: 800px) { .stack-grid { grid-template-columns: 1fr; } }
+
+  /* GUARANTEE */
+  .guarantee { background: var(--accent); color: var(--white); }
+  .guarantee h2 { max-width: 18ch; }
+  .light { color: #bfe0da; }
+  .light .num { color: var(--white); }
+  .light::after { background: #3f807a; }
+  .g-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .g-grid > div { border-top: 1px solid #3f807a; padding-top: 24px; }
+  .g-grid :global(svg) { width: 32px; height: 32px; color: #bfe0da; }
+  .g-grid h3 { margin: 16px 0 6px; }
+  .g-grid p { color: #d5ebe7; margin: 0; }
+  @media (max-width: 800px) { .g-grid { grid-template-columns: 1fr; } }
+
+  /* CARE */
+  .care-card.featured { background: var(--ink); color: var(--white); border: 0; }
+  .care-card.featured .muted { color: #b9c0c4; }
+  .care-card.featured :global(.checks svg) { color: #8fd0c6; }
+  .badge { position: absolute; top: 28px; right: 28px; margin: 0; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; background: var(--accent); padding: 6px 12px; border-radius: 99px; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .faq-grid > div:first-child { position: sticky; top: 110px; }
+  .small { font-size: .9rem; }
+  .faq-item { border-top: 1px solid var(--line); }
+  .faq-item:last-child { border-bottom: 1px solid var(--line); }
+  .faq-item summary { list-style: none; display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 24px 0; cursor: pointer; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item h3 { margin: 0; font-size: clamp(1.15rem, 1.7vw, 1.4rem); }
+  .faq-item[open] .acc-plus { transform: rotate(45deg); background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .faq-item p { color: var(--ink-2); padding-bottom: 24px; margin: 0; }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: 32px; } .faq-grid > div:first-child { position: relative; top: 0; } }
+
+  /* FINAL */
+  .final { position: relative; padding: clamp(96px, 12vw, 160px) 0; color: var(--white); overflow: hidden; }
+  .final-media { position: absolute; inset: 0; }
+  .final-media img { width: 100%; height: 100%; object-fit: cover; }
+  .final-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(14,24,24,.92) 0%, rgba(14,24,24,.78) 45%, rgba(14,24,24,.45) 100%); }
+  .final-grid { position: relative; display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .final-copy h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
+  .final-copy p { color: #dfe7e5; }
+  .final-alt { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+  .final-alt p { margin: 0; width: 100%; font-size: .9rem; color: #bfe0da; }
+  .final-alt a { display: inline-flex; gap: 8px; align-items: center; text-decoration: none; font-weight: 500; color: var(--white); }
+  .final-alt :global(svg) { width: 20px; height: 20px; }
+  @media (max-width: 900px) { .final-grid { grid-template-columns: 1fr; } }
+</style>

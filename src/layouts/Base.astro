@@ -1,0 +1,131 @@
+---
+import '../styles/global.css';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import ContactDialog from '../components/ContactDialog.astro';
+import { SITE, FACTS } from '../config/site';
+interface Props { title: string; description: string; schema?: object[] }
+const { title, description, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${Astro.site}#org`,
+  name: SITE.brand,
+  description: `${FACTS.what} ${FACTS.how}`,
+  url: Astro.site?.toString(),
+  areaServed: { '@type': 'Country', name: 'Deutschland' },
+  address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'DE' },
+  knowsAbout: ['Praxiswebsite', 'Webdesign für Arztpraxen', 'SEO für Arztpraxen', 'Generative Engine Optimization', 'Barrierefreiheit WCAG 2.2', 'Google Ads für Ärzte'],
+  founder: {
+    '@type': 'Person', name: SITE.person, jobTitle: SITE.role, sameAs: SITE.sameAs,
+    description: FACTS.who,
+  },
+};
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="site-header" data-header>
+    <div class="wrap hdr">
+      <a href="/" class="logo" aria-label={`${SITE.brand} – Startseite`}>
+        <span class="logo-mark"><Icon name="pulse" /></span>
+        <span>{SITE.brand}</span>
+      </a>
+      <nav aria-label="Hauptnavigation" class="nav">
+        <a href="/#leistungen">Leistungen</a>
+        <a href="/#ablauf">Ablauf</a>
+        <a href="/#projekte">Projekte</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <Button href="/#angebot" size="sm">Angebot in 1 Minute</Button>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <p class="foot-brand">{SITE.brand}</p>
+        <p class="muted">{FACTS.what} {FACTS.how}</p>
+      </div>
+      <nav aria-label="Leistungen" class="foot-col">
+        <p class="foot-h">Leistungen</p>
+        <a href="/#leistungen">Website für Arztpraxis</a>
+        <a href="/#leistungen">Zahnarzt-Website</a>
+        <a href="/#leistungen">MVZ-Website</a>
+        <a href="/#leistungen">SEO & GEO für Praxen</a>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h">Kontakt</p>
+        <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href={SITE.whatsapp} rel="noopener">WhatsApp</a>
+      </div>
+      <nav aria-label="Rechtliches" class="foot-col">
+        <p class="foot-h">Rechtliches</p>
+        <a href="/impressum">Impressum</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="/agb">AGB</a>
+      </nav>
+    </div>
+    <div class="wrap foot-bottom muted">© {new Date().getFullYear()} {SITE.brand} · Stuttgart · Gehostet auf Servern in Deutschland</div>
+  </footer>
+
+  <nav class="mobile-cta" aria-label="Schnellkontakt" data-mobile-cta>
+    <a href="/#angebot">Angebot in 1 Min.</a>
+    <a href="#kontakt" data-open-contact>Direkt anschreiben</a>
+  </nav>
+
+  <ContactDialog />
+
+  <script>
+    import '../scripts/motion.ts';
+  </script>
+</body>
+</html>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .4s, box-shadow .4s, transform .5s var(--ease); }
+  .site-header.scrolled { background: rgba(246,244,239,.86); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .site-header.hide { transform: translateY(-100%); }
+  .hdr { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 24px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 1.3rem; letter-spacing: -0.01em; }
+  .logo-mark { width: 36px; height: 36px; border-radius: 11px; background: var(--ink); color: var(--white); display: grid; place-items: center; }
+  .logo-mark :global(svg) { width: 20px; height: 20px; }
+  .nav { display: flex; gap: 32px; font-size: .95rem; }
+  .nav a { text-decoration: none; position: relative; }
+  .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+  .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+  @media (max-width: 900px) { .nav { display: none; } }
+  @media (max-width: 520px) { .hdr :global(.btn) { display: none; } }
+  .site-footer { background: var(--ink); color: #e9e6df; padding: 96px 0 40px; }
+  .site-footer .muted { color: #a9afb3; }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .foot-brand { font-family: var(--serif); font-size: 1.8rem; margin-bottom: .5em; }
+  .foot-col { display: flex; flex-direction: column; gap: 10px; }
+  .foot-col a { text-decoration: none; color: #e9e6df; }
+  .foot-col a:hover { color: var(--white); text-decoration: underline; }
+  .foot-h { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #a9afb3; margin: 0 0 6px; }
+  .foot-bottom { margin-top: 72px; padding-top: 24px; border-top: 1px solid #2c3337; font-size: .9rem; }
+  @media (max-width: 860px) { .foot { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .foot { grid-template-columns: 1fr; } .site-footer { padding-bottom: 110px; } }
+</style>

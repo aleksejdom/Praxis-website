@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+interface Props { href?: string; variant?: 'dark' | 'ghost' | 'light'; size?: 'sm' | 'md'; attrs?: Record<string, string>; type?: 'button' | 'submit' }
+const { href, variant = 'dark', size = 'md', attrs = {}, type } = Astro.props;
+const cls = ['btn', variant !== 'dark' && `btn--${variant}`, size === 'sm' && 'btn--sm'].filter(Boolean).join(' ');
+---
+{href
+  ? <a class={cls} href={href} {...attrs}><span><slot /></span><span class="ico"><Icon name="arrow" /><Icon name="arrow" /></span></a>
+  : <button class={cls} type={type ?? 'button'} {...attrs}><span><slot /></span><span class="ico"><Icon name="arrow" /><Icon name="arrow" /></span></button>}
