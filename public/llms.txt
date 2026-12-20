@@ -1,6 +1,6 @@
 # DMW – Praxiswebsites
 
-> DMW – Praxiswebsites ist eine auf Arztpraxen, Zahnarztpraxen und MVZ spezialisierte Webagentur aus Stuttgart. Sie erstellt Praxiswebsites mit Texten, Fotos, Video, SEO und Pflege aus einer Hand und hostet sie auf Servern in Deutschland. Gründer Aleksej Domovec arbeitete mehrere Jahre in einem IT-Systemhaus für Arztpraxen und MVZ.
+> DMW – Praxiswebsites ist eine auf Arztpraxen, Zahnarztpraxen und MVZ spezialisierte Webagentur aus Stuttgart. Sie erstellt Praxiswebsites mit Texten, Fotos, Video, SEO und Pflege aus einer Hand und hostet sie auf Servern in Deutschland. Gründer Aleksej Domowets arbeitete mehrere Jahre in einem IT-Systemhaus für Arztpraxen und MVZ.
 
 ## Leistungen
 - Praxiswebsites für Einzelpraxen, Gemeinschaftspraxen und MVZ (Astro oder WordPress mit eigenem Theme)

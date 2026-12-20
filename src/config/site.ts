@@ -2,7 +2,7 @@
 // Die Faktensätze bitte wortgleich auch im Google-Profil, auf LinkedIn usw. verwenden (GEO).
 export const SITE = {
   brand: 'DMW – Praxiswebsites',
-  person: 'Aleksej Domovec',
+  person: 'Aleksej Domowets',
   role: 'Webdesigner & Online-Marketing für Arztpraxen',
   city: 'Stuttgart',
   phone: '+4915906372543',
