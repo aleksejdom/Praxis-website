@@ -308,7 +308,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       const next = cards[i + 1];
       if (next) {
         const nextTop = () => parseFloat(getComputedStyle(next).top) || 0;
-        gsap.fromTo(card, { scale: 1, filter: 'brightness(1)' }, { scale: .93, filter: 'brightness(.94)', ease: 'none', immediateRender: false,
+        gsap.fromTo(card, { scale: 1 }, { scale: .93, ease: 'none', immediateRender: false,
           scrollTrigger: { trigger: next, start: 'top bottom', end: () => `top ${nextTop()}px`, scrub: .5, invalidateOnRefresh: true } });
       }
     });
@@ -335,12 +335,22 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-stack-card]'));
   const vids = cards.map((c) => c.querySelector('video') as HTMLVideoElement);
   let active = -1;
-  const load = (v?: HTMLVideoElement) => { if (v && !v.src && v.dataset.src) v.src = v.dataset.src; };
+  const load = (v?: HTMLVideoElement) => {
+    if (!v || v.src || !v.dataset.src) return;
+    v.addEventListener('loadeddata', () => v.classList.add('ready'), { once: true });
+    v.preload = 'auto'; v.src = v.dataset.src; v.load();
+  };
+  // Alle Videos rechtzeitig vorladen, sobald die Sektion in die Nähe kommt (kein Aufblitzen)
+  const stack = document.querySelector('[data-stack]');
+  if (stack) {
+    const pre = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { vids.forEach(load); pre.disconnect(); } }, { rootMargin: '150% 0px' });
+    pre.observe(stack);
+  }
   const setActive = (i: number) => {
     if (i === active) return;
     active = i;
     vids.forEach((v, k) => {
-      if (k === i) { load(v); load(vids[k + 1]); if (!reduce) { v.currentTime = 0; v.play().catch(() => {}); } }
+      if (k === i) { load(v); if (!reduce) v.play().catch(() => {}); }
       else v.pause();
     });
   };
