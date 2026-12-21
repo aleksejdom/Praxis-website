@@ -414,8 +414,8 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
   if (v) {
     const m = window.matchMedia('(max-width: 900px)').matches ? 'm' : 'd';
-    v.poster = `/media/hero-${m}.webp?v=4`;
+    v.poster = `/media/hero-${m}.webp?v=5`;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.removeAttribute('autoplay');
-    else { v.src = `/media/hero-${m}.mp4?v=4`; v.play().catch(() => {}); }
+    else { v.src = `/media/hero-${m}.mp4?v=5`; v.play().catch(() => {}); }
   }
 }
