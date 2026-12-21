@@ -18,6 +18,7 @@
 
 ## Wichtige Seiten
 - [Startseite](/): Leistungen, Ablauf, Projekte, FAQ, Angebots-Konfigurator
+- [Webdesign für Arztpraxen](/webdesign-arztpraxis/): individuelles Design, Designsystem, Barrierefreiheit, klickbarer Prototyp
 - [Website für Zahnarztpraxis](/zahnarzt-website/): Zahnarzt-Websites, Werberecht (HWG), Online-Termin, ZFA-Recruiting
 - [MVZ-Website](/mvz-website/): Standortseiten, Fachbereiche, Ärzteprofile, Pflege
 - [SEO & GEO für Arztpraxen](/seo-fuer-arztpraxen/): Google-Unternehmensprofil, lokales SEO, KI-Sichtbarkeit

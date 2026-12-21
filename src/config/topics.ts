@@ -22,6 +22,45 @@ export interface Topic {
 
 export const TOPICS: Topic[] = [
   {
+    slug: 'webdesign-arztpraxis',
+    keyword: 'Webdesign Arztpraxis',
+    nav: 'Webdesign für Arztpraxen',
+    title: 'Webdesign für Arztpraxen – individuell statt Vorlage | DMW – Praxiswebsites',
+    description: 'Webdesign für Arztpraxen aus Stuttgart: individuelles Design statt Baukasten, echte Fotos, barrierefrei nach WCAG 2.2 und für das Smartphone gebaut. Ab 1.200 € netto.',
+    eyebrow: 'Webdesign für Arztpraxen',
+    h1: 'Webdesign, das nach <em>Ihrer Praxis</em> aussieht.',
+    lead: 'Patienten entscheiden in wenigen Sekunden, ob sie einer Praxis vertrauen. Gutes Webdesign sorgt dafür, dass dieser erste Eindruck stimmt – ruhig, klar und unverwechselbar.',
+    answer: `${B} entwirft das Webdesign jeder Praxiswebsite individuell, ohne Baukasten und ohne gekaufte Vorlage. Grundlage sind das Erscheinungsbild der Praxis, echte Fotos aus den eigenen Räumen und eine Umsetzung nach WCAG 2.2 Stufe AA. Webdesign für eine Einzelpraxis kostet ab 1.200 € netto, für eine Gemeinschaftspraxis ab 4.400 € und für ein MVZ ab 6.500 €.`,
+    sections: [
+      { h2: 'Was gutes Webdesign für eine Arztpraxis ausmacht', p: [
+        'Webdesign für Arztpraxen ist kein Schmuck, sondern Orientierung. Patienten kommen mit einer Frage auf die Seite: Hat die Praxis heute geöffnet? Behandelt sie mein Problem? Wie bekomme ich einen Termin? Ein gutes Design beantwortet diese Fragen, bevor jemand danach suchen muss.',
+        'Dazu gehören viel Weißraum, eine gut lesbare Schrift, wenige ruhige Farben und eine klare Rangfolge auf jeder Seite. Termin, Telefon und Öffnungszeiten sind auf dem Smartphone immer mit einem Daumen erreichbar.' ],
+        list: ['Klare Hierarchie: das Wichtigste zuerst', 'Ruhige Farbwelt aus dem Erscheinungsbild der Praxis', 'Echte Fotos statt Stockbilder', 'Termin und Telefon immer in Reichweite'] },
+      { h2: 'Vom Logo bis zur letzten Unterseite', p: [
+        'Viele Praxen haben ein Logo, aber kein durchgängiges Erscheinungsbild. Im Webdesign wird daraus ein kleines Designsystem: Farben, Schriften, Bildstil, Icons und Bausteine wie Leistungskacheln, Team-Karten oder FAQ. So sieht jede Seite gleich gut aus, auch wenn später neue Inhalte dazukommen.',
+        'Sie sehen den Entwurf früh als klickbaren Prototyp, nicht als PDF. Änderungswünsche fließen ein, bevor programmiert wird. Auf Wunsch entstehen auch Visitenkarten, Praxisschild oder Social-Media-Vorlagen im selben Stil.' ] },
+    ],
+    features: [
+      { t: 'Individuelles Design', d: 'Entworfen für Ihre Praxis, nicht aus einer Vorlage – passend zu Fachrichtung und Zielgruppe.' },
+      { t: 'Mobil zuerst', d: 'Die meisten Patienten kommen über das Smartphone. Dort wird das Design zuerst geplant.' },
+      { t: 'Barrierefrei', d: 'WCAG 2.2 Stufe AA: ausreichende Kontraste, gut lesbare Schrift, Bedienung per Tastatur.' },
+      { t: 'Echte Bildsprache', d: 'Fotos aus Ihrer Praxis und von Ihrem Team, auf Wunsch mit kurzem Praxisfilm.' },
+      { t: 'Ruhige Animationen', d: 'Dezente Bewegung, die führt statt ablenkt – abschaltbar für Menschen, die Bewegung meiden.' },
+      { t: 'Klickbarer Prototyp', d: 'Sie sehen und testen das Design, bevor programmiert wird.' },
+    ],
+    price: { h2: 'Was kostet Webdesign für eine Arztpraxis?', rows: [
+      ['Einzelpraxis', 'ab 1.200 €'], ['Gemeinschaftspraxis', 'ab 4.400 €'], ['MVZ', 'ab 6.500 €'],
+      ['Fotoshooting, Texte, Printmedien', 'nach Wunsch zubuchbar'] ],
+      note: 'Alle Preise netto, Design und Umsetzung inklusive. Den Festpreis erhalten Sie über den Konfigurator innerhalb von 24 Stunden.' },
+    faqs: [
+      { q: 'Was kostet Webdesign für eine Arztpraxis?', a: `Webdesign für eine Arztpraxis kostet bei ${B} ab 1.200 € netto für eine Einzelpraxis, ab 4.400 € für eine Gemeinschaftspraxis und ab 6.500 € für ein MVZ. Darin sind Design und technische Umsetzung enthalten; Fotoshooting und Texte sind zubuchbar.` },
+      { q: 'Warum kein Baukasten oder fertiges Template?', a: 'Vorlagen sehen bei vielen Praxen gleich aus und bringen oft unnötigen Code mit, der die Seite langsamer macht. Ein individuelles Design passt zur Praxis, lädt schneller und lässt sich gezielt barrierefrei umsetzen.' },
+      { q: 'Kann das Design zu unserem bestehenden Logo passen?', a: 'Ja. Das Webdesign baut auf Ihrem Logo und Ihren Farben auf. Gibt es noch kein durchgängiges Erscheinungsbild, entsteht dabei ein kleines Designsystem, das auch für Print und Social Media nutzbar ist.' },
+      { q: 'Sehen wir das Design, bevor programmiert wird?', a: 'Ja. Sie erhalten früh einen klickbaren Prototyp, den Sie am Rechner und auf dem Smartphone testen können. Änderungswünsche werden vor der Programmierung eingearbeitet.' },
+    ],
+    related: ['zahnarzt-website', 'mvz-website', 'seo-fuer-arztpraxen'],
+  },
+  {
     slug: 'zahnarzt-website',
     keyword: 'Website für Zahnarztpraxis',
     nav: 'Zahnarzt-Website',
@@ -57,7 +96,7 @@ export const TOPICS: Topic[] = [
       { q: 'Darf ich auf meiner Zahnarzt-Website Vorher-Nachher-Bilder zeigen?', a: 'Vorher-Nachher-Bilder sind nach dem Heilmittelwerbegesetz nur eingeschränkt zulässig, besonders bei ästhetischen Eingriffen ohne medizinische Notwendigkeit. Im Zweifel sollte die Darstellung vorab mit der Kammer oder einer Fachanwältin abgestimmt werden.' },
       { q: 'Kann ich Doctolib in meine Zahnarzt-Website einbinden?', a: 'Ja. Doctolib und andere Terminsysteme lassen sich als Button oder eingebettetes Widget einbinden. Das Widget lädt erst nach Einwilligung, damit die Website DSGVO-konform bleibt.' },
     ],
-    related: ['mvz-website', 'recruiting-mfa-zfa', 'seo-fuer-arztpraxen'],
+    related: ['webdesign-arztpraxis', 'recruiting-mfa-zfa', 'seo-fuer-arztpraxen'],
   },
   {
     slug: 'mvz-website',
@@ -94,7 +133,7 @@ export const TOPICS: Topic[] = [
       { q: 'Braucht jeder MVZ-Standort eine eigene Seite?', a: 'Ja, das ist sinnvoll. Eine eigene Standortseite mit Adresse, Öffnungszeiten und Team hilft Patienten bei der Orientierung und ist die Grundlage dafür, dass jeder Standort bei Google und in Kartendiensten gefunden wird.' },
       { q: 'Können wir die MVZ-Website selbst pflegen?', a: 'Ja. Mit WordPress und einem eigenen Theme kann Ihr Team Sprechzeiten, Vertretungen und Stellenanzeigen selbst ändern. Alternativ übernimmt der Wartungsvertrag diese Änderungen.' },
     ],
-    related: ['recruiting-mfa-zfa', 'seo-fuer-arztpraxen', 'zahnarzt-website'],
+    related: ['webdesign-arztpraxis', 'recruiting-mfa-zfa', 'zahnarzt-website'],
   },
   {
     slug: 'seo-fuer-arztpraxen',
