@@ -2,7 +2,6 @@
 const g = (name: string) => `/img/gen/${name}.webp`;
 export const IMG = {
   hero: g('hero'),
-  heroNight: g('hero-night'),
   portrait: '/img/aleksej-domowets.webp',
   ueberzeugen: g('ueberzeugen'),
   abschluss: g('abschluss'),

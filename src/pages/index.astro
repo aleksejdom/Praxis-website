@@ -65,8 +65,8 @@ const schema = [
   <!-- 01 HERO · Editorial Image Layout -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media" data-parallax>
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster={IMG.hero} src="/vid/hero.mp4" data-hero-video
-        aria-label="Laptop auf einem Holztisch: Praxiswebsites wechseln sich auf dem Bildschirm ab, das Licht im Raum wechselt von Tag zu Nacht"></video>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="/media/hero-d.webp" data-hero-video
+        aria-label="Schwarzer Bildschirm: moderne Website-Elemente fliegen herein, setzen sich zu einer Praxiswebsite zusammen und ordnen sich zu Dashboard und Mobilansicht um"></video>
     </div>
     <div class="wrap hero-grid">
       <div class="hero-card">
@@ -501,7 +501,7 @@ const schema = [
   /* HERO */
   .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 48px; overflow: hidden; }
   .hero-media { position: absolute; top: 0; right: 0; width: 64%; height: 88%; border-bottom-left-radius: 40px; overflow: hidden; }
-  .hero-video { width: 100%; height: 115%; object-fit: cover; object-position: 88% 85%; display: block; }
+  .hero-video { width: 100%; height: 115%; object-fit: cover; object-position: 100% 0%; display: block; }
   .hero-grid { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 40px; }
   .hero-card { background: var(--bg); padding: clamp(24px, 3vw, 48px) clamp(0px, 3vw, 48px) 0 0; border-top-right-radius: 40px; }
   .hero h1 { max-width: 12ch; font-size: clamp(2.8rem, 6.2vw, 5.8rem); }
@@ -512,6 +512,7 @@ const schema = [
   @media (max-width: 900px) {
     .hero { align-items: flex-start; padding-top: 100px; min-height: 0; padding-bottom: 30px; }
     .hero-media { position: relative; width: 100%; height: 46vh; border-radius: 0 0 28px 28px; order: -1; }
+    .hero-video { height: 100%; object-position: 50% 50%; }
     .hero { flex-direction: column; }
     .hero-grid { grid-template-columns: 1fr; margin-top: -40px; padding-left: 0; }
     .hero-card { border-radius: 0 28px 0 0; padding: 28px 20px 0 var(--pad); }

@@ -412,5 +412,10 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 // Hero-Video: bei reduzierter Bewegung nur das Standbild
 {
   const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  if (v) {
+    const m = window.matchMedia('(max-width: 900px)').matches ? 'm' : 'd';
+    v.poster = `/media/hero-${m}.webp`;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.removeAttribute('autoplay');
+    else { v.src = `/media/hero-${m}.mp4`; v.play().catch(() => {}); }
+  }
 }
