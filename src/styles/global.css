@@ -108,3 +108,7 @@ em { font-style: italic; color: var(--accent); }
 @media (max-width: 800px) {
   p, .lead { line-height: 1.2 !important; }
 }
+
+/* Listenpunkte: kompaktere Zeilenhöhe */
+li { line-height: 1.4; }
+@media (max-width: 800px) { li { line-height: 1.25; } }
