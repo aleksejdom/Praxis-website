@@ -408,29 +408,49 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   }
 }
 
-// Hero-Video: weicher Crossfade-Loop zwischen zwei Video-Elementen (kein harter Sprung)
+
+// Hero-Szene: echte Referenzen im Laptop-Bildschirm (perspektivisch gemappt), wechseln sich ab
 {
-  const wrap = document.querySelector<HTMLElement>('[data-hero-vid]');
-  if (wrap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const [a, b] = Array.from(wrap.querySelectorAll('video'));
-    let cur = a, nxt = b, fading = false;
-    const FADE = 1.2;
-    const start = () => { cur.currentTime = 0; cur.play().then(() => cur.classList.add('on')).catch(() => {}); };
-    a.addEventListener('loadeddata', start, { once: true });
-    if (a.readyState >= 2) start();
-    const tick = () => {
-      if (!fading && cur.duration && cur.currentTime > cur.duration - FADE - 0.15) {
-        fading = true;
-        nxt.currentTime = 0;
-        nxt.play().then(() => {
-          nxt.classList.add('on'); cur.classList.remove('on');
-          const old = cur; setTimeout(() => old.pause(), FADE * 1000 + 100);
-          [cur, nxt] = [nxt, cur]; fading = false;
-        }).catch(() => { fading = false; });
+  const screen = document.querySelector<HTMLElement>('[data-screen]');
+  const scene = screen?.parentElement;
+  if (screen && scene) {
+    // Bildschirm-Ecken im 2000×1125-Motiv (TL, TR, BR, BL)
+    const Q = [[1110.6, 226.5], [1729.3, 268.8], [1663.5, 719.6], [1052.5, 631.7]];
+    const W = 1600, H = 1000;
+    const solve = (A: number[][], b: number[]) => { // Gauß-Elimination 8×8
+      const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+      for (let c = 0; c < n; c++) {
+        let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+        [M[c], M[p]] = [M[p], M[c]];
+        for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
       }
-      requestAnimationFrame(tick);
+      return M.map((r, i) => r[n] / r[i]);
     };
-    requestAnimationFrame(tick);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) cur.pause(); else cur.play().catch(() => {}); });
+    const fit = () => {
+      const s = scene.clientWidth / 2000;
+      const src = [[0, 0], [W, 0], [W, H], [0, H]], dst = Q.map(([x, y]) => [x * s, y * s]);
+      const A: number[][] = [], b: number[] = [];
+      src.forEach(([x, y], i) => { const [u, v] = dst[i];
+        A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+        A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); });
+      const [a, bb, c, d, e, f, g, h] = solve(A, b);
+      screen.style.transform = `matrix3d(${a},${d},0,${g},${bb},${e},0,${h},0,0,1,0,${c},${f},0,1)`;
+      screen.classList.add('ok');
+    };
+    fit(); new ResizeObserver(fit).observe(scene);
+
+    const vids = Array.from(screen.querySelectorAll('video'));
+    vids.forEach((v) => { v.src = v.dataset.src!; v.preload = 'auto'; });
+    let i = 0, timer = 0;
+    const show = (n: number) => {
+      const v = vids[n];
+      v.currentTime = 0;
+      v.play().then(() => { vids.forEach((o) => o.classList.toggle('on', o === v));
+        setTimeout(() => vids.forEach((o) => { if (o !== v) o.pause(); }), 1200); }).catch(() => {});
+    };
+    const loop = () => { show(i); timer = window.setTimeout(() => { i = (i + 1) % vids.length; loop(); }, 6500); };
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) loop();
+    else { vids[0].addEventListener('loadeddata', () => vids[0].classList.add('on'), { once: true }); }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(timer); vids.forEach((v) => v.pause()); } else loop(); });
   }
 }
