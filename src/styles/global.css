@@ -1,6 +1,6 @@
 @import '@fontsource-variable/fraunces/full.css';
 @import '@fontsource-variable/fraunces/full-italic.css';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/geist';
 
 :root {
   --bg: #f6f4ef;
@@ -14,7 +14,7 @@
   --accent-soft: #d6e6e2;
   --white: #fff;
   --serif: 'Fraunces Variable', Georgia, serif;
-  --sans: 'Inter Variable', system-ui, sans-serif;
+  --sans: 'Geist Variable', system-ui, sans-serif;
   --radius: 22px;
   --pad: clamp(20px, 4vw, 56px);
   --max: 1320px;
