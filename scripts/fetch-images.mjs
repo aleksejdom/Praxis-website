@@ -38,3 +38,24 @@ for (const [name, url] of Object.entries(vids)) {
     console.log('[videos]', name, 'ok');
   } catch (e) { console.warn('[videos]', name, 'fehlgeschlagen:', e.message); }
 }
+
+// Satoshi (Fontshare, ITF Free Font License) beim Build lokal speichern – kein Laden von Fremdservern im Browser
+try {
+  const fdir = path.resolve('public/fonts/satoshi');
+  await fs.mkdir(fdir, { recursive: true });
+  const cssUrl = 'https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900,301,401,501,701&display=swap';
+  let css = await (await fetch(cssUrl)).text();
+  const urls = [...new Set([...css.matchAll(/url\(['"]?(\/\/[^'")]+|https?:\/\/[^'")]+)['"]?\)/g)].map((m) => m[1]))];
+  for (const u of urls) {
+    const full = u.startsWith('//') ? 'https:' + u : u;
+    const name = path.basename(new URL(full).pathname);
+    const target = path.join(fdir, name);
+    try { await fs.access(target); } catch {
+      const r = await fetch(full); if (!r.ok) throw new Error(`HTTP ${r.status} ${name}`);
+      await fs.writeFile(target, Buffer.from(await r.arrayBuffer()));
+    }
+    css = css.split(u).join(`/fonts/satoshi/${name}`);
+  }
+  await fs.writeFile(path.join(fdir, 'satoshi.css'), css);
+  console.log('[fonts] Satoshi:', urls.length, 'Dateien');
+} catch (e) { console.warn('[fonts] Satoshi fehlgeschlagen:', e.message); }
