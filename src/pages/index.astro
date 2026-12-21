@@ -11,13 +11,13 @@ const services = [
     text: 'In einem Interview von rund einer Stunde erzählen Sie, was Ihre Praxis ausmacht. Daraus entstehen verständliche, suchmaschinenfreundliche Texte für jede Leistung. Bestehende Texte werden überarbeitet, fehlende Bereiche neu geschrieben, Sie geben alles frei.' },
   { id: 'foto', icon: 'camera', title: 'Fotoshooting & Praxisfilm', img: IMG.foto,
     text: 'Echte Bilder von Ihrem Team und Ihren Räumen schaffen mehr Vertrauen als Stockfotos. Das Fotoshooting dauert 1–4 Stunden und findet in Ihrer Praxis statt, auf Wunsch mit einem kurzen Praxisfilm von 60–90 Sekunden.' },
-  { id: 'design', icon: 'access', title: 'Webdesign & Barrierefreiheit', img: IMG.design,
+  { id: 'design', icon: 'access', title: 'Webdesign & Barrierefreiheit', img: IMG.design, link: ['/zahnarzt-website/', 'Websites für Zahnarztpraxen'], link2: ['/mvz-website/', 'Websites für MVZ'],
     text: 'Das Design wird für Ihre Praxis entworfen, nicht aus einer Vorlage übernommen. Jede Seite wird nach WCAG 2.2 Stufe AA umgesetzt: gut lesbare Schrift, ausreichende Kontraste und vollständige Bedienbarkeit per Tastatur.' },
-  { id: 'seo', icon: 'search', title: 'SEO & GEO', img: IMG.seo,
+  { id: 'seo', icon: 'search', title: 'SEO & GEO', img: IMG.seo, link: ['/seo-fuer-arztpraxen/', 'Mehr zu SEO & GEO für Arztpraxen'],
     text: 'SEO sorgt dafür, dass Ihre Praxis bei Google gefunden wird. GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT oder Google-KI-Übersichten Ihre Praxis korrekt nennen. Dazu gehören klare Faktensätze, strukturierte Daten und ein gepflegtes Google-Unternehmensprofil.' },
-  { id: 'ads', icon: 'spark', title: 'Leistungs-Kampagnen (SEA)', img: IMG.sea,
+  { id: 'ads', icon: 'spark', title: 'Leistungs-Kampagnen (SEA)', img: IMG.sea, link: ['/google-ads-fuer-arztpraxen/', 'Mehr zu Google Ads für Arztpraxen'],
     text: 'Leistungs-Kampagnen bei Google bringen gezielt Anfragen für einzelne Leistungen, etwa Implantate, Prophylaxe, Vorsorge oder Privatleistungen. Jede Kampagne erhält eine eigene Landingpage, Conversion-Tracking und einen monatlichen Bericht. Die Anzeigentexte werden nach Heilmittelwerbegesetz (HWG) und ärztlicher Berufsordnung formuliert.' },
-  { id: 'recruiting', icon: 'team', title: 'Recruiting für MFAs & ZFAs', img: IMG.recruiting,
+  { id: 'recruiting', icon: 'team', title: 'Recruiting für MFAs & ZFAs', img: IMG.recruiting, link: ['/recruiting-mfa-zfa/', 'Mehr zum Recruiting für MFAs & ZFAs'],
     text: 'Recruiting über die Website verbindet eine Karriereseite, Stellenanzeigen mit Google-for-Jobs-Markup und Kampagnen auf Google, Instagram oder Facebook. Bewerberinnen und Bewerber schicken ihre Bewerbung in rund zwei Minuten vom Smartphone, ganz ohne Anschreiben.' },
   { id: 'technik', icon: 'server', title: 'Technik & Hosting', img: IMG.technik,
     text: 'Ihre Website läuft entweder auf Astro, einer modernen und sehr schnellen Technik ohne angreifbare Plugins, oder auf WordPress mit einem eigenen Theme ohne Abhängigkeit von Drittanbieter-Plugins. Gehostet wird auf Servern von Hetzner in Deutschland.' },
@@ -238,7 +238,7 @@ const schema = [
                 </button>
               </h3>
               <div class="acc-panel" id={`acc-${s.id}`} role="region" aria-labelledby={`acc-btn-${s.id}`}>
-                <div><p>{s.text}</p></div>
+                <div><p>{s.text}</p>{s.link && <p class="acc-more"><a href={s.link[0]}>{s.link[1]} →</a>{s.link2 && <a href={s.link2[0]}>{s.link2[1]} →</a>}</p>}</div>
               </div>
             </div>
           ))}
@@ -659,6 +659,9 @@ const schema = [
   .acc-panel > div { overflow: hidden; }
   .acc-panel p { padding: 0 0 28px 80px; color: var(--ink-2); margin: 0; }
   .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+  .acc-panel p.acc-more { margin-top: -14px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .acc-more a { color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
+  @media (max-width: 900px) { .acc-panel p.acc-more { padding-left: 0; } }
   .acc-media { position: sticky; top: 110px; aspect-ratio: 4/5; border-radius: var(--radius); overflow: hidden; background: var(--sand); }
   .acc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
   .acc-media img.on { opacity: 1; transform: scale(1); }

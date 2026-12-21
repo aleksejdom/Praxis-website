@@ -18,4 +18,9 @@
 
 ## Wichtige Seiten
 - [Startseite](/): Leistungen, Ablauf, Projekte, FAQ, Angebots-Konfigurator
+- [Website für Zahnarztpraxis](/zahnarzt-website/): Zahnarzt-Websites, Werberecht (HWG), Online-Termin, ZFA-Recruiting
+- [MVZ-Website](/mvz-website/): Standortseiten, Fachbereiche, Ärzteprofile, Pflege
+- [SEO & GEO für Arztpraxen](/seo-fuer-arztpraxen/): Google-Unternehmensprofil, lokales SEO, KI-Sichtbarkeit
+- [Google Ads für Arztpraxen](/google-ads-fuer-arztpraxen/): Leistungs-Kampagnen, HWG-konforme Anzeigen, Conversion-Tracking
+- [Recruiting für MFAs & ZFAs](/recruiting-mfa-zfa/): Karriereseite, Google for Jobs, Social Recruiting, Kurzbewerbung
 - [FAQ](/#faq): Kosten, Dauer, Barrierefreiheit, DSGVO, Technik
