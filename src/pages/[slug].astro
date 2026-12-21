@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
+import TopicVisual from '../components/TopicVisual.astro';
 import { SITE } from '../config/site';
 import { TOPICS, topicBySlug, type Topic } from '../config/topics';
 
@@ -38,12 +39,18 @@ const related = t.related.map(topicBySlug);
             <Button href={`mailto:${SITE.email}?subject=${encodeURIComponent('Anfrage: ' + t.nav)}`} variant="ghost">Direkt anschreiben</Button>
           </div>
         </div>
-        <aside class="answer" aria-label="Kurz gesagt" data-reveal>
-          <p class="answer-k"><Icon name="spark" /> Kurz gesagt</p>
-          <p>{t.answer}</p>
-          <p class="answer-m">Stand: Dezember 2026 · {SITE.person}</p>
-        </aside>
+        <TopicVisual slug={t.slug} />
       </div>
+    </div>
+  </section>
+
+  <section class="t-answer">
+    <div class="wrap">
+      <aside class="answer" aria-label="Kurz gesagt" data-reveal>
+        <p class="answer-k"><Icon name="spark" /> Kurz gesagt</p>
+        <p>{t.answer}</p>
+        <p class="answer-m">Stand: Dezember 2026 · {SITE.person}</p>
+      </aside>
     </div>
   </section>
 
@@ -116,10 +123,14 @@ const related = t.related.map(topicBySlug);
 </Base>
 
 <style>
-  .t-hero { padding: 150px 0 clamp(70px, 9vw, 120px); }
+  .t-hero { padding: 130px 0 clamp(48px, 6vw, 80px); }
   .crumbs { display: flex; gap: 10px; font-size: .88rem; color: var(--ink-2); margin-bottom: 40px; }
   .crumbs a { color: var(--ink-2); }
-  .t-hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 96px); align-items: end; }
+  .t-hero-grid { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .t-answer { padding: 0 0 clamp(20px, 4vw, 40px); }
+  .t-answer .answer { max-width: 920px; display: grid; grid-template-columns: 180px 1fr; gap: 8px 32px; }
+  .t-answer .answer-m { grid-column: 2; }
+  @media (max-width: 700px) { .t-answer .answer { grid-template-columns: 1fr; } .t-answer .answer-m { grid-column: 1; } }
   .t-hero h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; margin: 0 0 .4em; }
   .t-hero .lead { max-width: 40ch; }
   .t-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }

@@ -1,0 +1,266 @@
+---
+// Header-Visual je Themenseite: eine Aussage pro Bild, wenig Farbe, viel Weißraum.
+interface Props { slug: string }
+const { slug } = Astro.props;
+const label: Record<string, string> = {
+  'webdesign-arztpraxis': 'Illustration: Ein Browserfenster wechselt vom Wireframe zum fertigen Praxis-Design',
+  'zahnarzt-website': 'Illustration: Zahn mit Leistungen wie Implantate und Prophylaxe sowie einem freien Termin',
+  'mvz-website': 'Illustration: Drei MVZ-Standorte laufen in einer gemeinsamen Website zusammen',
+  'seo-fuer-arztpraxen': 'Illustration: Praxis auf Platz 1 in Google Maps und als Empfehlung in einer KI-Antwort',
+  'google-ads-fuer-arztpraxen': 'Illustration: Google-Anzeige für eine Leistung und steigende Terminanfragen',
+  'recruiting-mfa-zfa': 'Illustration: Kurzbewerbung als MFA auf dem Smartphone und Meldung über eine neue Bewerbung',
+};
+---
+<figure class="tv" role="img" aria-label={label[slug]} data-tv>
+  {slug === 'webdesign-arztpraxis' && (
+    <Fragment>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>praxis-am-see.de</span></div>
+        <div class="stage">
+          <div class="wire">
+            <span class="w-nav"></span>
+            <span class="w-h"></span><span class="w-h s"></span>
+            <span class="w-btn"></span>
+            <span class="w-img"><svg viewBox="0 0 10 10" preserveAspectRatio="none"><path d="M0 0L10 10M10 0L0 10" /></svg></span>
+            <span class="w-row"><b></b><b></b><b></b></span>
+          </div>
+          <div class="done">
+            <span class="d-nav"><em>Praxis am See</em><b>Termin</b></span>
+            <span class="d-h">Hausarzt­praxis<br /><i>am Feuersee.</i></span>
+            <span class="d-btn">Termin buchen →</span>
+            <span class="d-img"></span>
+            <span class="d-row"><b>Vorsorge</b><b>Impfung</b><b>Check-up</b></span>
+          </div>
+          <span class="handle"><b>‹ ›</b></span>
+        </div>
+      </div>
+      <div class="card swatch"><span class="sw" style="background:#0f5d57"></span><span class="sw" style="background:#e8e1d5"></span><span class="sw" style="background:#14181b"></span><span class="aa">Aa</span></div>
+      <div class="card chip-r"><span class="ok">✓</span> Kontrast AA</div>
+    </Fragment>
+  )}
+
+  {slug === 'zahnarzt-website' && (
+    <Fragment>
+      <svg class="tooth" viewBox="0 0 100 110" aria-hidden="true">
+        <path class="t-fill" d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" />
+        <path class="t-line" d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" />
+        <path class="t-shine" d="M30 24C26 28 25 36 27 44" />
+      </svg>
+      <span class="card tag t1">Implantate</span>
+      <span class="card tag t2">Prophylaxe</span>
+      <span class="card tag t3">Angstpatienten willkommen</span>
+      <div class="card slot"><small>Nächster freier Termin</small><strong>Do · 09:30 Uhr</strong><span class="slot-b">Buchen</span></div>
+    </Fragment>
+  )}
+
+  {slug === 'mvz-website' && (
+    <Fragment>
+      <svg class="net" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24 25 C24 50 64 46 64 62" /><path d="M82 21 C82 46 64 46 64 62" /><path d="M30 104 C38 104 40 98 44 96" />
+      </svg>
+      <div class="card loc l1"><span class="pin"></span><strong>Standort Mitte</strong><small>Kardiologie</small></div>
+      <div class="card loc l2"><span class="pin"></span><strong>Standort Nord</strong><small>Orthopädie</small></div>
+      <div class="card loc l3"><span class="pin"></span><strong>Standort Süd</strong><small>Allgemeinmedizin</small></div>
+      <div class="card hub"><span class="hub-bar"><i></i><i></i><i></i></span><strong>MVZ am Neckar</strong><span class="hub-tabs"><b class="on">Standorte</b><b>Fachbereiche</b><b>Ärzte</b></span><span class="hub-lines"><b></b><b></b></span></div>
+    </Fragment>
+  )}
+
+  {slug === 'seo-fuer-arztpraxen' && (
+    <Fragment>
+      <div class="card search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg><span class="q">hautarzt stuttgart west<i class="caret"></i></span></div>
+      <div class="card map">
+        <div class="map-bg"><span class="road r1"></span><span class="road r2"></span><span class="mp p2"></span><span class="mp p3"></span><span class="mp p1"><b>1</b></span></div>
+        <div class="map-res"><strong>Ihre Praxis</strong><small><span class="stars">★★★★★</span> 4,9 · Heute geöffnet</small></div>
+      </div>
+      <div class="ai">
+        <p class="ai-q">Welche Hautarztpraxis in Stuttgart macht Hautkrebs-Screening?</p>
+        <p class="ai-a"><span class="spark">✦</span>Empfehlenswert ist <b>Ihre Praxis</b> im Stuttgarter Westen: digitales Hautkrebs-Screening, Termine online buchbar.</p>
+      </div>
+    </Fragment>
+  )}
+
+  {slug === 'google-ads-fuer-arztpraxen' && (
+    <Fragment>
+      <div class="card ad">
+        <small><b>Gesponsert</b> · praxis-am-see.de/implantate</small>
+        <strong>Implantate in Stuttgart – Beratung vor Ort</strong>
+        <span>Festsitzender Zahnersatz, digital geplant. Beratungstermin online buchen.</span>
+      </div>
+      <div class="card chart">
+        <div class="ch-h"><small>Terminanfragen</small><span class="live"><i></i>Kampagne aktiv</span></div>
+        <svg viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true">
+          <path class="grid" d="M0 22H200M0 45H200M0 68H200" />
+          <path class="area" d="M0 80 L30 74 L60 76 L90 60 L120 52 L150 34 L180 26 L200 14 L200 90 L0 90Z" />
+          <path class="line" d="M0 80 L30 74 L60 76 L90 60 L120 52 L150 34 L180 26 L200 14" />
+        </svg>
+      </div>
+      <div class="card conv"><span class="ok">✓</span> Neue Anfrage über die Landingpage</div>
+    </Fragment>
+  )}
+
+  {slug === 'recruiting-mfa-zfa' && (
+    <Fragment>
+      <div class="phone">
+        <span class="notch"></span>
+        <small class="ph-k">Bewerbung als MFA</small>
+        <span class="steps"><b class="on"></b><b class="on"></b><b></b></span>
+        <strong class="ph-q">Wie möchten Sie arbeiten?</strong>
+        <span class="opt on">Vollzeit</span>
+        <span class="opt">Teilzeit</span>
+        <span class="opt">Minijob</span>
+        <span class="ph-btn">Weiter</span>
+        <small class="ph-t">⏱ ca. 2 Minuten · ohne Anschreiben</small>
+      </div>
+      <div class="card notif"><span class="n-ic">✓</span><div><strong>Neue Bewerbung</strong><small>Lisa M. · MFA · Vollzeit</small></div></div>
+      <span class="card gfj">Google for Jobs</span>
+    </Fragment>
+  )}
+</figure>
+
+<style>
+  .tv { position: relative; margin: 0; aspect-ratio: 4 / 4.6; border-radius: 32px; background: var(--bg-2); overflow: hidden; container-type: inline-size; isolation: isolate; }
+  .tv::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 20%, rgba(255,255,255,.7), transparent 55%); z-index: -1; }
+  .card { position: absolute; background: #fff; border-radius: 3cqw; box-shadow: 0 2.4cqw 7cqw -2.6cqw rgba(20,24,27,.22), 0 0 0 1px rgba(20,24,27,.04); font-size: 3.1cqw; color: var(--ink); }
+  .ok { display: inline-grid; place-items: center; width: 4.6cqw; height: 4.6cqw; border-radius: 50%; background: var(--accent); color: #fff; font-size: 2.6cqw; margin-right: 1.6cqw; vertical-align: middle; }
+  small { display: block; color: var(--ink-2); font-size: .82em; }
+  @keyframes floatY { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-1.6cqw) } }
+
+  /* Webdesign */
+  .win { position: absolute; left: 7%; right: 7%; top: 11%; height: 66%; background: #fff; border-radius: 3cqw; overflow: hidden; box-shadow: 0 3cqw 9cqw -3cqw rgba(20,24,27,.28); }
+  .bar { height: 7cqw; display: flex; align-items: center; gap: 1.2cqw; padding: 0 3cqw; border-bottom: 1px solid var(--line); }
+  .bar i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--line); }
+  .bar span { margin-left: 3cqw; font-size: 2.4cqw; color: var(--ink-2); background: var(--bg); padding: .6cqw 2.4cqw; border-radius: 99px; }
+  .stage { position: absolute; inset: 7cqw 0 0 0; --x: 50%; animation: wipe 7s cubic-bezier(.65,0,.35,1) infinite; }
+  @keyframes wipe { 0%, 8% { --x: 22% } 46%, 54% { --x: 78% } 92%, 100% { --x: 22% } }
+  @property --x { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+  .wire, .done { position: absolute; inset: 0; padding: 4cqw 5cqw; }
+  .done { clip-path: inset(0 0 0 var(--x)); background: #fbfaf7; }
+  .wire > span, .done > span { position: absolute; display: block; }
+  .w-nav { left: 5cqw; right: 5cqw; top: 3cqw; height: 4cqw; border: 1px dashed #b9b2a5; border-radius: 99px; }
+  .w-h { left: 5cqw; top: 11cqw; width: 36cqw; height: 5cqw; background: #e6e1d8; border-radius: 1cqw; }
+  .w-h.s { top: 18cqw; width: 26cqw; }
+  .w-btn { left: 5cqw; top: 27cqw; width: 18cqw; height: 5cqw; border: 1px dashed #b9b2a5; border-radius: 99px; }
+  .w-img { right: 5cqw; top: 11cqw; width: 30cqw; height: 21cqw; border: 1px dashed #b9b2a5; border-radius: 2cqw; overflow: hidden; }
+  .w-img svg { width: 100%; height: 100%; stroke: #cfc8bb; stroke-width: .15; }
+  .w-row { left: 5cqw; right: 5cqw; top: 37cqw; height: 9cqw; display: flex !important; gap: 2cqw; }
+  .w-row b { flex: 1; border: 1px dashed #b9b2a5; border-radius: 2cqw; }
+  .d-nav { left: 5cqw; right: 5cqw; top: 3cqw; height: 4cqw; display: flex !important; justify-content: space-between; align-items: center; font-size: 2.3cqw; }
+  .d-nav em { font-family: var(--serif); font-style: normal; color: var(--ink); }
+  .d-nav b { background: var(--accent); color: #fff; border-radius: 99px; padding: .7cqw 2.2cqw; font-weight: 500; }
+  .d-h { left: 5cqw; top: 10cqw; font-family: var(--serif); font-size: 5.2cqw; line-height: 1.02; letter-spacing: -.03em; color: var(--ink); }
+  .d-h i { color: var(--accent); }
+  .d-btn { left: 5cqw; top: 27cqw; background: var(--ink); color: #fff; font-size: 2.2cqw; padding: 1.3cqw 2.6cqw; border-radius: 99px; }
+  .d-img { right: 5cqw; top: 11cqw; width: 30cqw; height: 21cqw; border-radius: 2cqw; background: radial-gradient(circle at 30% 35%, #8fd0c6, transparent 55%), radial-gradient(circle at 75% 70%, #e9dfcf, transparent 60%), #0f5d57; }
+  .d-row { left: 5cqw; right: 5cqw; top: 37cqw; height: 9cqw; display: flex !important; gap: 2cqw; }
+  .d-row b { flex: 1; background: var(--bg-2); border-radius: 2cqw; font-size: 2.2cqw; font-weight: 500; display: flex; align-items: flex-end; padding: 1.6cqw; }
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--accent); }
+  .handle b { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 7cqw; height: 7cqw; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 2.6cqw; letter-spacing: .4cqw; font-weight: 400; }
+  .swatch { left: 7%; bottom: 8%; padding: 2.4cqw 3cqw; display: flex; gap: 1.6cqw; align-items: center; animation: floatY 6s ease-in-out infinite; }
+  .sw { width: 5cqw; height: 5cqw; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .aa { font-family: var(--serif); font-size: 4.4cqw; margin-left: 1.6cqw; }
+  .chip-r { right: 7%; bottom: 10%; padding: 2.2cqw 3.2cqw; animation: floatY 6s ease-in-out -3s infinite; }
+
+  /* Zahnarzt */
+  .tooth { position: absolute; left: 22%; top: 12%; width: 56%; overflow: visible; }
+  .t-fill { fill: #fff; filter: drop-shadow(0 3cqw 5cqw rgba(20,24,27,.14)); }
+  .t-line { fill: none; stroke: var(--ink); stroke-width: .6; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 3.2s cubic-bezier(.65,0,.35,1) .2s forwards; }
+  .t-shine { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; opacity: .8; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .tag { padding: 1.8cqw 3.2cqw; border-radius: 99px; font-weight: 500; white-space: nowrap; }
+  .tag::before { content: ''; display: inline-block; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--accent); margin-right: 1.6cqw; vertical-align: middle; }
+  .t1 { left: 6%; top: 18%; animation: floatY 5s ease-in-out infinite; }
+  .t2 { right: 6%; top: 36%; animation: floatY 5s ease-in-out -1.6s infinite; }
+  .t3 { left: 5%; top: 56%; animation: floatY 5s ease-in-out -3.2s infinite; }
+  .slot { left: 50%; bottom: 7%; transform: translateX(-50%); width: 62%; padding: 3cqw 3.6cqw; display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: .6cqw; }
+  .slot small { grid-column: 1; }
+  .slot strong { grid-column: 1; font-size: 4cqw; font-weight: 500; }
+  .slot-b { grid-column: 2; grid-row: 1 / 3; background: var(--accent); color: #fff; border-radius: 99px; padding: 2cqw 3.6cqw; font-size: 2.8cqw; }
+
+  /* MVZ */
+  .net { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .net path { fill: none; stroke: var(--accent); stroke-width: .35; stroke-dasharray: 1.6 1.6; animation: flow 2.4s linear infinite; vector-effect: non-scaling-stroke; stroke-width: 1.6; }
+  @keyframes flow { to { stroke-dashoffset: -6.4; } }
+  .loc { padding: 2.4cqw 3cqw 2.4cqw 9cqw; }
+  .loc strong { display: block; font-weight: 500; font-size: 3.2cqw; }
+  .pin { position: absolute; left: 2.8cqw; top: 50%; width: 4.4cqw; height: 4.4cqw; margin-top: -2.2cqw; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); }
+  .pin::after { content: ''; position: absolute; inset: 1.3cqw; border-radius: 50%; background: #fff; }
+  .l1 { left: 5%; top: 12%; animation: floatY 6s ease-in-out infinite; }
+  .l2 { right: 5%; top: 8%; animation: floatY 6s ease-in-out -2s infinite; }
+  .l3 { left: 5%; bottom: 8%; animation: floatY 6s ease-in-out -4s infinite; }
+  .hub { left: 42%; right: 6%; top: 50%; padding: 0 0 3cqw; overflow: hidden; }
+  .hub-bar { display: flex; gap: 1cqw; padding: 2cqw 3cqw; border-bottom: 1px solid var(--line); }
+  .hub-bar i { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: var(--line); }
+  .hub strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 5cqw; padding: 3cqw 3cqw 2cqw; letter-spacing: -.02em; }
+  .hub-tabs { display: flex; gap: 1.4cqw; padding: 0 3cqw; }
+  .hub-tabs b { font-weight: 500; font-size: 2.4cqw; padding: 1cqw 2.2cqw; border-radius: 99px; background: var(--bg-2); }
+  .hub-tabs b.on { background: var(--accent); color: #fff; }
+  .hub-lines { display: grid; gap: 1.4cqw; padding: 3cqw 3cqw 0; }
+  .hub-lines b { height: 1.6cqw; border-radius: 1cqw; background: var(--bg-2); }
+  .hub-lines b + b { width: 70%; }
+
+  /* SEO & GEO */
+  .search { left: 8%; right: 8%; top: 9%; padding: 2.8cqw 3.4cqw; border-radius: 99px; display: flex; align-items: center; gap: 2.4cqw; }
+  .search svg { width: 4.6cqw; height: 4.6cqw; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+  .q { font-size: 3.3cqw; }
+  .caret { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: .5cqw; vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .map { left: 8%; right: 30%; top: 25%; overflow: hidden; }
+  .map-bg { position: relative; height: 26cqw; background: #eef0ea; }
+  .road { position: absolute; background: #fff; }
+  .r1 { left: -10%; right: -10%; top: 45%; height: 2.4cqw; transform: rotate(-12deg); }
+  .r2 { top: -10%; bottom: -10%; left: 58%; width: 2cqw; transform: rotate(8deg); }
+  .mp { position: absolute; width: 3cqw; height: 3cqw; border-radius: 50%; background: #c9c3b6; border: .6cqw solid #fff; }
+  .p2 { left: 18%; top: 22%; } .p3 { left: 78%; top: 66%; }
+  .p1 { left: 40%; top: 30%; width: 7cqw; height: 7cqw; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: none; animation: pinPulse 2.4s ease-in-out infinite; }
+  .p1 b { position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(45deg); color: #fff; font-size: 3cqw; }
+  @keyframes pinPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(15,93,87,.35); } 50% { box-shadow: 0 0 0 3cqw rgba(15,93,87,0); } }
+  .map-res { padding: 2.6cqw 3.2cqw; }
+  .map-res strong { font-weight: 500; font-size: 3.6cqw; }
+  .stars { color: #e5b33f; letter-spacing: .2cqw; }
+  .ai { position: absolute; left: 22%; right: 6%; bottom: 7%; display: grid; gap: 2cqw; }
+  .ai p { margin: 0; font-size: 3cqw; line-height: 1.4; padding: 2.6cqw 3.4cqw; border-radius: 3cqw; }
+  .ai-q { justify-self: end; max-width: 82%; background: var(--ink); color: #fff; border-bottom-right-radius: .8cqw; }
+  .ai-a { background: #fff; box-shadow: 0 2.4cqw 7cqw -2.6cqw rgba(20,24,27,.22); border-bottom-left-radius: .8cqw; animation: rise 7s ease-in-out infinite; }
+  .ai-a b { color: var(--accent); font-weight: 500; }
+  .spark { color: var(--accent); margin-right: 1.4cqw; }
+  @keyframes rise { 0%, 12% { opacity: 0; transform: translateY(2cqw); } 22%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-1cqw); } }
+
+  /* Google Ads */
+  .ad { left: 7%; right: 7%; top: 10%; padding: 3.4cqw 3.8cqw; display: grid; gap: 1cqw; }
+  .ad small b { color: var(--ink); font-weight: 600; }
+  .ad strong { font-size: 4.2cqw; font-weight: 500; color: #1a4fbf; letter-spacing: -.01em; line-height: 1.2; }
+  .ad span { color: var(--ink-2); font-size: 2.9cqw; line-height: 1.45; }
+  .chart { left: 7%; right: 18%; top: 43%; padding: 3cqw 3.4cqw 2cqw; }
+  .ch-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2cqw; }
+  .live { font-size: 2.5cqw; color: var(--ink-2); display: flex; align-items: center; gap: 1.2cqw; }
+  .live i { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #3fcf8e; animation: pinPulse 2s infinite; }
+  .chart svg { width: 100%; height: 26cqw; display: block; overflow: visible; }
+  .grid { stroke: var(--line); stroke-width: .5; vector-effect: non-scaling-stroke; }
+  .area { fill: rgba(15,93,87,.08); }
+  .line { fill: none; stroke: var(--accent); stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; animation: drawL 6s cubic-bezier(.65,0,.35,1) infinite; }
+  @keyframes drawL { 0% { stroke-dashoffset: 260; } 45%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .conv { right: 6%; bottom: 9%; padding: 2.4cqw 3.2cqw; animation: floatY 5s ease-in-out infinite; }
+
+  /* Recruiting */
+  .phone { position: absolute; left: 36%; top: 8%; width: 46%; height: 84%; transform: translateX(-50%); background: #fff; border-radius: 6cqw; border: 1.4cqw solid var(--ink); padding: 9cqw 4.4cqw 4cqw; display: flex; flex-direction: column; gap: 2cqw; box-shadow: 0 4cqw 10cqw -4cqw rgba(20,24,27,.35); }
+  .notch { position: absolute; top: 2cqw; left: 50%; width: 14cqw; height: 3cqw; margin-left: -7cqw; border-radius: 99px; background: var(--ink); }
+  .ph-k { font-size: 2.6cqw; text-transform: uppercase; letter-spacing: .12em; }
+  .steps { display: flex; gap: 1.2cqw; margin-bottom: 2cqw; }
+  .steps b { flex: 1; height: 1cqw; border-radius: 1cqw; background: var(--bg-2); }
+  .steps b.on { background: var(--accent); }
+  .ph-q { font-family: var(--serif); font-weight: 400; font-size: 5cqw; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 1.6cqw; }
+  .opt { border: 1px solid var(--line); border-radius: 2.4cqw; padding: 2.6cqw 3cqw; font-size: 3cqw; position: relative; }
+  .opt::after { content: ''; position: absolute; right: 3cqw; top: 50%; width: 3cqw; height: 3cqw; margin-top: -1.5cqw; border-radius: 50%; border: 1px solid var(--line); }
+  .opt.on { border-color: var(--accent); background: rgba(15,93,87,.06); }
+  .opt.on::after { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 .7cqw #fff; }
+  .ph-btn { margin-top: auto; background: var(--accent); color: #fff; text-align: center; border-radius: 99px; padding: 2.8cqw; font-size: 3.1cqw; font-weight: 500; }
+  .ph-t { text-align: center; font-size: 2.4cqw; }
+  .notif { right: 3%; top: 38%; padding: 2.6cqw 3.2cqw; display: flex; gap: 2.2cqw; align-items: center; animation: notif 6s cubic-bezier(.2,.8,.2,1) infinite; }
+  .notif strong { font-weight: 500; display: block; }
+  .n-ic { width: 6cqw; height: 6cqw; border-radius: 1.8cqw; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 3cqw; flex: none; }
+  @keyframes notif { 0%, 15% { opacity: 0; transform: translateX(6cqw); } 25%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-2cqw); } }
+  .gfj { right: 4%; bottom: 14%; padding: 2.2cqw 3.2cqw; border-radius: 99px; font-weight: 500; animation: floatY 5s ease-in-out infinite; }
+  .gfj::before { content: 'G'; display: inline-grid; place-items: center; width: 4.4cqw; height: 4.4cqw; border-radius: 50%; margin-right: 1.6cqw; background: var(--bg-2); font-weight: 700; font-size: 2.6cqw; }
+
+  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
+</style>
