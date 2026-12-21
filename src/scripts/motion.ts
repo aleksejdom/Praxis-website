@@ -407,3 +407,30 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     ScrollTrigger.create({ trigger: box, start: 'top 90%', end: 'bottom top', onToggle: (st) => (st.isActive ? tl.play() : tl.pause()) });
   }
 }
+
+// Hero-Video: weicher Crossfade-Loop zwischen zwei Video-Elementen (kein harter Sprung)
+{
+  const wrap = document.querySelector<HTMLElement>('[data-hero-vid]');
+  if (wrap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const [a, b] = Array.from(wrap.querySelectorAll('video'));
+    let cur = a, nxt = b, fading = false;
+    const FADE = 1.2;
+    const start = () => { cur.currentTime = 0; cur.play().then(() => cur.classList.add('on')).catch(() => {}); };
+    a.addEventListener('loadeddata', start, { once: true });
+    if (a.readyState >= 2) start();
+    const tick = () => {
+      if (!fading && cur.duration && cur.currentTime > cur.duration - FADE - 0.15) {
+        fading = true;
+        nxt.currentTime = 0;
+        nxt.play().then(() => {
+          nxt.classList.add('on'); cur.classList.remove('on');
+          const old = cur; setTimeout(() => old.pause(), FADE * 1000 + 100);
+          [cur, nxt] = [nxt, cur]; fading = false;
+        }).catch(() => { fading = false; });
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cur.pause(); else cur.play().catch(() => {}); });
+  }
+}

@@ -66,6 +66,10 @@ const schema = [
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media" data-parallax>
       <img src={IMG.hero} alt="Stethoskop neben einem Laptop mit einer ruhigen, modernen Praxiswebsite" width="2000" height="1125" fetchpriority="high" data-hero-img />
+      <div class="hero-vid" aria-hidden="true" data-hero-vid>
+        <video muted playsinline preload="auto" src="/vid/hero.mp4"></video>
+        <video muted playsinline preload="auto" src="/vid/hero.mp4"></video>
+      </div>
     </div>
     <div class="wrap hero-grid">
       <div class="hero-card">
@@ -501,6 +505,10 @@ const schema = [
   .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 48px; overflow: hidden; }
   .hero-media { position: absolute; top: 0; right: 0; width: 64%; height: 88%; border-bottom-left-radius: 40px; overflow: hidden; }
   .hero-media img { width: 100%; height: 115%; object-fit: cover; object-position: 88% 85%; }
+  .hero-vid { position: absolute; inset: 0; }
+  .hero-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+  .hero-vid video.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .hero-vid { display: none; } }
   .hero-grid { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 40px; }
   .hero-card { background: var(--bg); padding: clamp(24px, 3vw, 48px) clamp(0px, 3vw, 48px) 0 0; border-top-right-radius: 40px; }
   .hero h1 { max-width: 12ch; font-size: clamp(2.8rem, 6.2vw, 5.8rem); }
