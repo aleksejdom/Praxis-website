@@ -479,6 +479,7 @@ const schema = [
   <!-- 14 ABSCHLUSS-CTA + KONFIGURATOR -->
   <section class="final" id="angebot" aria-labelledby="final-title">
     <div class="final-media"><img src={IMG.abschluss} alt="" loading="lazy" width="2000" height="1125" /></div>
+    <div class="final-lava" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap final-grid">
       <div class="final-copy">
         <p class="eyebrow light"><span class="num">15</span> Ihr persönliches Angebot</p>
@@ -822,6 +823,35 @@ const schema = [
   .final-media { position: absolute; inset: 0; }
   .final-media img { width: 100%; height: 100%; object-fit: cover; }
   .final-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(14,24,24,.92) 0%, rgba(14,24,24,.78) 45%, rgba(14,24,24,.45) 100%); }
+  /* Mobil: Lavalampen-Hintergrund statt Foto */
+  .final-lava { display: none; }
+  @media (max-width: 800px) {
+    .final-media { display: none; }
+    .final { background: #0e1818; }
+    .final-lava { display: block; position: absolute; inset: 0; overflow: hidden; filter: blur(48px) saturate(115%); transform: translateZ(0); }
+    .final-lava i { position: absolute; width: 70vw; height: 70vw; opacity: .85; will-change: transform, border-radius; animation: lava-a 22s ease-in-out infinite alternate; }
+    .final-lava i:nth-child(1) { background: #14806f; left: -20vw; top: 2%; }
+    .final-lava i:nth-child(2) { background: #2a5a68; right: -25vw; top: 28%; animation-name: lava-b; animation-duration: 26s; }
+    .final-lava i:nth-child(3) { background: #3f9c8c; left: 5vw; top: 55%; width: 60vw; height: 60vw; animation-name: lava-c; animation-duration: 30s; opacity: .6; }
+    .final-lava i:nth-child(4) { background: #6b5a3a; right: -10vw; bottom: -10%; width: 65vw; height: 65vw; animation-name: lava-b; animation-duration: 34s; animation-direction: alternate-reverse; opacity: .7; }
+    .final-lava::after { content: ''; position: absolute; inset: 0; background: rgba(14,24,24,.3); }
+  }
+  @keyframes lava-a {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+    50% { transform: translate(18vw, 14vh) rotate(60deg) scale(1.15); border-radius: 63% 37% 41% 59% / 58% 62% 38% 42%; }
+    100% { transform: translate(6vw, 34vh) rotate(120deg) scale(.95); border-radius: 37% 63% 52% 48% / 46% 39% 61% 54%; }
+  }
+  @keyframes lava-b {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1.05); border-radius: 55% 45% 38% 62% / 52% 61% 39% 48%; }
+    50% { transform: translate(-22vw, -12vh) rotate(-50deg) scale(.9); border-radius: 38% 62% 57% 43% / 41% 47% 53% 59%; }
+    100% { transform: translate(-8vw, 18vh) rotate(-110deg) scale(1.2); border-radius: 61% 39% 44% 56% / 58% 42% 58% 42%; }
+  }
+  @keyframes lava-c {
+    0% { transform: translate(0, 0) scale(1); border-radius: 48% 52% 60% 40% / 40% 55% 45% 60%; }
+    50% { transform: translate(20vw, -20vh) scale(1.25); border-radius: 60% 40% 45% 55% / 55% 40% 60% 45%; }
+    100% { transform: translate(-10vw, -6vh) scale(.9); border-radius: 40% 60% 52% 48% / 60% 48% 52% 40%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .final-lava i { animation: none; } }
   .final-grid { position: relative; display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
   .final-copy h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
   .final-copy p { color: #dfe7e5; }
