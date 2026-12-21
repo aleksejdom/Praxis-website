@@ -71,15 +71,25 @@ const org = {
         <p class="foot-brand"><Logo class="foot-logo" /><span class="sr-only">{SITE.brand}</span></p>
         <p class="muted">{FACTS.what} {FACTS.how}</p>
       </div>
+      <nav aria-label="Websites für" class="foot-col">
+        <p class="foot-h">Websites für</p>
+        <a href="/">Arztpraxen</a>
+        <a href="/zahnarzt-website/">Zahnarztpraxen</a>
+        <a href="/mvz-website/">MVZ</a>
+        <a href="/physiotherapie-website/">Physiotherapie</a>
+        <a href="/psychotherapie-website/">Psychotherapie</a>
+        <a href="/pflegedienst-website/">Pflegedienste</a>
+      </nav>
       <nav aria-label="Leistungen" class="foot-col">
         <p class="foot-h">Leistungen</p>
-        <a href="/">Website für Arztpraxis</a>
-        <a href="/webdesign-arztpraxis/">Webdesign für Arztpraxen</a>
-        <a href="/zahnarzt-website/">Zahnarzt-Website</a>
-        <a href="/mvz-website/">MVZ-Website</a>
-        <a href="/seo-fuer-arztpraxen/">SEO & GEO für Praxen</a>
-        <a href="/google-ads-fuer-arztpraxen/">Google Ads für Praxen</a>
-        <a href="/recruiting-mfa-zfa/">Recruiting für MFAs</a>
+        <a href="/webdesign-arztpraxis/">Webdesign</a>
+        <a href="/praxisfotografie-praxisfilm/">Fotografie & Film</a>
+        <a href="/seo-fuer-arztpraxen/">SEO & GEO</a>
+        <a href="/google-ads-fuer-arztpraxen/">Google Ads</a>
+        <a href="/recruiting-mfa-zfa/">Recruiting</a>
+        <p class="foot-h foot-h2">Ratgeber</p>
+        <a href="/kosten-praxiswebsite/">Kosten einer Praxiswebsite</a>
+        <a href="/barrierefreie-website-arztpraxis/">Barrierefreiheit (BFSG)</a>
       </nav>
       <div class="foot-col">
         <p class="foot-h">Kontakt</p>
@@ -126,13 +136,15 @@ const org = {
   @media (max-width: 520px) { .hdr :global(.btn) { display: none; } }
   .site-footer { background: var(--ink); color: #e9e6df; padding: 96px 0 40px; }
   .site-footer .muted { color: #a9afb3; }
-  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .foot { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 40px; }
+  .foot-h2 { margin-top: 22px !important; }
   .foot-brand { font-family: var(--serif); font-size: 1.8rem; margin-bottom: .5em; }
   .foot-col { display: flex; flex-direction: column; gap: 10px; }
   .foot-col a { text-decoration: none; color: #e9e6df; }
   .foot-col a:hover { color: var(--white); text-decoration: underline; }
   .foot-h { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #a9afb3; margin: 0 0 6px; }
   .foot-bottom { margin-top: 72px; padding-top: 24px; border-top: 1px solid #2c3337; font-size: .9rem; }
-  @media (max-width: 860px) { .foot { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 1000px) { .foot { grid-template-columns: 1fr 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 700px) { .foot { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .foot { grid-template-columns: 1fr; } .site-footer { padding-bottom: 110px; } }
 </style>

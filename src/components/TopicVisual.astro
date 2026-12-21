@@ -9,6 +9,12 @@ const label: Record<string, string> = {
   'seo-fuer-arztpraxen': 'Illustration: Praxis auf Platz 1 in Google Maps und als Empfehlung in einer KI-Antwort',
   'google-ads-fuer-arztpraxen': 'Illustration: Google-Anzeige für eine Leistung und steigende Terminanfragen',
   'recruiting-mfa-zfa': 'Illustration: Kurzbewerbung als MFA auf dem Smartphone und Meldung über eine neue Bewerbung',
+  'physiotherapie-website': 'Illustration: Rezept mit sechs Behandlungsterminen und Leistungen der Physiotherapie',
+  'psychotherapie-website': 'Illustration: Ruhiger Kreis und Hinweis auf freie Plätze für ein Erstgespräch',
+  'pflegedienst-website': 'Illustration: Karte mit Einzugsgebiet des Pflegedienstes, Beratungsanfrage und Stellenanzeige',
+  'kosten-praxiswebsite': 'Illustration: Bausteine einer Praxiswebsite stapeln sich zu einem Festpreis',
+  'barrierefreie-website-arztpraxis': 'Illustration: Kontrastprüfung, Schriftgröße und Tastaturfokus auf einer Praxiswebsite',
+  'praxisfotografie-praxisfilm': 'Illustration: Kamerasucher mit Aufnahme-Anzeige und Filmstreifen eines Praxisfilms',
 };
 ---
 <figure class="tv" role="img" aria-label={label[slug]} data-tv>
@@ -113,6 +119,74 @@ const label: Record<string, string> = {
       </div>
       <div class="card notif"><span class="n-ic">✓</span><div><strong>Neue Bewerbung</strong><small>Lisa M. · MFA · Vollzeit</small></div></div>
       <span class="card gfj">Google for Jobs</span>
+    </Fragment>
+  )}
+  {slug === 'physiotherapie-website' && (
+    <Fragment>
+      <div class="card rx">
+        <small>Heilmittelverordnung</small>
+        <strong>6 × Krankengymnastik</strong>
+        <span class="rx-dots">{[1,2,3,4,5,6].map((n) => <b style={`--d:${n * 0.45}s`}>{n}</b>)}</span>
+        <span class="rx-next">Nächster Termin · Di 16:20</span>
+      </div>
+      <span class="card tag p1t">Manuelle Therapie</span>
+      <span class="card tag p2t">Lymphdrainage</span>
+      <span class="card tag p3t">Präventionskurs</span>
+      <span class="card hire">Wir suchen Physiotherapeut:in</span>
+    </Fragment>
+  )}
+
+  {slug === 'psychotherapie-website' && (
+    <Fragment>
+      <span class="breath b1"></span><span class="breath b2"></span><span class="breath b3"></span>
+      <div class="card status"><span class="st-dot"></span><div><small>Aktueller Stand</small><strong>Plätze für Erstgespräche frei</strong></div></div>
+      <div class="card quiet"><small>Psychotherapeutische Sprechstunde</small><span>Termin anfragen – vertraulich und ohne Angabe von Diagnosen.</span></div>
+    </Fragment>
+  )}
+
+  {slug === 'pflegedienst-website' && (
+    <Fragment>
+      <div class="area">
+        <span class="road r1"></span><span class="road r2"></span><span class="road r3"></span>
+        <span class="radius"></span><span class="home"></span>
+        <span class="town t-a">Esslingen</span><span class="town t-b">Plochingen</span><span class="town t-c">Ostfildern</span>
+      </div>
+      <div class="card call"><span class="n-ic">☎</span><div><strong>Beratung anfragen</strong><small>Rückruf noch heute</small></div></div>
+      <span class="card hire h2">Pflegefachkraft gesucht · Dienstwagen</span>
+    </Fragment>
+  )}
+
+  {slug === 'kosten-praxiswebsite' && (
+    <Fragment>
+      <div class="stack">
+        <span class="blk k4">Wartung <small>monatlich kündbar</small></span>
+        <span class="blk k3">Fotoshooting <small>optional</small></span>
+        <span class="blk k2">Texte <small>optional</small></span>
+        <span class="blk k1">Design & Technik <small>Basis</small></span>
+      </div>
+      <div class="card total"><small>Ihr Angebot</small><strong>Festpreis</strong><span>ab 1.200 € netto</span></div>
+    </Fragment>
+  )}
+
+  {slug === 'barrierefreie-website-arztpraxis' && (
+    <Fragment>
+      <div class="card contrast"><span class="aa1">Aa</span><span class="aa2">Aa</span><div><small>Kontrast</small><strong>7,4 : 1</strong><span class="pass">✓ WCAG AA</span></div></div>
+      <div class="card size"><small>Schriftgröße</small><span class="sz"><b>A</b><b>A</b><b>A</b></span><span class="slider"><i></i></span></div>
+      <div class="card keys"><small>Bedienung per Tastatur</small><span class="kbtns"><b>Leistungen</b><b>Team</b><b>Termin</b></span><span class="tab">Tab ⇥</span></div>
+    </Fragment>
+  )}
+
+  {slug === 'praxisfotografie-praxisfilm' && (
+    <Fragment>
+      <div class="vf">
+        <span class="scene"></span>
+        <i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
+        <span class="rec"><b></b>REC</span><span class="tc">00:00:<span class="tc-s"></span></span>
+        <span class="focus"></span>
+      </div>
+      <div class="strip"><span></span><span></span><span></span><span></span></div>
+      <span class="card tag f1t">Praxisfilm · 60–90 Sek.</span>
+      <span class="card tag f2t">mit Untertiteln</span>
     </Fragment>
   )}
 </figure>
@@ -261,6 +335,95 @@ const label: Record<string, string> = {
   @keyframes notif { 0%, 15% { opacity: 0; transform: translateX(6cqw); } 25%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-2cqw); } }
   .gfj { right: 4%; bottom: 14%; padding: 2.2cqw 3.2cqw; border-radius: 99px; font-weight: 500; animation: floatY 5s ease-in-out infinite; }
   .gfj::before { content: 'G'; display: inline-grid; place-items: center; width: 4.4cqw; height: 4.4cqw; border-radius: 50%; margin-right: 1.6cqw; background: var(--bg-2); font-weight: 700; font-size: 2.6cqw; }
+
+  /* Physiotherapie */
+  .rx { left: 9%; right: 9%; top: 24%; padding: 4cqw 4.4cqw; display: grid; gap: 1.4cqw; }
+  .rx strong { font-family: var(--serif); font-weight: 400; font-size: 6cqw; letter-spacing: -.02em; }
+  .rx-dots { display: flex; gap: 2cqw; margin: 2cqw 0 1cqw; }
+  .rx-dots b { flex: 1; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 3cqw; font-weight: 500; border: 1px solid var(--line); color: var(--ink-2); animation: fillDot 6s var(--d) infinite; }
+  @keyframes fillDot { 0%, 8% { background: #fff; color: var(--ink-2); border-color: var(--line); } 14%, 85% { background: var(--accent); color: #fff; border-color: var(--accent); } 95%, 100% { background: #fff; color: var(--ink-2); border-color: var(--line); } }
+  .rx-next { font-size: 2.9cqw; color: var(--accent); font-weight: 500; }
+  .p1t { left: 7%; top: 9%; animation: floatY 5s ease-in-out infinite; }
+  .p2t { right: 7%; top: 12%; animation: floatY 5s ease-in-out -1.7s infinite; }
+  .p3t { left: 12%; bottom: 23%; animation: floatY 5s ease-in-out -3.3s infinite; }
+  .hire { right: 6%; bottom: 8%; padding: 2.4cqw 3.4cqw; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 500; white-space: nowrap; }
+  .hire::before { content: ''; display: inline-block; width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #3fcf8e; margin-right: 1.6cqw; vertical-align: middle; }
+  .hire.h2 { left: 6%; right: auto; bottom: 6%; }
+
+  /* Psychotherapie */
+  .breath { position: absolute; left: 50%; top: 40%; border-radius: 50%; transform: translate(-50%, -50%); animation: breathe 8s ease-in-out infinite; }
+  .b1 { width: 70cqw; height: 70cqw; background: rgba(15,93,87,.06); }
+  .b2 { width: 50cqw; height: 50cqw; background: rgba(15,93,87,.08); animation-delay: -.6s; }
+  .b3 { width: 30cqw; height: 30cqw; background: rgba(15,93,87,.14); animation-delay: -1.2s; }
+  @keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(.9); } 50% { transform: translate(-50%, -50%) scale(1.06); } }
+  .status { left: 10%; right: 10%; top: 62%; padding: 3.4cqw 4cqw; display: flex; gap: 3cqw; align-items: center; }
+  .status strong { font-weight: 500; font-size: 3.8cqw; }
+  .st-dot { width: 3cqw; height: 3cqw; border-radius: 50%; background: #3fcf8e; flex: none; animation: pinPulse 2.4s infinite; }
+  .quiet { left: 16%; right: 16%; top: 80%; padding: 3cqw 3.6cqw; font-size: 2.8cqw; line-height: 1.45; color: var(--ink-2); }
+
+  /* Pflegedienst */
+  .area { position: absolute; inset: 8% 8% 26% 8%; border-radius: 3cqw; background: #eef0ea; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(20,24,27,.05); }
+  .area .road { position: absolute; background: #fff; }
+  .area .r1 { left: -10%; right: -10%; top: 40%; height: 2.6cqw; transform: rotate(-10deg); }
+  .area .r2 { top: -10%; bottom: -10%; left: 30%; width: 2cqw; transform: rotate(14deg); }
+  .area .r3 { top: -10%; bottom: -10%; left: 70%; width: 1.6cqw; transform: rotate(-6deg); }
+  .radius { position: absolute; left: 50%; top: 50%; width: 60cqw; height: 60cqw; margin: -30cqw; border-radius: 50%; border: 2px dashed var(--accent); background: rgba(15,93,87,.07); animation: breathe2 4s ease-in-out infinite; }
+  @keyframes breathe2 { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1); } }
+  .home { position: absolute; left: 50%; top: 50%; width: 8cqw; height: 8cqw; margin: -4cqw; border-radius: 2cqw; background: var(--accent); box-shadow: 0 0 0 1.6cqw rgba(255,255,255,.8); }
+  .town { position: absolute; font-size: 2.6cqw; background: #fff; padding: .8cqw 2cqw; border-radius: 99px; color: var(--ink); box-shadow: 0 1cqw 3cqw -1cqw rgba(0,0,0,.2); }
+  .t-a { left: 30%; top: 62%; } .t-b { left: 62%; top: 30%; } .t-c { left: 12%; top: 18%; }
+  .call { right: 6%; bottom: 15%; padding: 2.6cqw 3.4cqw; display: flex; gap: 2.4cqw; align-items: center; animation: floatY 5s ease-in-out infinite; }
+  .call strong { display: block; font-weight: 500; }
+
+  /* Kosten */
+  .stack { position: absolute; left: 12%; bottom: 10%; width: 50%; display: flex; flex-direction: column; gap: 1.6cqw; }
+  .blk { display: block; padding: 3cqw 3.6cqw; border-radius: 2.4cqw; background: #fff; font-weight: 500; font-size: 3.2cqw; box-shadow: 0 1.6cqw 5cqw -2cqw rgba(20,24,27,.2); animation: drop 7s cubic-bezier(.2,.9,.3,1.2) infinite; }
+  .blk small { display: inline; margin-left: 1.6cqw; font-weight: 400; }
+  .k1 { background: var(--accent); color: #fff; animation-delay: 0s; height: 18cqw; display: flex; align-items: flex-end; }
+  .k1 small { color: #cfe5e1; }
+  .k2 { animation-delay: .35s; } .k3 { animation-delay: .7s; } .k4 { animation-delay: 1.05s; background: var(--bg); }
+  @keyframes drop { 0% { opacity: 0; transform: translateY(-14cqw); } 10%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  .total { right: 8%; top: 14%; padding: 3.6cqw 4.4cqw; display: grid; gap: .6cqw; }
+  .total strong { font-family: var(--serif); font-weight: 400; font-size: 7cqw; letter-spacing: -.02em; }
+  .total span { color: var(--accent); font-weight: 500; }
+
+  /* Barrierefreiheit */
+  .contrast { left: 8%; right: 8%; top: 9%; padding: 3.4cqw; display: grid; grid-template-columns: auto auto 1fr; gap: 3cqw; align-items: center; }
+  .aa1, .aa2 { width: 16cqw; height: 16cqw; border-radius: 2.4cqw; display: grid; place-items: center; font-family: var(--serif); font-size: 7cqw; }
+  .aa1 { background: var(--ink); color: #fff; } .aa2 { background: var(--bg-2); color: var(--ink); }
+  .contrast strong { display: block; font-size: 5.4cqw; font-weight: 500; }
+  .pass { display: inline-block; margin-top: 1cqw; font-size: 2.6cqw; color: var(--accent); font-weight: 600; }
+  .size { left: 8%; width: 40%; top: 40%; padding: 3.4cqw; }
+  .sz { display: flex; align-items: baseline; gap: 3cqw; margin: 2cqw 0; font-weight: 500; }
+  .sz b:nth-child(1) { font-size: 3cqw; } .sz b:nth-child(2) { font-size: 4.6cqw; } .sz b:nth-child(3) { font-size: 6.6cqw; color: var(--accent); }
+  .slider { display: block; height: 1cqw; border-radius: 1cqw; background: var(--bg-2); position: relative; }
+  .slider i { position: absolute; top: 50%; width: 4cqw; height: 4cqw; margin: -2cqw 0 0 -2cqw; border-radius: 50%; background: var(--accent); animation: slide 5s ease-in-out infinite; }
+  @keyframes slide { 0%, 100% { left: 20%; } 50% { left: 85%; } }
+  .keys { left: 8%; right: 8%; bottom: 9%; padding: 3.4cqw; }
+  .kbtns { display: flex; gap: 2cqw; margin-top: 2cqw; }
+  .kbtns b { font-weight: 500; font-size: 3cqw; padding: 2cqw 3cqw; border-radius: 99px; border: 1px solid var(--line); animation: focusRing 4.5s infinite; }
+  .kbtns b:nth-child(2) { animation-delay: 1.5s; } .kbtns b:nth-child(3) { animation-delay: 3s; }
+  @keyframes focusRing { 0%, 30% { box-shadow: 0 0 0 .6cqw var(--accent), 0 0 0 1.2cqw rgba(15,93,87,.2); border-color: var(--accent); } 34%, 100% { box-shadow: none; border-color: var(--line); } }
+  .tab { position: absolute; right: 3.4cqw; top: 3cqw; font-size: 2.4cqw; background: var(--ink); color: #fff; padding: .8cqw 2cqw; border-radius: 1.2cqw; }
+
+  /* Fotografie & Film */
+  .vf { position: absolute; left: 8%; right: 8%; top: 9%; height: 58%; border-radius: 3cqw; overflow: hidden; background: var(--ink); }
+  .scene { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 70%, rgba(232,225,213,.55), transparent 55%), radial-gradient(circle at 72% 38%, rgba(143,208,198,.6), transparent 45%), linear-gradient(160deg, #2b3a37, #14181b); animation: pan 12s ease-in-out infinite; }
+  @keyframes pan { 0%, 100% { transform: scale(1.1) translateX(-3%); } 50% { transform: scale(1.18) translateX(3%); } }
+  .cn { position: absolute; width: 7cqw; height: 7cqw; border: 2px solid rgba(255,255,255,.85); }
+  .c1 { left: 4cqw; top: 4cqw; border-right: 0; border-bottom: 0; } .c2 { right: 4cqw; top: 4cqw; border-left: 0; border-bottom: 0; }
+  .c3 { left: 4cqw; bottom: 4cqw; border-right: 0; border-top: 0; } .c4 { right: 4cqw; bottom: 4cqw; border-left: 0; border-top: 0; }
+  .rec { position: absolute; left: 13cqw; top: 5cqw; color: #fff; font-size: 2.6cqw; letter-spacing: .14em; display: flex; align-items: center; gap: 1.2cqw; }
+  .rec b { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: #ff5a4e; animation: blink 1.2s steps(1) infinite; }
+  .tc { position: absolute; right: 13cqw; top: 5cqw; color: #fff; font-size: 2.6cqw; font-variant-numeric: tabular-nums; }
+  .tc-s::after { content: '00'; animation: tcount 10s steps(10) infinite; }
+  @keyframes tcount { 0% { content: '00'; } 10% { content: '01'; } 20% { content: '02'; } 30% { content: '03'; } 40% { content: '04'; } 50% { content: '05'; } 60% { content: '06'; } 70% { content: '07'; } 80% { content: '08'; } 90% { content: '09'; } }
+  .focus { position: absolute; left: 58%; top: 26%; width: 14cqw; height: 14cqw; border: 1.5px solid #8fd0c6; border-radius: 1cqw; animation: refocus 4s ease-in-out infinite; }
+  @keyframes refocus { 0%, 100% { transform: scale(1.25); opacity: .4; } 30%, 80% { transform: scale(1); opacity: 1; } }
+  .strip { position: absolute; left: 8%; right: 8%; bottom: 12%; height: 15%; display: flex; gap: 1.6cqw; padding: 1.6cqw; border-radius: 2cqw; background: var(--ink); }
+  .strip span { flex: 1; border-radius: 1cqw; background: linear-gradient(135deg, #2b3a37, #5d7f77); opacity: .9; }
+  .strip span:nth-child(2) { background: linear-gradient(135deg, #e8e1d5, #9fb7af); } .strip span:nth-child(3) { background: linear-gradient(135deg, #0f5d57, #8fd0c6); }
+  .f1t { left: 6%; bottom: 3.5%; } .f2t { right: 6%; bottom: 3.5%; }
 
   @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
 </style>
