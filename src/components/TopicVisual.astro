@@ -4,7 +4,7 @@ interface Props { slug: string }
 const { slug } = Astro.props;
 const label: Record<string, string> = {
   'webdesign-arztpraxis': 'Illustration: Ein Browserfenster wechselt vom Wireframe zum fertigen Praxis-Design',
-  'zahnarzt-website': 'Animation: Die Website einer Zahnarztpraxis baut sich auf, ein Patient bucht online einen Prophylaxe-Termin',
+  'zahnarzt-website': 'Animation: Die Website einer Zahnarztpraxis setzt sich aus Navigation, Hero-Foto, Leistungskacheln, Team und Termin-Banner zusammen',
   'mvz-website': 'Animation: Website eines MVZ mit Reitern für Standorte, Fachbereiche und Ärzte',
   'seo-fuer-arztpraxen': 'Illustration: Praxis auf Platz 1 in Google Maps und als Empfehlung in einer KI-Antwort',
   'google-ads-fuer-arztpraxen': 'Illustration: Google-Anzeige für eine Leistung und steigende Terminanfragen',
@@ -51,29 +51,24 @@ const label: Record<string, string> = {
 
   {slug === 'zahnarzt-website' && (
     <Fragment>
-      <div class="zw">
-        <div class="bar"><i></i><i></i><i></i><span>zahnarzt-am-park.de</span></div>
-        <div class="zw-nav"><span class="zw-logo"><svg viewBox="0 0 100 110"><path d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /></svg>Zahnarzt am Park</span><span class="zw-links"><b></b><b></b><b></b></span><span class="zw-ncta">Termin</span></div>
-        <div class="zw-hero">
-          <div class="zw-copy">
-            <small class="zw-k">Zahnarztpraxis · Stuttgart</small>
-            <span class="zw-h"><span class="l1">Gesunde Zähne,</span><span class="l2"><i>entspanntes Lächeln.</i></span></span>
-            <span class="zw-btn">Termin online buchen →</span>
-          </div>
-          <div class="zw-art"><svg viewBox="0 0 100 110"><path class="zt-f" d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /><path class="zt-l" d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /><path class="zt-s" d="M30 24C26 28 25 36 27 44" /></svg><span class="sp s1">✦</span><span class="sp s2">✦</span></div>
-        </div>
-        <div class="zw-cards">
-          <span class="zc c1"><svg viewBox="0 0 100 110"><path d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /></svg>Implantate</span>
-          <span class="zc c2"><svg viewBox="0 0 100 110"><path d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /></svg>Prophylaxe</span>
-          <span class="zc c3"><svg viewBox="0 0 100 110"><path d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /></svg>Aligner</span>
-        </div>
+      <div class="bw za">
+        <div class="bar"><i></i><i></i><i></i><span>zahnarzt-weber.de</span></div>
+        <div class="za-view"><div class="za-pg">
+          <img class="zp" src="/media/tv/za-nav.webp" alt="" style="left:0.000%;top:0.000cqw;width:100.000%;--fx:0;--fy:-30cqw;--d:0.0s" />
+          <img class="zp" src="/media/tv/za-htext.webp" alt="" style="left:2.734%;top:9.277cqw;width:45.117%;--fx:-60cqw;--fy:0;--d:0.45s" />
+          <img class="zp" src="/media/tv/za-hphoto.webp" alt="" style="left:35.156%;top:5.078cqw;width:64.844%;--fx:60cqw;--fy:0;--d:0.25s" />
+          <img class="zp" src="/media/tv/za-strip.webp" alt="" style="left:0.000%;top:40.625cqw;width:100.000%;--fx:0;--fy:30cqw;--d:0.7s" />
+          <img class="zp" src="/media/tv/za-shead.webp" alt="" style="left:2.734%;top:48.828cqw;width:94.922%;--fx:-50cqw;--fy:0;--d:0.9s" />
+          <img class="zp" src="/media/tv/za-t1.webp" alt="" style="left:2.539%;top:61.328cqw;width:39.844%;--fx:-60cqw;--fy:10cqw;--d:1.05s" />
+          <img class="zp" src="/media/tv/za-t2.webp" alt="" style="left:42.969%;top:61.328cqw;width:54.492%;--fx:60cqw;--fy:-10cqw;--d:1.2s" />
+          <img class="zp" src="/media/tv/za-t3.webp" alt="" style="left:2.441%;top:80.078cqw;width:45.996%;--fx:-60cqw;--fy:20cqw;--d:1.35s" />
+          <img class="zp" src="/media/tv/za-t4.webp" alt="" style="left:48.926%;top:80.078cqw;width:48.535%;--fx:60cqw;--fy:20cqw;--d:1.5s" />
+          <img class="zp" src="/media/tv/za-team.webp" alt="" style="left:0.000%;top:101.953cqw;width:58.398%;--fx:-60cqw;--fy:0;--d:1.7s" />
+          <img class="zp" src="/media/tv/za-ttext.webp" alt="" style="left:61.523%;top:103.516cqw;width:37.109%;--fx:60cqw;--fy:0;--d:1.85s" />
+          <img class="zp" src="/media/tv/za-cta.webp" alt="" style="left:0.000%;top:129.883cqw;width:100.000%;--fx:0;--fy:40cqw;--d:2.0s" />
+          <img class="zp" src="/media/tv/za-foot.webp" alt="" style="left:0.000%;top:142.578cqw;width:100.000%;--fx:0;--fy:40cqw;--d:2.1s" />
+        </div></div>
       </div>
-      <div class="card zb">
-        <small>Online-Termin · Prophylaxe</small>
-        <span class="zb-slots"><b>Mo 08:30</b><b class="pick">Do 09:30</b><b>Fr 14:00</b></span>
-        <span class="zb-ok"><span class="ok">✓</span>Termin gebucht</span>
-      </div>
-      <span class="zcur"><svg viewBox="0 0 22 22"><path d="M3 2l15 8-6.5 1.6L9 18z" /></svg></span>
     </Fragment>
   )}
 
@@ -639,5 +634,19 @@ const label: Record<string, string> = {
   @keyframes flIn { 0%, 30% { opacity: 0; transform: translate(-50%, 3cqw); } 38%, 92% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
   .pfh { left: 50%; bottom: 8%; right: auto; transform: translateX(-50%); }
 
-  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .mp2, .mp3, .py-s2 { display: none; } .mp1 { opacity: 1; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
+  /* Zahnarzt: Website setzt sich aus UI-Elementen zusammen, dann scrollt sie (12 s Loop) */
+  .za { bottom: 7%; }
+  .za-view { position: absolute; inset: 7cqw 0 0 0; overflow: hidden; background: #f6f3ee; }
+  .za-pg { position: absolute; left: 0; top: 0; width: 100%; container-type: inline-size; height: 150cqw; animation: zaScroll 12s cubic-bezier(.65,0,.35,1) infinite; }
+  @keyframes zaScroll { 0%, 38% { transform: translateY(0); } 52%, 60% { transform: translateY(-22cqw); } 72%, 88% { transform: translateY(-40cqw); } 96%, 100% { transform: translateY(0); } }
+  .zp { position: absolute; display: block; height: auto; border-radius: .4cqw; opacity: 0; animation: zaFly 12s cubic-bezier(.2,.8,.2,1) var(--d) infinite both; box-shadow: 0 2cqw 6cqw -3cqw rgba(20,24,27,.25); }
+  @keyframes zaFly {
+    0% { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(-3deg) scale(.92); filter: blur(4px); }
+    8% { opacity: 1; transform: none; filter: none; box-shadow: 0 2cqw 6cqw -3cqw rgba(20,24,27,.25); }
+    14% { box-shadow: none; }
+    80% { opacity: 1; transform: none; box-shadow: none; filter: none; }
+    86%, 100% { opacity: 0; transform: translate(calc(var(--fx) * -.6), calc(var(--fy) * -.6)) scale(.96); filter: blur(3px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .zp { opacity: 1; } .mp2, .mp3, .py-s2 { display: none; } .mp1 { opacity: 1; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
 </style>
