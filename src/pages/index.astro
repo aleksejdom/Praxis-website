@@ -400,6 +400,8 @@ const schema = [
           <label>Ihre Website<input name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.ihre-praxis.de" required /></label>
           <label><span>Praxisname <span class="opt">(optional)</span></span><input name="praxis" type="text" autocomplete="organization" /></label>
           <label>E-Mail für die Auswertung<input name="email" type="email" autocomplete="email" required /></label>
+          <label class="captcha"><span>Sicherheitsfrage: Was ist <span data-captcha-q>…</span>?</span><input name="captcha" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" required /></label>
+          <input type="hidden" name="captcha_token" />
           <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
           <label class="consent"><input type="checkbox" name="dsgvo" required /> <span>Ich bin einverstanden, dass meine Angaben zur Durchführung des Checks verarbeitet werden. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span></label>
           <Button type="submit">Check anfordern</Button>
@@ -545,7 +547,13 @@ const schema = [
 </Base>
 
 <script>
+  async function loadCaptcha(form: HTMLFormElement) {
+    const q = form.querySelector<HTMLElement>('[data-captcha-q]'), t = form.querySelector<HTMLInputElement>('[name=captcha_token]'), i = form.querySelector<HTMLInputElement>('[name=captcha]');
+    try { const d = await (await fetch('/api/captcha', { cache: 'no-store' })).json(); if (q) q.textContent = d.question; if (t) t.value = d.token; if (i) i.value = ''; }
+    catch { if (q) q.textContent = '(bitte Seite neu laden)'; }
+  }
   document.querySelectorAll<HTMLFormElement>('form[data-check]').forEach((form) => {
+    loadCaptcha(form);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = form.querySelector<HTMLElement>('.check-msg')!;
@@ -560,7 +568,7 @@ const schema = [
         (window as any).dataLayer?.push({ event: 'website_check' });
       } catch (err) {
         msg.className = 'check-msg err'; msg.textContent = (err as Error).message || 'Senden fehlgeschlagen. Bitte versuchen Sie es erneut.';
-      } finally { if (btn) btn.disabled = false; }
+      } finally { if (btn) btn.disabled = false; loadCaptcha(form); }
     });
   });
 </script>
@@ -605,6 +613,7 @@ const schema = [
   .check-form input:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
   .check-form .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .85rem; color: var(--ink-2); }
   .check-form .consent input { margin-top: 3px; accent-color: var(--accent); }
+  .check-form .captcha input { max-width: 120px; }
   .check-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .check-msg { margin: 0; font-size: .95rem; min-height: 1.4em; }
   .check-msg.ok { color: var(--accent); font-weight: 500; }

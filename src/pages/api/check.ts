@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { store, sendMail, owner, clean } from '../../lib/mail';
 import { SITE } from '../../config/site';
+import { verifyChallenge } from '../../lib/captcha';
 
 export const prerender = false;
 
@@ -18,6 +19,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   try { const u = new URL(url); validUrl = /\./.test(u.hostname); } catch { validUrl = false; }
   if (!validUrl) return fail('Bitte die Adresse Ihrer Praxiswebsite angeben.');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !f.get('dsgvo')) return fail('Bitte E-Mail-Adresse und Einwilligung angeben.');
+  if (!verifyChallenge(clean(f.get('captcha_token'), 200), clean(f.get('captcha'), 10))) return fail('Die Rechenaufgabe ist nicht richtig gelöst. Bitte versuchen Sie es erneut.');
 
   const id = await store('checks', { status: 'neu', createdAt: new Date().toISOString(), url, praxis, email });
 
