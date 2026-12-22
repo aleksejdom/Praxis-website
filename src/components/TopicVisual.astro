@@ -215,6 +215,7 @@ const label: Record<string, string> = {
     <Fragment>
       <img class="fs-img" src="/media/tv/fotostudio.webp" alt="" width="1536" height="1024" loading="eager" />
       <span class="fs-flash"></span>
+      <span class="fs-shade"></span>
       <span class="card tag f1t">Fotoshooting · 1–4 Std.</span>
       <span class="card tag f2t">in Ihrer Praxis</span>
     </Fragment>
@@ -491,7 +492,13 @@ const label: Record<string, string> = {
   .th1 small, .th2 small, .th3 small { opacity: 0; } .th1 small { animation: thIn1 9s infinite; } .th2 small { animation: thIn2 9s infinite; } .th3 small { animation: thIn3 9s infinite; }
   .th4 { background: linear-gradient(135deg, #0f5d57, #3f8a80); }
   .th4 b { width: 5cqw; height: 5cqw; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--accent); display: grid; place-items: center; font-size: 2.2cqw; padding-left: .3cqw; }
-  .f1t { left: 6%; bottom: 3.5%; } .f2t { right: 6%; bottom: 3.5%; }
+  .fs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; display: block; transform-origin: 62% 55%; animation: fsZoom 14s ease-in-out infinite alternate; }
+  @keyframes fsZoom { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+  .fs-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: fsFlash 7s 2s infinite; }
+  @keyframes fsFlash { 0%, 92% { opacity: 0; } 94% { opacity: .55; } 100% { opacity: 0; } }
+  .fs-shade { position: absolute; inset: auto 0 0 0; height: 28%; background: linear-gradient(to top, rgba(10,12,14,.55), transparent); pointer-events: none; }
+  .tag { box-shadow: none; background: rgba(255,255,255,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 99px; padding: 1.6cqw 3.4cqw; font-size: 2.5cqw; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; line-height: 1; white-space: nowrap; z-index: 2; }
+  .f1t { left: 5%; bottom: 5%; } .f2t { right: 5%; bottom: 5%; }
 
   /* Gemeinsames Browserfenster für Website-Visuals */
   .bw { position: absolute; left: 6%; right: 6%; top: 7%; bottom: 9%; background: #fff; border-radius: 3cqw; overflow: hidden; box-shadow: 0 3cqw 9cqw -3cqw rgba(20,24,27,.28); }
