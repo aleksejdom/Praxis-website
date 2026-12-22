@@ -5,7 +5,7 @@ const { slug } = Astro.props;
 const label: Record<string, string> = {
   'webdesign-arztpraxis': 'Animation: Ein Regler wischt vom Wireframe zur fertigen Website der Praxis Weber',
   'zahnarzt-website': 'Animation: Die Website einer Zahnarztpraxis setzt sich aus Navigation, Hero-Foto, Leistungskacheln, Team und Termin-Banner zusammen',
-  'mvz-website': 'Animation: Website eines MVZ mit Reitern für Standorte, Fachbereiche und Ärzte',
+  'mvz-website': 'Animation: Die Website eines MVZ setzt sich aus Navigation, Foto, Standortkarte, Standorten, Fachbereichen und Termin-Banner zusammen',
   'seo-fuer-arztpraxen': 'Illustration: Praxis auf Platz 1 in Google Maps und als Empfehlung in einer KI-Antwort',
   'google-ads-fuer-arztpraxen': 'Illustration: Google-Anzeige für eine Leistung und steigende Terminanfragen',
   'physiotherapie-website': 'Animation: Website einer Physiotherapie-Praxis mit Terminanfrage per Rezept und Behandlungen',
@@ -74,18 +74,26 @@ const label: Record<string, string> = {
 
   {slug === 'mvz-website' && (
     <Fragment>
-      <div class="bw short">
-        <div class="bar"><i></i><i></i><i></i><span>mvz-am-neckar.de</span></div>
-        <div class="wn"><span class="wn-logo"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>MVZ am Neckar</span><span class="wn-links"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span class="wn-cta">Termin</span></div>
-        <div class="bw-hero"><small class="bw-k">Medizinisches Versorgungszentrum</small><span class="bw-h">Drei Standorte.<br /><i>Ein Ansprechpartner.</i></span></div>
-        <div class="mz-tabs"><b class="mt1">Standorte</b><b class="mt2">Fachbereiche</b><b class="mt3">Ärzte</b></div>
-        <div class="mz-panes">
-          <div class="mz-p mp1"><span class="mz-loc"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>Mitte</b><small>Königstraße</small></span><span class="mz-loc"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>Nord</b><small>Pragstraße</small></span><span class="mz-loc"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>Süd</b><small>Böblinger Str.</small></span></div>
-          <div class="mz-p mp2"><span class="mz-chip">Kardiologie</span><span class="mz-chip">Orthopädie</span><span class="mz-chip">Allgemeinmedizin</span><span class="mz-chip">Radiologie</span><span class="mz-chip">Gynäkologie</span></div>
-          <div class="mz-p mp3"><span class="mz-doc"><i style="background-image:url(/media/tv/doctor.webp)"></i><b>Dr. A. Weber</b><small>Kardiologie · Mitte</small></span><span class="mz-doc"><i style="background-image:url(/media/tv/doc2.webp)"></i><b>Dr. S. Kaya</b><small>Orthopädie · Nord</small></span></div>
-        </div>
+      <div class="bw za">
+        <div class="bar"><i></i><i></i><i></i><span>mvz-weber.de</span></div>
+        <div class="za-view"><div class="za-pg">
+          <img class="zp" src="/media/tv/mvz-nav.webp" alt="" style="left:0.000%;top:0.000cqw;width:100.000%;--fx:0;--fy:-30cqw;--d:0.0s" />
+          <img class="zp" src="/media/tv/mvz-hphoto.webp" alt="" style="left:38.867%;top:6.055cqw;width:61.133%;--fx:60cqw;--fy:0;--d:0.25s" />
+          <img class="zp" src="/media/tv/mvz-search.webp" alt="" style="left:59.082%;top:53.516cqw;width:37.988%;--fx:50cqw;--fy:0;--d:0.5s" />
+          <img class="zp" src="/media/tv/mvz-map.webp" alt="" style="left:2.734%;top:59.961cqw;width:48.438%;--fx:-60cqw;--fy:10cqw;--d:0.7s" />
+          <img class="zp" src="/media/tv/mvz-l1.webp" alt="" style="left:52.051%;top:60.156cqw;width:45.410%;--fx:60cqw;--fy:0;--d:0.9s" />
+          <img class="zp" src="/media/tv/mvz-l2.webp" alt="" style="left:52.051%;top:71.094cqw;width:45.410%;--fx:60cqw;--fy:0;--d:1.05s" />
+          <img class="zp" src="/media/tv/mvz-l3.webp" alt="" style="left:52.051%;top:81.934cqw;width:45.410%;--fx:60cqw;--fy:0;--d:1.2s" />
+          <img class="zp" src="/media/tv/mvz-c1.webp" alt="" style="left:2.637%;top:105.566cqw;width:31.250%;--fx:-60cqw;--fy:20cqw;--d:1.4s" />
+          <img class="zp" src="/media/tv/mvz-c2.webp" alt="" style="left:34.473%;top:105.566cqw;width:31.152%;--fx:0;--fy:40cqw;--d:1.55s" />
+          <img class="zp" src="/media/tv/mvz-c3.webp" alt="" style="left:66.211%;top:105.566cqw;width:31.250%;--fx:60cqw;--fy:20cqw;--d:1.7s" />
+          <img class="zp" src="/media/tv/mvz-cta.webp" alt="" style="left:0.000%;top:134.961cqw;width:100.000%;--fx:0;--fy:40cqw;--d:1.9s" />
+          <img class="zp" src="/media/tv/mvz-foot.webp" alt="" style="left:0.000%;top:145.020cqw;width:100.000%;--fx:0;--fy:40cqw;--d:2.0s" />
+          <img class="zp zt" src="/media/tv/mvz-htext.webp" alt="" style="left:3.906%;top:10.547cqw;width:34.570%;--fx:0;--fy:0;--d:2.5s" />
+          <img class="zp zt" src="/media/tv/mvz-h2a.webp" alt="" style="left:3.711%;top:51.758cqw;width:47.070%;--fx:0;--fy:0;--d:2.75s" />
+          <img class="zp zt" src="/media/tv/mvz-h2b.webp" alt="" style="left:2.930%;top:98.438cqw;width:61.914%;--fx:0;--fy:0;--d:3.0s" />
+        </div></div>
       </div>
-      <div class="card fl"><span class="ok">✓</span><div><strong>Online-Termin gebucht</strong><small>Standort Nord · Orthopädie · Mo 10:15</small></div></div>
     </Fragment>
   )}
 
