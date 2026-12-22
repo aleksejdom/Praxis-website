@@ -16,7 +16,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, url, name: t.title, description: t.description,
     inLanguage: 'de-DE', dateModified: SITE.updated, about: t.keyword, isPartOf: { '@id': `${Astro.site}#org` } },
   { '@context': 'https://schema.org', '@type': 'Service', name: t.nav, serviceType: t.keyword, description: t.answer,
-    provider: { '@id': `${Astro.site}#org` }, areaServed: { '@type': 'Country', name: 'Deutschland' }, url,
+    provider: { '@id': `${Astro.site}#org` }, areaServed: t.slug === 'praxiswebsite-stuttgart' ? { '@type': 'City', name: 'Stuttgart' } : { '@type': 'Country', name: 'Deutschland' }, url,
     audience: { '@type': 'Audience', audienceType: 'Arztpraxen, Zahnarztpraxen, MVZ' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

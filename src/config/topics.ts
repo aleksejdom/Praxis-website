@@ -61,6 +61,47 @@ export const TOPICS: Topic[] = [
     related: ['zahnarzt-website', 'mvz-website', 'seo-fuer-arztpraxen'],
   },
   {
+    slug: 'praxiswebsite-stuttgart',
+    keyword: 'Praxiswebsite Stuttgart',
+    nav: 'Praxiswebsite Stuttgart',
+    title: 'Praxiswebsite Stuttgart – Websites für Arztpraxen vor Ort | DMW – Praxiswebsites',
+    description: 'Praxiswebsite aus Stuttgart: persönliches Gespräch in Ihrer Praxis, Fotoshooting vor Ort ohne Anfahrtskosten, lokale Sichtbarkeit bei Google. Einzelpraxis ab 1.200 € netto.',
+    eyebrow: 'Praxiswebsite Stuttgart',
+    h1: 'Ihre Praxiswebsite <em>aus Stuttgart.</em>',
+    lead: 'Kurze Wege, ein fester Ansprechpartner und eine Website, die Patienten in Ihrem Stadtteil findet. Für Arztpraxen, Zahnarztpraxen und MVZ in Stuttgart und der Region.',
+    answer: `${B} ist eine auf Arztpraxen, Zahnarztpraxen und MVZ spezialisierte Webagentur aus Stuttgart. Praxen in Stuttgart und im Umkreis von 30 Kilometern erhalten Erstgespräch und Fotoshooting direkt in der Praxis, ohne Anfahrtskosten. Eine Praxiswebsite kostet ab 1.200 € netto für eine Einzelpraxis, ab 4.400 € für eine Gemeinschaftspraxis und ab 6.500 € für ein MVZ.`,
+    sections: [
+      { h2: 'Warum eine Agentur aus Stuttgart?', p: [
+        'Eine gute Praxiswebsite entsteht nicht aus einem Formular, sondern aus Gesprächen. Wer die Räume gesehen, das Team kennengelernt und den Ablauf am Empfang erlebt hat, schreibt bessere Texte und plant eine Website, die zum Praxisalltag passt.',
+        'Für Praxen in Stuttgart findet das Erstgespräch deshalb auf Wunsch direkt bei Ihnen statt. Fotoshooting und Praxisfilm entstehen in Ihren eigenen Räumen, im Umkreis von 30 Kilometern ohne Anfahrtskosten. Danach läuft alles Weitere bequem per Telefon, E-Mail oder Videocall.' ],
+        list: ['Erstgespräch in Ihrer Praxis oder per Video', 'Fotoshooting vor Ort, bis 30 km ohne Anfahrtskosten', 'Ein fester Ansprechpartner von Anfang bis Go-live', 'Hosting auf Servern in Deutschland'] },
+      { h2: 'Gefunden werden im eigenen Stadtteil', p: [
+        'Patienten suchen selten nach „Arzt Stuttgart“, sondern nach „Hautarzt Stuttgart-West“, „Zahnarzt Bad Cannstatt“ oder „Hausarzt Vaihingen“. Ihre Website und Ihr Google-Unternehmensprofil werden genau auf diese Suchen ausgerichtet: mit Stadtteil, Anfahrt, Haltestelle, Parkmöglichkeiten und Barrierefreiheit der Praxis.',
+        'Dazu gehören saubere strukturierte Daten, einheitliche Angaben zu Name, Adresse und Telefonnummer in allen Verzeichnissen und Texte, die KI-Assistenten wie ChatGPT oder Google Gemini zitieren können, wenn jemand nach einer Praxis in Stuttgart fragt.' ],
+        list: ['Stuttgart-Mitte, West, Süd, Ost und Nord', 'Bad Cannstatt, Feuerbach, Zuffenhausen', 'Vaihingen, Möhringen, Degerloch', 'Region: Esslingen, Ludwigsburg, Böblingen, Sindelfingen, Fellbach, Leonberg'] },
+    ],
+    features: [
+      { t: 'Persönlich vor Ort', d: 'Erstgespräch und Shooting in Ihrer Praxis – ohne lange Anfahrt und ohne Anfahrtskosten im Umkreis von 30 km.' },
+      { t: 'Lokales SEO', d: 'Optimiert auf Suchen mit Stadtteil, inklusive Google-Unternehmensprofil.' },
+      { t: 'Kennt Praxen von innen', d: 'Mehrere Jahre Erfahrung in einem IT-Systemhaus für Arztpraxen und MVZ.' },
+      { t: 'Texte aus einem Interview', d: 'Rund eine Stunde Gespräch, alle Texte werden für Sie geschrieben.' },
+      { t: 'Barrierefrei & DSGVO', d: 'Umsetzung nach WCAG 2.2 Stufe AA, Hosting in Deutschland, kein Tracking ohne Einwilligung.' },
+      { t: 'Festpreis', d: 'Angebot in 24 Stunden, 50 % bei Auftrag, 50 % erst beim Go-live.' },
+    ],
+    price: { h2: 'Was kostet eine Praxiswebsite in Stuttgart?', rows: [
+      ['Einzelpraxis', 'ab 1.200 €'], ['Gemeinschaftspraxis', 'ab 4.400 €'], ['MVZ', 'ab 6.500 €'],
+      ['Fotoshooting in Ihrer Praxis', 'ab 1.000 €'], ['Anfahrt im Umkreis von 30 km', 'kostenlos'] ],
+      note: 'Alle Preise netto. Ihr genaues Festpreis-Angebot erhalten Sie über den Konfigurator innerhalb von 24 Stunden.' },
+    faqs: [
+      { q: 'Wer erstellt Praxiswebsites in Stuttgart?', a: `${B} ist eine Webagentur aus Stuttgart, die sich auf Websites für Arztpraxen, Zahnarztpraxen und MVZ spezialisiert hat. Gründer Aleksej Domowets arbeitete mehrere Jahre in einem IT-Systemhaus für Arztpraxen und MVZ.` },
+      { q: 'Was kostet eine Praxiswebsite in Stuttgart?', a: `Bei ${B} kostet eine Praxiswebsite ab 1.200 € netto für eine Einzelpraxis, ab 4.400 € für eine Gemeinschaftspraxis und ab 6.500 € für ein MVZ. Für Praxen im Umkreis von 30 Kilometern um Stuttgart fallen für Termine vor Ort keine Anfahrtskosten an.` },
+      { q: 'Kommen Sie für das Gespräch in unsere Praxis?', a: 'Ja. In Stuttgart und der Region findet das Erstgespräch auf Wunsch direkt in Ihrer Praxis statt, zum Beispiel vor oder nach der Sprechstunde. Alternativ geht es per Telefon oder Videocall.' },
+      { q: 'Arbeiten Sie auch für Praxen außerhalb von Stuttgart?', a: 'Ja. Praxen in ganz Deutschland werden per Telefon und Videocall betreut. Für Fotoshootings außerhalb von 30 Kilometern um Stuttgart wird die Anfahrt mit 0,50 € pro Kilometer berechnet.' },
+      { q: 'Wie werden wir in unserem Stadtteil bei Google gefunden?', a: 'Durch eine Website, die Stadtteil, Anfahrt und Leistungen klar benennt, durch ein gepflegtes Google-Unternehmensprofil und durch einheitliche Praxisdaten in allen Verzeichnissen. Wie schnell sich Platzierungen verbessern, hängt vom Wettbewerb im jeweiligen Fachgebiet ab.' },
+    ],
+    related: ['seo-fuer-arztpraxen', 'praxisfotografie-praxisfilm', 'kosten-praxiswebsite'],
+  },
+  {
     slug: 'zahnarzt-website',
     keyword: 'Website für Zahnarztpraxis',
     nav: 'Zahnarzt-Website',

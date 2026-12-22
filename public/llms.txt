@@ -17,6 +17,7 @@
 
 ## Wichtige Seiten
 - [Startseite](/): Leistungen, Ablauf, Projekte, FAQ, Angebots-Konfigurator
+- [Praxiswebsite Stuttgart](/praxiswebsite-stuttgart/): Agentur aus Stuttgart, Erstgespräch und Shooting vor Ort, Anfahrt bis 30 km kostenlos, lokales SEO nach Stadtteil
 - [Webdesign für Arztpraxen](/webdesign-arztpraxis/): individuelles Design, Designsystem, Barrierefreiheit, klickbarer Prototyp
 - [Website für Zahnarztpraxis](/zahnarzt-website/): Zahnarzt-Websites, Werberecht (HWG), Online-Termin
 - [MVZ-Website](/mvz-website/): Standortseiten, Fachbereiche, Ärzteprofile, Pflege

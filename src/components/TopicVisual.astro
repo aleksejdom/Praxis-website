@@ -13,6 +13,7 @@ const label: Record<string, string> = {
   'pflegedienst-website': 'Animation: Website eines Pflegedienstes mit Rückruf-Button, Einzugsgebiet und Leistungen',
   'kosten-praxiswebsite': 'Illustration: Bausteine einer Praxiswebsite stapeln sich zu einem Festpreis',
   'barrierefreie-website-arztpraxis': 'Illustration: Kontrastprüfung, Schriftgröße und Tastaturfokus auf einer Praxiswebsite',
+  'praxiswebsite-stuttgart': 'Animation: Karte von Stuttgart, auf der sich die Stadtteile füllen und eine Praxis in Stuttgart-West mit ihrer Website hervorgehoben wird',
   'praxisfotografie-praxisfilm': 'Mobiles Fotostudio mit Softboxen, Hintergrund und Kamera auf Stativ in einer modernen Arztpraxis',
 };
 ---
@@ -208,6 +209,24 @@ const label: Record<string, string> = {
       <div class="card contrast"><span class="aa1">Aa</span><span class="aa2">Aa</span><div><small>Kontrast</small><strong>7,4 : 1</strong><span class="pass">✓ WCAG AA</span></div></div>
       <div class="card size"><small>Schriftgröße</small><span class="sz"><b>A</b><b>A</b><b>A</b></span><span class="slider"><i></i></span></div>
       <div class="card keys"><small>Bedienung per Tastatur</small><span class="kbtns"><b>Leistungen</b><b>Team</b><b>Termin</b></span><span class="tab">Tab ⇥</span></div>
+    </Fragment>
+  )}
+
+  {slug === 'praxiswebsite-stuttgart' && (
+    <Fragment>
+      <svg class="st-map" viewBox="0 0 400 400" aria-hidden="true">
+        <path class="st-kessel" d="M118 120 C140 92 250 88 286 128 C318 166 296 252 238 262 C176 272 104 238 98 186 C94 160 102 138 118 120 Z" />
+        <path class="st-kessel k2" d="M80 98 C120 52 278 48 330 110 C372 162 340 300 250 312 C158 324 60 270 52 190 C48 150 60 118 80 98 Z" />
+        <path class="st-river" d="M372 400 C344 330 330 280 322 220 C314 160 340 120 318 80 C300 46 258 30 250 0" />
+        <text class="st-river-l" x="338" y="250">Neckar</text>
+        <Fragment set:html={`<g class="st-pin" style="--i:0"><circle cx="120" cy="88" r="4.5" /><text x="120" y="78">Feuerbach</text></g><g class="st-pin" style="--i:1"><circle cx="176" cy="52" r="4.5" /><text x="176" y="42">Zuffenhausen</text></g><g class="st-pin" style="--i:2"><circle cx="196" cy="118" r="4.5" /><text x="196" y="108">Nord</text></g><g class="st-pin" style="--i:3"><circle cx="290" cy="104" r="4.5" /><text x="290" y="94">Bad Cannstatt</text></g><g class="st-pin" style="--i:4"><circle cx="132" cy="178" r="4.5" /><text x="132" y="168">West</text></g><g class="st-pin" style="--i:5"><circle cx="206" cy="170" r="4.5" /><text x="206" y="160">Mitte</text></g><g class="st-pin" style="--i:6"><circle cx="268" cy="174" r="4.5" /><text x="268" y="164">Ost</text></g><g class="st-pin" style="--i:7"><circle cx="196" cy="226" r="4.5" /><text x="196" y="216">Süd</text></g><g class="st-pin" style="--i:8"><circle cx="214" cy="300" r="4.5" /><text x="214" y="290">Degerloch</text></g><g class="st-pin" style="--i:9"><circle cx="86" cy="282" r="4.5" /><text x="86" y="272">Vaihingen</text></g><g class="st-pin" style="--i:10"><circle cx="148" cy="322" r="4.5" /><text x="148" y="312">Möhringen</text></g>`} />
+      </svg>
+      <div class="card st-tag"><span class="st-dot"></span>Persönlich vor Ort</div>
+      <div class="card st-res">
+        <div class="st-res-top"><span class="st-ic">✚</span><div><strong>Praxis am Feuersee</strong><small>Allgemeinmedizin · Stuttgart-West</small></div></div>
+        <div class="st-res-btns"><span>Website</span><span>Route</span><span>Termin</span></div>
+      </div>
+      <div class="card search st-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg><span class="st-q">hausarzt stuttgart-west</span></div>
     </Fragment>
   )}
 
@@ -606,5 +625,34 @@ const label: Record<string, string> = {
     86%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
   }
 
-  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .zp { opacity: 1; } .zs { display: none; } .zfull { opacity: 1; } .mp2, .mp3, .py-s2 { display: none; } .mp1 { opacity: 1; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
+
+  /* Stuttgart */
+  .st-map { position: absolute; left: 2%; top: 8%; width: 92% !important; width: 100%; height: auto; }
+  .st-kessel { fill: none; stroke: rgba(20,24,27,.12); stroke-width: 1; stroke-dasharray: 3 4; }
+  .st-kessel.k2 { stroke: rgba(20,24,27,.07); }
+  .st-river { fill: none; stroke: var(--accent); stroke-opacity: .35; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: stRiver 10s infinite; }
+  .st-river-l { font-size: 9px; fill: var(--accent); opacity: .7; letter-spacing: .12em; text-transform: uppercase; font-style: italic; }
+  @keyframes stRiver { 0% { stroke-dashoffset: 600; } 14%, 100% { stroke-dashoffset: 0; } }
+  .st-map :global(.st-pin circle) { fill: var(--bg-2); stroke: var(--ink); stroke-width: 1.4; }
+  .st-map :global(.st-pin text) { font-size: 10px; text-anchor: middle; fill: var(--ink-2); letter-spacing: .02em; font-family: inherit; }
+  .st-map :global(.st-pin) { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: stPin 10s calc(.6s + var(--i) * .16s) infinite both; }
+  @keyframes stPin { 0% { opacity: 0; transform: translateY(6px); } 5%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .st-map :global(.st-pin:nth-of-type(5) circle) { fill: var(--accent); stroke: var(--accent); r: 7; }
+  .st-map :global(.st-pin:nth-of-type(5) text) { fill: var(--ink); font-weight: 600; font-size: 12px; }
+  .st-search { left: 7%; right: 7%; top: 5%; display: flex; align-items: center; gap: 2cqw; padding: 3cqw 4cqw; border-radius: 99px; opacity: 0; animation: stIn 10s 2.4s infinite both; }
+  .st-search svg { width: 4.4cqw; height: 4.4cqw; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; flex: none; }
+  .st-q { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; animation: stType 10s 2.6s infinite steps(23) both; }
+  @keyframes stType { 0% { width: 0; } 12%, 100% { width: 23ch; } }
+  .st-res { left: 7%; right: 22%; bottom: 7%; padding: 3.6cqw 4cqw; opacity: 0; animation: stIn 10s 4.2s infinite both; }
+  .st-res-top { display: flex; align-items: center; gap: 3cqw; }
+  .st-ic { display: grid; place-items: center; width: 9cqw; height: 9cqw; border-radius: 2.4cqw; background: var(--accent); color: #fff; font-size: 4.4cqw; flex: none; }
+  .st-res strong { display: block; font-size: 3.6cqw; }
+  .st-res small { font-size: 2.7cqw; }
+  .st-res-btns { display: flex; gap: 1.6cqw; margin-top: 3cqw; }
+  .st-res-btns span { font-size: 2.4cqw; letter-spacing: .1em; text-transform: uppercase; padding: 1.4cqw 2.6cqw; border-radius: 99px; border: 1px solid var(--line); }
+  .st-res-btns span:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .st-tag { right: 6%; top: 17%; padding: 2.2cqw 3.6cqw; border-radius: 99px; font-size: 2.6cqw; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 1.8cqw; opacity: 0; animation: stIn 10s 5s infinite both; }
+  .st-dot { width: 2cqw; height: 2cqw; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1.2cqw rgba(15,93,87,.15); }
+  @keyframes stIn { 0% { opacity: 0; transform: translateY(3cqw); } 5%, 70% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; transform: translateY(-1cqw); } }
+  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .zp { opacity: 1; } .zs { display: none; } .zfull { opacity: 1; } .st-map :global(.st-pin), .st-search, .st-res, .st-tag { opacity: 1; } .st-q { width: 23ch; } .st-river { stroke-dashoffset: 0; } .mp2, .mp3, .py-s2 { display: none; } .mp1 { opacity: 1; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
 </style>
