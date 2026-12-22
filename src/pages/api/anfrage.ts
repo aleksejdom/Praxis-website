@@ -7,7 +7,7 @@ export const prerender = false;
 
 const NEEDS = ['neu', 'relaunch', 'verbessern'];
 const SIZES = ['einzel', 'gemeinschaft', 'mvz'];
-const EXTRAS = ['texte', 'foto', 'fotovideo', 'google', 'termine', 'karriere', 'sea', 'recruiting'];
+const EXTRAS = ['texte', 'foto', 'fotovideo', 'google', 'termine', 'karriere', 'sea'];
 const CARES = ['basis', 'rundum', 'keine'];
 
 export const POST: APIRoute = async ({ request, redirect }) => {
@@ -32,7 +32,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   void sendMail({
     to: owner(), replyTo: email,
     subject: `Neue Angebotsanfrage: ${praxis} (${eur(quote.once)})`,
-    text: `Anfrage ${id}\n\nPraxis: ${praxis}\nName: ${name}\nE-Mail: ${email}\nPLZ: ${plz || '–'}\nWebsite: ${url || '–'}\n\nKalkulation (netto):\n${lines}\nEinmalig: ${eur(quote.once)}\n${quote.monthly ? `Monatlich: ${eur(quote.monthly)} (${LABELS.care[care]}${extras.includes('sea') || extras.includes('recruiting') ? ' + Kampagnenbetreuung, zzgl. Werbebudget' : ''})` : 'Ohne laufende Kosten'}\n${quote.travelNote ?? ''}\n\nBitte prüfen und Angebot freigeben.`,
+    text: `Anfrage ${id}\n\nPraxis: ${praxis}\nName: ${name}\nE-Mail: ${email}\nPLZ: ${plz || '–'}\nWebsite: ${url || '–'}\n\nKalkulation (netto):\n${lines}\nEinmalig: ${eur(quote.once)}\n${quote.monthly ? `Monatlich: ${eur(quote.monthly)} (${LABELS.care[care]}${extras.includes('sea') ? ' + Kampagnenbetreuung, zzgl. Werbebudget' : ''})` : 'Ohne laufende Kosten'}\n${quote.travelNote ?? ''}\n\nBitte prüfen und Angebot freigeben.`,
   }).catch((e) => console.error('[mail owner]', e));
   void sendMail({
     to: email,

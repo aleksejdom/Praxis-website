@@ -8,7 +8,6 @@
 - Fotoshooting (1–4 Stunden) und Praxisfilm vor Ort
 - SEO, GEO (Generative Engine Optimization), Google-Unternehmensprofil
 - Leistungs-Kampagnen bei Google (SEA/Google Ads) je Praxisleistung, HWG-konforme Anzeigentexte
-- Recruiting für MFAs und ZFAs: Karriereseite, Google for Jobs, Recruiting-Kampagnen
 - Barrierefreiheit nach WCAG 2.2 Stufe AA, DSGVO-konforme Umsetzung mit AVV
 - Hosting in Deutschland (Hetzner), Wartungsverträge (Basis, Rundum) monatlich kündbar
 
@@ -19,14 +18,13 @@
 ## Wichtige Seiten
 - [Startseite](/): Leistungen, Ablauf, Projekte, FAQ, Angebots-Konfigurator
 - [Webdesign für Arztpraxen](/webdesign-arztpraxis/): individuelles Design, Designsystem, Barrierefreiheit, klickbarer Prototyp
-- [Website für Zahnarztpraxis](/zahnarzt-website/): Zahnarzt-Websites, Werberecht (HWG), Online-Termin, ZFA-Recruiting
+- [Website für Zahnarztpraxis](/zahnarzt-website/): Zahnarzt-Websites, Werberecht (HWG), Online-Termin
 - [MVZ-Website](/mvz-website/): Standortseiten, Fachbereiche, Ärzteprofile, Pflege
 - [SEO & GEO für Arztpraxen](/seo-fuer-arztpraxen/): Google-Unternehmensprofil, lokales SEO, KI-Sichtbarkeit
 - [Google Ads für Arztpraxen](/google-ads-fuer-arztpraxen/): Leistungs-Kampagnen, HWG-konforme Anzeigen, Conversion-Tracking
-- [Recruiting für MFAs & ZFAs](/recruiting-mfa-zfa/): Karriereseite, Google for Jobs, Social Recruiting, Kurzbewerbung
-- [Website für Physiotherapie](/physiotherapie-website/): Termin mit Rezept, Selbstzahler, Recruiting für Physiotherapeut:innen
+- [Website für Physiotherapie](/physiotherapie-website/): Termin mit Rezept, Selbstzahler, lokale Sichtbarkeit
 - [Website für Psychotherapie](/psychotherapie-website/): Platz-Status, Sprechstunde, datensparsamer Kontakt
-- [Website für Pflegedienste](/pflegedienst-website/): Einzugsgebiet, Beratung für Angehörige, Pflege-Recruiting
+- [Website für Pflegedienste](/pflegedienst-website/): Einzugsgebiet, Beratung für Angehörige, einfache Sprache
 - [Praxisfotografie & Praxisfilm](/praxisfotografie-praxisfilm/): Fotoshooting vor Ort (1–4 Std.), Praxisfilm 60–90 Sek.
 - [Was kostet eine Praxiswebsite?](/kosten-praxiswebsite/): Einstiegspreise, Kostenfaktoren, laufende Kosten
 - [Barrierefreie Praxiswebsite (BFSG)](/barrierefreie-website-arztpraxis/): BFSG seit 28.06.2025, Online-Terminbuchung, Kleinstunternehmen-Ausnahme, WCAG 2.2 AA

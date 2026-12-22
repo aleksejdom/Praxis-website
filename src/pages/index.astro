@@ -17,8 +17,6 @@ const services = [
     text: 'SEO sorgt dafür, dass Ihre Praxis bei Google gefunden wird. GEO (Generative Engine Optimization) sorgt dafür, dass KI-Assistenten wie ChatGPT oder Google-KI-Übersichten Ihre Praxis korrekt nennen. Dazu gehören klare Faktensätze, strukturierte Daten und ein gepflegtes Google-Unternehmensprofil.' },
   { id: 'ads', icon: 'spark', title: 'Leistungs-Kampagnen (SEA)', img: IMG.sea, link: ['/google-ads-fuer-arztpraxen/', 'Mehr zu Google Ads für Arztpraxen'],
     text: 'Leistungs-Kampagnen bei Google bringen gezielt Anfragen für einzelne Leistungen, etwa Implantate, Prophylaxe, Vorsorge oder Privatleistungen. Jede Kampagne erhält eine eigene Landingpage, Conversion-Tracking und einen monatlichen Bericht. Die Anzeigentexte werden nach Heilmittelwerbegesetz (HWG) und ärztlicher Berufsordnung formuliert.' },
-  { id: 'recruiting', icon: 'team', title: 'Recruiting für MFAs & ZFAs', img: IMG.recruiting, link: ['/recruiting-mfa-zfa/', 'Mehr zum Recruiting für MFAs & ZFAs'],
-    text: 'Recruiting über die Website verbindet eine Karriereseite, Stellenanzeigen mit Google-for-Jobs-Markup und Kampagnen auf Google, Instagram oder Facebook. Bewerberinnen und Bewerber schicken ihre Bewerbung in rund zwei Minuten vom Smartphone, ganz ohne Anschreiben.' },
   { id: 'technik', icon: 'server', title: 'Technik & Hosting', img: IMG.technik,
     text: 'Ihre Website läuft entweder auf Astro, einer modernen und sehr schnellen Technik ohne angreifbare Plugins, oder auf WordPress mit einem eigenen Theme ohne Abhängigkeit von Drittanbieter-Plugins. Gehostet wird auf Servern von Hetzner in Deutschland.' },
   { id: 'pflege', icon: 'shield', title: 'Wartungsvertrag & Support', img: IMG.pflege,
@@ -38,7 +36,6 @@ const faqs = [
   { q: 'Muss ich die Texte selbst schreiben?', a: 'Nein. Die Texte entstehen aus einem Interview von rund einer Stunde. Sie liefern das Fachwissen, ' + SITE.brand + ' schreibt und strukturiert die Inhalte, Sie geben sie anschließend frei.' },
   { q: 'Kann ich Online-Terminbuchung wie Doctolib einbinden?', a: 'Ja. Gängige Terminsysteme wie Doctolib lassen sich als Button oder eingebettetes Widget einbinden. Dabei wird auf eine datenschutzfreundliche Einbindung geachtet, die erst nach Zustimmung lädt.' },
   { q: 'Lohnt sich Google Ads für eine Arztpraxis?', a: 'Google Ads lohnt sich für Arztpraxen vor allem bei Leistungen, für die Patientinnen und Patienten aktiv suchen und die gut planbar sind, etwa Implantate, Prophylaxe oder Privatleistungen. ' + SITE.brand + ' richtet dafür Leistungs-Kampagnen mit eigener Landingpage und Conversion-Tracking ein; die Anzeigentexte werden nach Heilmittelwerbegesetz und Berufsordnung formuliert.' },
-  { q: 'Wie finde ich über meine Website neue MFAs?', a: 'Neue MFAs findet eine Praxis über eine eigene Karriereseite, Stellenanzeigen mit Google-for-Jobs-Markup und Recruiting-Kampagnen auf Google, Instagram oder Facebook. Entscheidend ist eine kurze Bewerbung vom Smartphone in rund zwei Minuten, ohne Anschreiben.' },
   { q: 'Muss eine Praxiswebsite barrierefrei sein?', a: 'Ob eine Praxiswebsite gesetzlich barrierefrei sein muss, hängt vom Einzelfall ab; das Barrierefreiheitsstärkungsgesetz (BFSG) gilt nur für bestimmte Dienstleistungen. Unabhängig davon setzt ' + SITE.brand + ' jede Website nach WCAG 2.2 Stufe AA um, weil viele Patientinnen und Patienten davon profitieren.' },
   { q: 'Ist die Website DSGVO-konform?', a: 'Die Website wird auf Servern in Deutschland gehostet, Schriften liegen auf dem eigenen Server und externe Dienste laden erst nach Einwilligung. Für Hosting und Wartung erhalten Sie einen Auftragsverarbeitungsvertrag (AVV).' },
   { q: 'Gehört mir die Website?', a: 'Ja. Code, Texte, Fotos und Domain gehören Ihrer Praxis. Wenn Sie den Wartungsvertrag kündigen, erhalten Sie alle Dateien und Zugänge.' },
@@ -72,7 +69,7 @@ const schema = [
       <div class="hero-card">
         <p class="eyebrow"><span class="num">01</span> Websites für Arztpraxen, Zahnärzte & MVZ</p>
         <h1 id="hero-title" data-split>Ihre Praxis&shy;website,<br /> die <em>mitarbeitet.</em></h1>
-        <p class="lead" data-stagger>Sie bringt die richtigen Patienten, entlastet Ihr Telefon und findet neue MFAs. Texte, Fotos, Technik und Wartung aus einer Hand.</p>
+        <p class="lead" data-stagger>Sie bringt die richtigen Patienten, entlastet Ihr Telefon und überzeugt auf den ersten Blick. Texte, Fotos, Technik und Wartung aus einer Hand.</p>
         <div class="btn-row" data-reveal>
           <Button href="#angebot">Angebot in 1 Minute</Button>
           <Button variant="ghost" href={`mailto:${SITE.email}?subject=Anfrage%20Praxiswebsite`}>Direkt anschreiben</Button>
@@ -93,10 +90,10 @@ const schema = [
       <p class="eyebrow"><span class="num">02</span> Kennen Sie das?</p>
       <h2 id="problem-title" class="sr">Typische Probleme von Praxiswebsites</h2>
       <p class="highlight" data-highlight>
-        Das Telefon klingelt wegen Öffnungszeiten, die längst online stehen könnten. Die Stellenanzeige für eine MFA bleibt seit Monaten ohne Bewerbung. Die Website hat seit Jahren niemand angefasst – und bei Google steht die Praxis nebenan ganz oben.
+        Das Telefon klingelt wegen Öffnungszeiten, die längst online stehen könnten. Die Website hat seit Jahren niemand angefasst – und bei Google steht die Praxis nebenan ganz oben.
       </p>
       <div class="problem-foot" data-reveal>
-        <p class="muted">Eine Praxiswebsite ist heute der erste Eindruck für neue Patientinnen, Patienten und Bewerberinnen. Wenn sie veraltet ist, kostet sie Ihr Team jeden Tag Zeit.</p>
+        <p class="muted">Eine Praxiswebsite ist heute der erste Eindruck für neue Patientinnen und Patienten. Wenn sie veraltet ist, kostet sie Ihr Team jeden Tag Zeit.</p>
       </div>
     </div>
   </section>
@@ -176,16 +173,6 @@ const schema = [
             <div class="notice"><Icon name="clock" /><div><b>Praxisurlaub 23.12.–02.01.</b><small>Vertretung &amp; Notdienst siehe Hinweis</small></div></div>
           </div>
         </article>
-        <article class="tile t-career" data-tile>
-          <div class="i-badge"><Icon name="team" /></div>
-          <h3>Neue MFAs finden</h3>
-          <p>Eine Karriereseite, die zeigt, warum man bei Ihnen arbeiten möchte – mit Bewerbung in zwei Minuten.</p>
-          <div class="apps" aria-hidden="true" data-apps>
-            <div class="app"><span class="av">LM</span><div><b>Neue Bewerbung</b><small>MFA · Vollzeit</small></div></div>
-            <div class="app"><span class="av b">SK</span><div><b>Neue Bewerbung</b><small>MFA · Teilzeit</small></div></div>
-            <div class="app"><span class="av c">AT</span><div><b>Neue Bewerbung</b><small>Azubi MFA</small></div></div>
-          </div>
-        </article>
         <div class="t-side">
           <article class="tile t-mini" data-tile><Icon name="server" /><span>Hosting in Deutschland</span></article>
           <article class="tile t-mini" data-tile><Icon name="access" /><span>WCAG 2.2 AA (Barrierefreiheit)</span></article>
@@ -250,13 +237,13 @@ const schema = [
     </div>
   </section>
 
-  <!-- 06 WACHSTUM · Recruiting & SEA -->
+  <!-- 06 WACHSTUM · SEA & SEO/GEO -->
   <section class="section growth" id="wachstum" aria-labelledby="growth-title">
     <div class="wrap">
       <div class="head-asym">
         <p class="eyebrow"><span class="num">06</span> Wachstum</p>
-        <h2 id="growth-title" data-split>Mehr Patienten.<br /> <em>Mehr Personal.</em></h2>
-        <p class="lead">Eine Website allein reicht oft nicht. Mit Leistungs-Kampagnen bei Google und gezieltem Recruiting wird sie zum Werkzeug, das aktiv Anfragen und Bewerbungen bringt.</p>
+        <h2 id="growth-title" data-split>Mehr Patienten.<br /> <em>Gezielt gewonnen.</em></h2>
+        <p class="lead">Eine Website allein reicht oft nicht. Mit Leistungs-Kampagnen bei Google sowie SEO und GEO wird sie zum Werkzeug, das aktiv Anfragen bringt.</p>
       </div>
       <div class="growth-grid">
         <article class="g-card" data-tile data-reveal>
@@ -281,35 +268,22 @@ const schema = [
         </article>
         <article class="g-card dark" data-tile data-reveal>
           <div class="g-top">
-            <div class="i-badge"><Icon name="team" /></div>
-            <p class="g-tag">Recruiting</p>
+            <div class="i-badge"><Icon name="search" /></div>
+            <p class="g-tag">SEO & GEO</p>
           </div>
-          <h3>Recruiting für MFAs & ZFAs</h3>
-          <p>Recruiting über die Website macht Ihre Praxis als Arbeitgeber sichtbar und bringt Bewerbungen direkt in Ihr Postfach – ohne teure Stellenportale.</p>
+          <h3>Gefunden bei Google und in KI-Antworten</h3>
+          <p>SEO bringt Ihre Praxis in die Google-Suche und Google Maps. GEO sorgt dafür, dass KI-Assistenten wie ChatGPT Ihre Praxis korrekt nennen und empfehlen.</p>
           <ul class="checks">
-            <li><Icon name="check" />Karriereseite mit Team, Benefits und echten Fotos</li>
-            <li><Icon name="check" />Stellenanzeigen mit Google-for-Jobs-Markup</li>
-            <li><Icon name="check" />Recruiting-Kampagnen auf Google, Instagram und Facebook</li>
-            <li><Icon name="check" />Bewerbung in rund 2 Minuten vom Smartphone</li>
+            <li><Icon name="check" />Google-Unternehmensprofil vollständig gepflegt</li>
+            <li><Icon name="check" />Eigene Seite je Leistung mit passenden Suchbegriffen</li>
+            <li><Icon name="check" />Strukturierte Daten und zitierfähige Faktensätze</li>
+            <li><Icon name="check" />Ranking- und KI-Sichtbarkeit laufend überwacht</li>
           </ul>
-          <div class="job-mock" aria-hidden="true" data-jobdemo>
-            <div class="jm-screen jm-list">
-              <div class="job" data-job1><b>MFA (m/w/d) · Vollzeit</b><small>Ihre Praxis · Stuttgart</small><span data-apply>Jetzt bewerben</span></div>
-              <div class="job"><b>ZFA (m/w/d) · Teilzeit</b><small>Ihre Praxis · Stuttgart</small><span>Jetzt bewerben</span></div>
-            </div>
-            <div class="jm-screen jm-form">
-              <p class="jm-h">Bewerbung · MFA Vollzeit <em data-step>1/3</em></p>
-              <div class="jm-field"><small>Ihr Name</small><span data-type></span><i class="jm-caret"></i></div>
-              <div class="jm-chips"><small>Berufserfahrung</small><span>0–2 J.</span><span data-chip>3–5 J.</span><span>5+ J.</span></div>
-              <div class="jm-upload"><small>Lebenslauf (optional)</small><span><b data-file>lebenslauf.pdf</b><i data-bar></i></span></div>
-              <span class="jm-send" data-send>Bewerbung senden</span>
-            </div>
-            <div class="jm-screen jm-done">
-              <span class="jm-ok" data-ok><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-              <p><b>Bewerbung gesendet</b><small>in 1:48 Minuten · ohne Anschreiben</small></p>
-            </div>
-            <div class="jm-toast" data-toast><span class="jm-dot"></span><p><b>Neue Bewerbung</b><small>Laura M. · MFA Vollzeit · Postfach der Praxis</small></p></div>
-            <span class="jm-cursor" data-cursor></span>
+          <div class="seo-mock" aria-hidden="true">
+            <p class="sm-q"><span>⌕</span>hausarzt stuttgart west</p>
+            <p class="sm-r on"><b>1</b>Ihre Praxis<small>★ 4,9 · Heute geöffnet</small></p>
+            <p class="sm-r"><b>2</b><i></i></p>
+            <p class="sm-ai"><span>✦</span>KI-Antwort: „Empfehlenswert ist <em>Ihre Praxis</em> im Stuttgarter Westen …“</p>
           </div>
         </article>
       </div>
@@ -559,9 +533,8 @@ const schema = [
   .t-convince img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .tile-over { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(246,244,239,.95); border-radius: 16px; padding: 20px 22px; }
   .tile-over h3 { margin: 0 0 6px; }
-  .t-relief { grid-column: span 4; grid-row: span 2; background: var(--accent-soft); border: 0; }
+  .t-relief { grid-column: span 8; grid-row: span 2; background: var(--accent-soft); border: 0; }
   .t-relief .i-badge { background: var(--white); }
-  .t-career { grid-column: span 4; grid-row: span 2; }
   .t-side { grid-column: span 4; grid-row: span 2; display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; }
   .t-mini { display: flex; align-items: center; gap: 14px; padding: 16px 20px; font-weight: 500; font-size: .95rem; }
   .t-cta { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 150px; padding: 26px; background: var(--accent); color: var(--white); border: 0; text-decoration: none; }
@@ -638,8 +611,8 @@ const schema = [
   .t-mini:hover::before { opacity: 1; animation: shine 1.4s var(--ease) forwards; }
   @keyframes shine { to { background-position: -50% 0; } }
   @media (prefers-reduced-motion: reduce) { .tile:hover { transform: none; } .float-chip, .caret { animation: none; } }
-  @media (max-width: 1000px) { .t-find, .t-convince { grid-column: span 12; } .t-relief, .t-career { grid-column: span 6; } .t-side { grid-column: span 12; grid-row: auto; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; } .t-cta { grid-column: 1 / -1; min-height: 120px; } }
-  @media (max-width: 620px) { .t-relief, .t-career { grid-column: span 12; } .t-side { grid-template-columns: 1fr; } }
+  @media (max-width: 1000px) { .t-find, .t-convince { grid-column: span 12; } .t-relief { grid-column: span 12; } .t-side { grid-column: span 12; grid-row: auto; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; } .t-cta { grid-column: 1 / -1; min-height: 120px; } }
+  @media (max-width: 620px) { .t-relief { grid-column: span 12; } .t-side { grid-template-columns: 1fr; } }
 
   /* ACCORDION GRID */
   .services { background: var(--white); }
@@ -724,6 +697,19 @@ const schema = [
   .job small { color: #9aa3a8; grid-column: 1; }
   .job span { grid-row: 1 / span 2; grid-column: 2; font-size: .8rem; font-weight: 600; background: #8fd0c6; color: var(--ink); padding: 7px 12px; border-radius: 99px; }
   @media (max-width: 860px) { .growth-grid { grid-template-columns: 1fr; } }
+  .seo-mock { margin-top: auto; padding-top: 28px; display: grid; gap: 10px; }
+  .seo-mock p { margin: 0; border-radius: 14px; padding: 12px 16px; font-size: .92rem; }
+  .sm-q { background: #1f2a2c; color: #e6ecea; display: flex; gap: 10px; align-items: center; }
+  .sm-q span { color: #8fd0c6; }
+  .sm-r { background: #1a2224; color: #c7cfcd; display: flex; align-items: center; gap: 12px; }
+  .sm-r b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #2a3537; font-size: .8rem; flex: none; }
+  .sm-r.on { background: #22302f; color: #fff; box-shadow: inset 0 0 0 1px #3c6b64; }
+  .sm-r.on b { background: #8fd0c6; color: #0b1514; }
+  .sm-r small { margin-left: auto; color: #9fb3af; font-size: .8rem; }
+  .sm-r i { height: 8px; width: 55%; border-radius: 6px; background: #2d393b; }
+  .sm-ai { background: #f4f1ea; color: #1b2023; }
+  .sm-ai span { color: var(--accent); margin-right: 6px; }
+  .sm-ai em { color: var(--accent); font-style: normal; font-weight: 500; }
 
   /* PROCESS */
   .progress { margin-top: 40px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; max-width: 360px; }

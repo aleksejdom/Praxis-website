@@ -8,10 +8,9 @@ const label: Record<string, string> = {
   'mvz-website': 'Illustration: Drei MVZ-Standorte laufen in einer gemeinsamen Website zusammen',
   'seo-fuer-arztpraxen': 'Illustration: Praxis auf Platz 1 in Google Maps und als Empfehlung in einer KI-Antwort',
   'google-ads-fuer-arztpraxen': 'Illustration: Google-Anzeige für eine Leistung und steigende Terminanfragen',
-  'recruiting-mfa-zfa': 'Illustration: Kurzbewerbung als MFA auf dem Smartphone und Meldung über eine neue Bewerbung',
   'physiotherapie-website': 'Illustration: Rezept mit sechs Behandlungsterminen und Leistungen der Physiotherapie',
   'psychotherapie-website': 'Illustration: Ruhiger Kreis und Hinweis auf freie Plätze für ein Erstgespräch',
-  'pflegedienst-website': 'Illustration: Karte mit Einzugsgebiet des Pflegedienstes, Beratungsanfrage und Stellenanzeige',
+  'pflegedienst-website': 'Illustration: Karte mit Einzugsgebiet des Pflegedienstes, Beratungsanfrage und Hinweis auf freie Kapazitäten',
   'kosten-praxiswebsite': 'Illustration: Bausteine einer Praxiswebsite stapeln sich zu einem Festpreis',
   'barrierefreie-website-arztpraxis': 'Illustration: Kontrastprüfung, Schriftgröße und Tastaturfokus auf einer Praxiswebsite',
   'praxisfotografie-praxisfilm': 'Illustration: Kamerasucher mit Aufnahme-Anzeige und Filmstreifen eines Praxisfilms',
@@ -104,23 +103,6 @@ const label: Record<string, string> = {
     </Fragment>
   )}
 
-  {slug === 'recruiting-mfa-zfa' && (
-    <Fragment>
-      <div class="phone">
-        <span class="notch"></span>
-        <small class="ph-k">Bewerbung als MFA</small>
-        <span class="steps"><b class="on"></b><b class="on"></b><b></b></span>
-        <strong class="ph-q">Wie möchten Sie arbeiten?</strong>
-        <span class="opt on">Vollzeit</span>
-        <span class="opt">Teilzeit</span>
-        <span class="opt">Minijob</span>
-        <span class="ph-btn">Weiter</span>
-        <small class="ph-t">⏱ ca. 2 Minuten · ohne Anschreiben</small>
-      </div>
-      <div class="card notif"><span class="n-ic">✓</span><div><strong>Neue Bewerbung</strong><small>Lisa M. · MFA · Vollzeit</small></div></div>
-      <span class="card gfj">Google for Jobs</span>
-    </Fragment>
-  )}
   {slug === 'physiotherapie-website' && (
     <Fragment>
       <div class="card rx">
@@ -132,7 +114,7 @@ const label: Record<string, string> = {
       <span class="card tag p1t">Manuelle Therapie</span>
       <span class="card tag p2t">Lymphdrainage</span>
       <span class="card tag p3t">Präventionskurs</span>
-      <span class="card hire">Wir suchen Physiotherapeut:in</span>
+      <span class="card hire">Termin mit Rezept anfragen</span>
     </Fragment>
   )}
 
@@ -152,7 +134,7 @@ const label: Record<string, string> = {
         <span class="town t-a">Esslingen</span><span class="town t-b">Plochingen</span><span class="town t-c">Ostfildern</span>
       </div>
       <div class="card call"><span class="n-ic">☎</span><div><strong>Beratung anfragen</strong><small>Rückruf noch heute</small></div></div>
-      <span class="card hire h2">Pflegefachkraft gesucht · Dienstwagen</span>
+      <span class="card hire h2">Neue Patienten in Esslingen willkommen</span>
     </Fragment>
   )}
 
