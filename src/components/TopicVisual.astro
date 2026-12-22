@@ -53,7 +53,7 @@ const label: Record<string, string> = {
     <Fragment>
       <div class="bw za">
         <div class="bar"><i></i><i></i><i></i><span>dentalis.de</span></div>
-        <div class="za-view"><div class="za-pg">
+        <div class="za-view"><div class="za-pg" style="background:#fcf7f2">
           <span class="zs" style="left:0.000%;top:0.000cqw;width:100.000%;height:5.469cqw;--d:0.35s"></span><img class="zp" src="/media/tv/dz-nav.webp" alt="" style="left:0.000%;top:0.000cqw;width:100.000%;height:5.469cqw;--fx:0;--fy:-10cqw;--d:0.35s" />
           <span class="zs" style="left:38.867%;top:5.469cqw;width:61.133%;height:39.062cqw;--d:0.57s"></span><img class="zp" src="/media/tv/dz-hphoto.webp" alt="" style="left:38.867%;top:5.469cqw;width:61.133%;height:39.062cqw;--fx:14cqw;--fy:0;--d:0.57s" />
           <span class="zs" style="left:5.566%;top:61.914cqw;width:44.629%;height:35.645cqw;--d:0.79s"></span><img class="zp" src="/media/tv/dz-t1.webp" alt="" style="left:5.566%;top:61.914cqw;width:44.629%;height:35.645cqw;--fx:-14cqw;--fy:0;--d:0.79s" />
@@ -67,6 +67,7 @@ const label: Record<string, string> = {
           <span class="zs zs-t" style="left:5.371%;top:47.461cqw;width:38.086%;height:12.891cqw;--d:2.88s"></span><img class="zp zt" src="/media/tv/dz-shead.webp" alt="" style="left:5.371%;top:47.461cqw;width:38.086%;height:12.891cqw;--d:2.88s" />
           <span class="zs zs-t" style="left:55.469%;top:50.781cqw;width:30.957%;height:6.641cqw;--d:3.18s"></span><img class="zp zt" src="/media/tv/dz-sright.webp" alt="" style="left:55.469%;top:50.781cqw;width:30.957%;height:6.641cqw;--d:3.18s" />
           <span class="zs zs-t" style="left:58.008%;top:102.539cqw;width:35.547%;height:20.898cqw;--d:3.48s"></span><img class="zp zt" src="/media/tv/dz-ttext.webp" alt="" style="left:58.008%;top:102.539cqw;width:35.547%;height:20.898cqw;--d:3.48s" />
+          <img class="zfull" src="/media/tv/dz-full.webp" alt="" width="1024" height="1536" />
         </div></div>
       </div>
     </Fragment>
@@ -76,7 +77,7 @@ const label: Record<string, string> = {
     <Fragment>
       <div class="bw za">
         <div class="bar"><i></i><i></i><i></i><span>mvz-weber.de</span></div>
-        <div class="za-view"><div class="za-pg">
+        <div class="za-view"><div class="za-pg" style="background:#fbf7f5">
           <span class="zs" style="left:0.000%;top:0.000cqw;width:100.000%;height:6.055cqw;--d:0.35s"></span><img class="zp" src="/media/tv/mvz-nav.webp" alt="" style="left:0.000%;top:0.000cqw;width:100.000%;height:6.055cqw;--fx:0;--fy:-10cqw;--d:0.35s" />
           <span class="zs" style="left:38.867%;top:6.055cqw;width:61.133%;height:39.648cqw;--d:0.57s"></span><img class="zp" src="/media/tv/mvz-hphoto.webp" alt="" style="left:38.867%;top:6.055cqw;width:61.133%;height:39.648cqw;--fx:14cqw;--fy:0;--d:0.57s" />
           <span class="zs" style="left:59.082%;top:53.516cqw;width:37.988%;height:4.688cqw;--d:0.79s"></span><img class="zp" src="/media/tv/mvz-search.webp" alt="" style="left:59.082%;top:53.516cqw;width:37.988%;height:4.688cqw;--fx:14cqw;--fy:0;--d:0.79s" />
@@ -92,6 +93,7 @@ const label: Record<string, string> = {
           <span class="zs zs-t" style="left:3.906%;top:10.547cqw;width:34.570%;height:31.641cqw;--d:3.24s"></span><img class="zp zt" src="/media/tv/mvz-htext.webp" alt="" style="left:3.906%;top:10.547cqw;width:34.570%;height:31.641cqw;--d:3.24s" />
           <span class="zs zs-t" style="left:3.711%;top:51.758cqw;width:47.070%;height:7.031cqw;--d:3.54s"></span><img class="zp zt" src="/media/tv/mvz-h2a.webp" alt="" style="left:3.711%;top:51.758cqw;width:47.070%;height:7.031cqw;--d:3.54s" />
           <span class="zs zs-t" style="left:2.930%;top:98.438cqw;width:61.914%;height:6.250cqw;--d:3.84s"></span><img class="zp zt" src="/media/tv/mvz-h2b.webp" alt="" style="left:2.930%;top:98.438cqw;width:61.914%;height:6.250cqw;--d:3.84s" />
+          <img class="zfull" src="/media/tv/mvz-full.webp" alt="" width="1024" height="1536" />
         </div></div>
       </div>
     </Fragment>
@@ -572,6 +574,8 @@ const label: Record<string, string> = {
     80% { opacity: 1; transform: none; box-shadow: none; }
     86%, 100% { opacity: 0; transform: translateY(-1cqw); box-shadow: none; }
   }
+  .zfull { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; opacity: 0; animation: zaFull 12s infinite; }
+  @keyframes zaFull { 0%, 33% { opacity: 0; } 37%, 80% { opacity: 1; } 86%, 100% { opacity: 0; } }
   .zt { animation-name: zaText; border-radius: 0; }
   @keyframes zaText {
     0% { opacity: 0; clip-path: inset(0 100% 0 0); }
@@ -581,5 +585,5 @@ const label: Record<string, string> = {
     86%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
   }
 
-  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .zp { opacity: 1; } .zs { display: none; } .mp2, .mp3, .py-s2 { display: none; } .mp1 { opacity: 1; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
+  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .zp { opacity: 1; } .zs { display: none; } .zfull { opacity: 1; } .mp2, .mp3, .py-s2 { display: none; } .mp1 { opacity: 1; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
 </style>
