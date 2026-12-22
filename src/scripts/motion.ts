@@ -281,10 +281,14 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     }
 
     // Textmarker (Copic gelb) – zieht beim Scrollen über die Schlüsselwörter
-    document.querySelectorAll<HTMLElement>('[data-mark]').forEach((m) => {
-      gsap.fromTo(m, { backgroundSize: '0% 72%' }, { backgroundSize: '100% 72%', ease: 'none', immediateRender: true,
-        scrollTrigger: { trigger: m, start: 'top 80%', end: 'top 52%', scrub: 0.6 } });
-    });
+    // nacheinander in Lesereihenfolge: ein gemeinsamer Scroll-Zeitstrahl, immer nur ein Marker gleichzeitig
+    const marks = Array.from(document.querySelectorAll<HTMLElement>('[data-mark]'));
+    if (marks.length) {
+      gsap.set(marks, { backgroundSize: '0% 72%' });
+      const scope = marks[0].closest('.split-scroll') ?? marks[0].parentElement!;
+      const mtl = gsap.timeline({ scrollTrigger: { trigger: scope, start: 'top 75%', end: 'bottom 45%', scrub: 0.6 } });
+      marks.forEach((m) => mtl.to(m, { backgroundSize: '100% 72%', ease: 'none', duration: Math.max(0.6, (m.textContent?.length ?? 10) / 18) }).to({}, { duration: 0.35 }));
+    }
 
     // Wachstum: Balken füllen sich
     $$('[data-bars]').forEach((el) => gsap.from(el.querySelectorAll('i'), { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'expo.out', stagger: .15,

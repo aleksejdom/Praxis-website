@@ -76,7 +76,7 @@ const schema = [
         </div>
       </div>
       <ul class="hero-trust" data-reveal>
-        <li><Icon name="pen" /> <span>Moderne Praxiswebsite nach<br />Ihrem Wunsch</span></li>
+        <li><Icon name="pen" /> <span>Moderne Praxiswebsite nach<br /> Ihrem Wunsch</span></li>
         <li><Icon name="server" /> Hosting in Deutschland</li>
         <li><Icon name="access" /> Barrierefrei nach WCAG 2.2 AA</li>
         <li><Icon name="shield" /> Pflegeverträge möglich</li>
@@ -480,8 +480,10 @@ const schema = [
   .hero-card { background: var(--bg); padding: clamp(24px, 3vw, 48px) clamp(0px, 3vw, 48px) 0 0; border-top-right-radius: 40px; }
   .hero h1 { max-width: 12ch; font-size: clamp(2.8rem, 6.2vw, 5.8rem); }
   .hero .lead { max-width: 46ch; margin-bottom: 32px; }
-  .hero-trust { list-style: none; padding: 20px 24px; margin: 0; display: grid; gap: 12px; justify-self: end; background: rgba(246,244,239,.92); backdrop-filter: blur(8px); border-radius: 20px; font-size: .95rem; }
-  .hero-trust li { display: flex; align-items: center; gap: 12px; }
+  .hero-trust { list-style: none; padding: 22px 28px; margin: 0; display: grid; grid-template-columns: auto auto; gap: 14px 32px; justify-self: end; background: rgba(246,244,239,.94); backdrop-filter: blur(8px); border-radius: 20px; font-size: .95rem; }
+  .hero-trust br { display: none; }
+  .hero-trust li { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .hero-trust :global(svg) { flex: none; }
   .hero-trust :global(svg) { width: 22px; height: 22px; color: var(--accent); }
   @media (max-width: 900px) {
     .hero { align-items: flex-start; padding-top: 100px; min-height: 0; padding-bottom: 30px; }
@@ -490,7 +492,9 @@ const schema = [
     .hero { flex-direction: column; }
     .hero-grid { grid-template-columns: 1fr; margin-top: -40px; padding-left: 0; }
     .hero-card { border-radius: 0 28px 0 0; padding: 28px 20px 0 var(--pad); }
-    .hero-trust { justify-self: stretch; }
+    .hero-trust { justify-self: stretch; grid-template-columns: 1fr; margin: 0; gap: 12px; }
+    .hero-trust br { display: inline; }
+    .hero-trust li { white-space: normal; }
   }
 
   /* PROBLEM */
