@@ -32,7 +32,7 @@ const steps = [
 
 const faqs = [
   { q: 'Was kostet eine Praxiswebsite?', a: 'Eine individuelle Praxiswebsite kostet bei ' + SITE.brand + ' für eine Einzelpraxis ab 1.200 € netto, für eine Gemeinschaftspraxis ab 4.400 € und für ein MVZ ab 6.500 €. Texte, Fotoshooting und ein Wartungsvertrag kommen je nach Wunsch dazu. Ein persönliches Angebot erhalten Sie über den Konfigurator innerhalb von 24 Stunden.' },
-  { q: 'Was ist der kostenlose Praxiswebsite-Check?', a: 'Beim kostenlosen Praxiswebsite-Check prüft ' + SITE.person + ' Ihre bestehende Website persönlich auf Google- und KI-Sichtbarkeit, Darstellung auf dem Smartphone, Ladezeit, Barrierefreiheit, Datenschutz und Patientenführung. Sie erhalten innerhalb von 3 Werktagen eine kurze Auswertung mit den drei wichtigsten Verbesserungen, unverbindlich.' },
+  { q: 'Was ist der kostenlose Praxiswebsite-Check?', a: 'Beim kostenlosen Praxiswebsite-Check prüft ' + SITE.person + ' Ihre bestehende Website persönlich auf sieben Punkte: Performance und Ladezeit, Barrierefreiheit, Design, technisches SEO, Sichtbarkeit in KI-Antworten (GEO), Datenschutz und Pflichtangaben sowie Patientenführung. Sie erhalten innerhalb von 3 Werktagen eine kurze Auswertung mit den drei wichtigsten Verbesserungen, unverbindlich.' },
   { q: 'Wie lange dauert es, bis die Website online ist?', a: 'Eine Praxiswebsite ist in der Regel 3–6 Wochen nach dem Erstgespräch online. Eine erste Version kann auf Wunsch schon nach etwa 7 Tagen live gehen; Fotos und weitere Seiten werden dann nachgereicht.' },
   { q: 'Muss ich die Texte selbst schreiben?', a: 'Nein. Die Texte entstehen aus einem Interview von rund einer Stunde. Sie liefern das Fachwissen, ' + SITE.brand + ' schreibt und strukturiert die Inhalte, Sie geben sie anschließend frei.' },
   { q: 'Kann ich Online-Terminbuchung wie Doctolib einbinden?', a: 'Ja. Gängige Terminsysteme wie Doctolib lassen sich als Button oder eingebettetes Widget einbinden. Dabei wird auf eine datenschutzfreundliche Einbindung geachtet, die erst nach Zustimmung lädt.' },
@@ -389,11 +389,13 @@ const schema = [
           <h3>Ihr kostenloser Praxiswebsite-Check</h3>
           <p>Sie nennen die Adresse Ihrer Website. Ich prüfe sie persönlich und sende Ihnen innerhalb von 3 Werktagen eine kurze Auswertung mit den drei wichtigsten Verbesserungen. Kostenlos und unverbindlich.</p>
           <ul class="check-points">
-            <li><Icon name="search" />Google- und KI-Sichtbarkeit</li>
-            <li><Icon name="phone" />Smartphone und Ladezeit</li>
-            <li><Icon name="access" />Barrierefreiheit</li>
-            <li><Icon name="lock" />Datenschutz und Pflichtangaben</li>
-            <li><Icon name="calendar" />Patientenführung: Termin, Telefon, Öffnungszeiten</li>
+            <li><Icon name="clock" /><span><strong>Performance und Ladezeit</strong> auf dem Smartphone (Core Web Vitals)</span></li>
+            <li><Icon name="access" /><span><strong>Barrierefreiheit</strong> nach WCAG 2.2 AA</span></li>
+            <li><Icon name="pen" /><span><strong>Design-Check:</strong> erster Eindruck, Lesbarkeit, Bildsprache</span></li>
+            <li><Icon name="code" /><span><strong>Technisches SEO:</strong> Indexierung, Titel, Struktur, Links</span></li>
+            <li><Icon name="spark" /><span><strong>GEO-Sichtbarkeit:</strong> Wird Ihre Praxis in KI-Antworten gefunden?</span></li>
+            <li><Icon name="lock" /><span><strong>Datenschutz und Pflichtangaben:</strong> Cookies, Impressum, Berufsrecht</span></li>
+            <li><Icon name="calendar" /><span><strong>Patientenführung:</strong> Termin, Telefon, Öffnungszeiten</span></li>
           </ul>
         </div>
         <form class="check-form" method="post" action="/api/check" data-check data-reveal>
@@ -604,8 +606,9 @@ const schema = [
   .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); margin-top: 56px; align-items: start; }
   .check-copy h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 0 0 14px; }
   .check-points { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
-  .check-points li { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .check-points :global(svg) { width: 22px; height: 22px; color: var(--accent); flex: none; }
+  .check-points li { display: flex; gap: 14px; align-items: flex-start; line-height: 1.45; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .check-points :global(svg) { width: 22px; height: 22px; color: var(--accent); flex: none; margin-top: 1px; }
+  .check-points strong { font-weight: 600; }
   .check-form { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3vw, 40px); display: grid; gap: 16px; }
   .check-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 500; }
   .check-form .opt { color: var(--ink-2); font-weight: 400; }

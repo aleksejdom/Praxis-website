@@ -26,7 +26,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   void sendMail({
     to: owner(), replyTo: email,
     subject: `Neuer Website-Check: ${praxis || url}`,
-    text: `Check ${id}\n\nWebsite: ${url}\nPraxis: ${praxis || '–'}\nE-Mail: ${email}\n\nPrüfpunkte: Google & KI-Sichtbarkeit · Smartphone & Ladezeit · Barrierefreiheit · Datenschutz & Pflichtangaben · Patientenführung.\nAuswertung innerhalb von 3 Werktagen zusenden.`,
+    text: `Check ${id}\n\nWebsite: ${url}\nPraxis: ${praxis || '–'}\nE-Mail: ${email}\n\nPrüfpunkte: Performance & Ladezeit · Barrierefreiheit · Design · Technisches SEO · GEO-Sichtbarkeit · Datenschutz & Pflichtangaben · Patientenführung.\nAuswertung innerhalb von 3 Werktagen zusenden.`,
   }).catch((e) => console.error('[mail owner]', e));
   void sendMail({
     to: email,
