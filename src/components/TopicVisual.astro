@@ -13,7 +13,7 @@ const label: Record<string, string> = {
   'pflegedienst-website': 'Animation: Website eines Pflegedienstes mit Rückruf-Button, Einzugsgebiet und Leistungen',
   'kosten-praxiswebsite': 'Illustration: Bausteine einer Praxiswebsite stapeln sich zu einem Festpreis',
   'barrierefreie-website-arztpraxis': 'Illustration: Kontrastprüfung, Schriftgröße und Tastaturfokus auf einer Praxiswebsite',
-  'praxisfotografie-praxisfilm': 'Animation: Kamerasucher stellt auf eine Ärztin in der Praxis scharf, löst aus und legt die Fotos im Filmstreifen ab',
+  'praxisfotografie-praxisfilm': 'Mobiles Fotostudio mit Softboxen, Hintergrund und Kamera auf Stativ in einer modernen Arztpraxis',
 };
 ---
 <figure class="tv" role="img" aria-label={label[slug]} data-tv>
@@ -189,76 +189,8 @@ const label: Record<string, string> = {
 
   {slug === 'praxisfotografie-praxisfilm' && (
     <Fragment>
-      <div class="vf">
-        <div class="ps-scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="160" height="100" fill="#e9e2d6" />
-            <rect x="96" y="8" width="52" height="60" rx="2" fill="#f6f2ea" /><path d="M122 8V68M96 38H148" stroke="#e3dbcd" stroke-width="1.2" />
-            <rect x="0" y="78" width="160" height="22" fill="#ddd3c3" />
-            <path d="M22 82h16l-2 14H24z" fill="#c9b8a1" />
-            <path d="M30 82C26 70 18 66 14 58M30 82C30 68 34 60 40 54M30 82C33 72 40 70 46 68M30 82C24 74 20 74 16 72" stroke="#0f5d57" stroke-width="2.4" fill="none" stroke-linecap="round" />
-            <path d="M58 100C58 80 66 70 80 70C94 70 102 80 102 100Z" fill="#fbfaf7" />
-            <path d="M74 70L80 80L86 70" fill="none" stroke="#0f5d57" stroke-width="2.2" />
-            <rect x="76" y="58" width="8" height="12" rx="3" fill="#d8b69c" />
-            <circle cx="80" cy="50" r="11" fill="#dfbea4" />
-            <path d="M69 50C68 38 76 34 82 35C90 36 93 42 91 52C90 44 84 41 79 42C74 43 71 46 69 50Z" fill="#3b2f2a" />
-            <path d="M76 54Q80 57 84 54" stroke="#9c6f5a" stroke-width="1" fill="none" stroke-linecap="round" />
-            <path d="M68 76C64 86 70 92 76 90M92 76C96 86 90 92 84 90" stroke="#4b5559" stroke-width="1.4" fill="none" />
-            <circle cx="80" cy="91" r="2.4" fill="#4b5559" />
-          </svg></div>
-        <span class="ps-flash"></span>
-        <i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
-        <span class="ps-af"><b>AF</b></span>
-        <span class="ps-hud">f/2.8 · 1/200 · ISO 400</span>
-        <span class="ps-count"></span>
-      </div>
-      <div class="ps-strip">
-        <span class="th th1"><span class="ts"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="160" height="100" fill="#e9e2d6" />
-            <rect x="96" y="8" width="52" height="60" rx="2" fill="#f6f2ea" /><path d="M122 8V68M96 38H148" stroke="#e3dbcd" stroke-width="1.2" />
-            <rect x="0" y="78" width="160" height="22" fill="#ddd3c3" />
-            <path d="M22 82h16l-2 14H24z" fill="#c9b8a1" />
-            <path d="M30 82C26 70 18 66 14 58M30 82C30 68 34 60 40 54M30 82C33 72 40 70 46 68M30 82C24 74 20 74 16 72" stroke="#0f5d57" stroke-width="2.4" fill="none" stroke-linecap="round" />
-            <path d="M58 100C58 80 66 70 80 70C94 70 102 80 102 100Z" fill="#fbfaf7" />
-            <path d="M74 70L80 80L86 70" fill="none" stroke="#0f5d57" stroke-width="2.2" />
-            <rect x="76" y="58" width="8" height="12" rx="3" fill="#d8b69c" />
-            <circle cx="80" cy="50" r="11" fill="#dfbea4" />
-            <path d="M69 50C68 38 76 34 82 35C90 36 93 42 91 52C90 44 84 41 79 42C74 43 71 46 69 50Z" fill="#3b2f2a" />
-            <path d="M76 54Q80 57 84 54" stroke="#9c6f5a" stroke-width="1" fill="none" stroke-linecap="round" />
-            <path d="M68 76C64 86 70 92 76 90M92 76C96 86 90 92 84 90" stroke="#4b5559" stroke-width="1.4" fill="none" />
-            <circle cx="80" cy="91" r="2.4" fill="#4b5559" />
-          </svg></span><small>Team</small></span>
-        <span class="th th2"><span class="ts"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="160" height="100" fill="#e9e2d6" />
-            <rect x="96" y="8" width="52" height="60" rx="2" fill="#f6f2ea" /><path d="M122 8V68M96 38H148" stroke="#e3dbcd" stroke-width="1.2" />
-            <rect x="0" y="78" width="160" height="22" fill="#ddd3c3" />
-            <path d="M22 82h16l-2 14H24z" fill="#c9b8a1" />
-            <path d="M30 82C26 70 18 66 14 58M30 82C30 68 34 60 40 54M30 82C33 72 40 70 46 68M30 82C24 74 20 74 16 72" stroke="#0f5d57" stroke-width="2.4" fill="none" stroke-linecap="round" />
-            <path d="M58 100C58 80 66 70 80 70C94 70 102 80 102 100Z" fill="#fbfaf7" />
-            <path d="M74 70L80 80L86 70" fill="none" stroke="#0f5d57" stroke-width="2.2" />
-            <rect x="76" y="58" width="8" height="12" rx="3" fill="#d8b69c" />
-            <circle cx="80" cy="50" r="11" fill="#dfbea4" />
-            <path d="M69 50C68 38 76 34 82 35C90 36 93 42 91 52C90 44 84 41 79 42C74 43 71 46 69 50Z" fill="#3b2f2a" />
-            <path d="M76 54Q80 57 84 54" stroke="#9c6f5a" stroke-width="1" fill="none" stroke-linecap="round" />
-            <path d="M68 76C64 86 70 92 76 90M92 76C96 86 90 92 84 90" stroke="#4b5559" stroke-width="1.4" fill="none" />
-            <circle cx="80" cy="91" r="2.4" fill="#4b5559" />
-          </svg></span><small>Porträt</small></span>
-        <span class="th th3"><span class="ts"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="160" height="100" fill="#e9e2d6" />
-            <rect x="96" y="8" width="52" height="60" rx="2" fill="#f6f2ea" /><path d="M122 8V68M96 38H148" stroke="#e3dbcd" stroke-width="1.2" />
-            <rect x="0" y="78" width="160" height="22" fill="#ddd3c3" />
-            <path d="M22 82h16l-2 14H24z" fill="#c9b8a1" />
-            <path d="M30 82C26 70 18 66 14 58M30 82C30 68 34 60 40 54M30 82C33 72 40 70 46 68M30 82C24 74 20 74 16 72" stroke="#0f5d57" stroke-width="2.4" fill="none" stroke-linecap="round" />
-            <path d="M58 100C58 80 66 70 80 70C94 70 102 80 102 100Z" fill="#fbfaf7" />
-            <path d="M74 70L80 80L86 70" fill="none" stroke="#0f5d57" stroke-width="2.2" />
-            <rect x="76" y="58" width="8" height="12" rx="3" fill="#d8b69c" />
-            <circle cx="80" cy="50" r="11" fill="#dfbea4" />
-            <path d="M69 50C68 38 76 34 82 35C90 36 93 42 91 52C90 44 84 41 79 42C74 43 71 46 69 50Z" fill="#3b2f2a" />
-            <path d="M76 54Q80 57 84 54" stroke="#9c6f5a" stroke-width="1" fill="none" stroke-linecap="round" />
-            <path d="M68 76C64 86 70 92 76 90M92 76C96 86 90 92 84 90" stroke="#4b5559" stroke-width="1.4" fill="none" />
-            <circle cx="80" cy="91" r="2.4" fill="#4b5559" />
-          </svg></span><small>Detail</small></span>
-        <span class="th th4"><b>▶</b><small>Praxisfilm</small></span>
-      </div>
+      <img class="fs-img" src="/media/tv/fotostudio.webp" alt="" width="1536" height="1024" loading="eager" />
+      <span class="fs-flash"></span>
       <span class="card tag f1t">Fotoshooting · 1–4 Std.</span>
       <span class="card tag f2t">in Ihrer Praxis</span>
     </Fragment>
@@ -647,6 +579,14 @@ const label: Record<string, string> = {
     80% { opacity: 1; transform: none; box-shadow: none; filter: none; }
     86%, 100% { opacity: 0; transform: translate(calc(var(--fx) * -.6), calc(var(--fy) * -.6)) scale(.96); filter: blur(3px); }
   }
+
+  .tag { padding: 1.8cqw 3.2cqw; border-radius: 99px; font-weight: 500; white-space: nowrap; }
+  .tag::before { content: ''; display: inline-block; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--accent); margin-right: 1.6cqw; vertical-align: middle; }
+  /* Fotografie: mobiles Fotostudio in der Praxis */
+  .fs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; animation: fsZoom 16s ease-in-out infinite alternate; }
+  @keyframes fsZoom { from { transform: scale(1.02); } to { transform: scale(1.1) translateX(-2%); } }
+  .fs-flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: fsFlash 8s infinite; pointer-events: none; }
+  @keyframes fsFlash { 0%, 60% { opacity: 0; } 61% { opacity: .55; } 66%, 100% { opacity: 0; } }
 
   @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .zp { opacity: 1; } .mp2, .mp3, .py-s2 { display: none; } .mp1 { opacity: 1; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
 </style>
