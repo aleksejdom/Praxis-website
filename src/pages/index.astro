@@ -32,6 +32,7 @@ const steps = [
 
 const faqs = [
   { q: 'Was kostet eine Praxiswebsite?', a: 'Eine individuelle Praxiswebsite kostet bei ' + SITE.brand + ' für eine Einzelpraxis ab 1.200 € netto, für eine Gemeinschaftspraxis ab 4.400 € und für ein MVZ ab 6.500 €. Texte, Fotoshooting und ein Wartungsvertrag kommen je nach Wunsch dazu. Ein persönliches Angebot erhalten Sie über den Konfigurator innerhalb von 24 Stunden.' },
+  { q: 'Was ist der kostenlose Praxiswebsite-Check?', a: 'Beim kostenlosen Praxiswebsite-Check prüft ' + SITE.person + ' Ihre bestehende Website persönlich auf Google- und KI-Sichtbarkeit, Darstellung auf dem Smartphone, Ladezeit, Barrierefreiheit, Datenschutz und Patientenführung. Sie erhalten innerhalb von 3 Werktagen eine kurze Auswertung mit den drei wichtigsten Verbesserungen, unverbindlich.' },
   { q: 'Wie lange dauert es, bis die Website online ist?', a: 'Eine Praxiswebsite ist in der Regel 3–6 Wochen nach dem Erstgespräch online. Eine erste Version kann auf Wunsch schon nach etwa 7 Tagen live gehen; Fotos und weitere Seiten werden dann nachgereicht.' },
   { q: 'Muss ich die Texte selbst schreiben?', a: 'Nein. Die Texte entstehen aus einem Interview von rund einer Stunde. Sie liefern das Fachwissen, ' + SITE.brand + ' schreibt und strukturiert die Inhalte, Sie geben sie anschließend frei.' },
   { q: 'Kann ich Online-Terminbuchung wie Doctolib einbinden?', a: 'Ja. Gängige Terminsysteme wie Doctolib lassen sich als Button oder eingebettetes Widget einbinden. Dabei wird auf eine datenschutzfreundliche Einbindung geachtet, die erst nach Zustimmung lädt.' },
@@ -72,7 +73,7 @@ const schema = [
         <p class="lead" data-stagger>Sie bringt die richtigen Patienten, entlastet Ihr Telefon und überzeugt auf den ersten Blick. Texte, Fotos, Technik und Wartung aus einer Hand.</p>
         <div class="btn-row" data-reveal>
           <Button href="#angebot">Angebot in 1 Minute</Button>
-          <Button variant="ghost" href={`mailto:${SITE.email}?subject=Anfrage%20Praxiswebsite`}>Direkt anschreiben</Button>
+          <Button variant="ghost" href="#check">Kostenloser Website-Check</Button>
         </div>
       </div>
       <ul class="hero-trust" data-reveal>
@@ -98,7 +99,34 @@ const schema = [
     </div>
   </section>
 
-  <!-- 03 STORY · Sticky Split Section -->
+  <!-- FÜR WEN · Dream Customer -->
+  <section class="section fit" aria-labelledby="fit-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">03</span> Für wen</p>
+      <h2 id="fit-title" data-split>Für Praxen, die <em>keine Zeit</em> für ihre Website haben.</h2>
+      <div class="fit-grid">
+        <div class="fit-col" data-reveal>
+          <p class="fit-h">Passt gut, wenn Sie …</p>
+          <ul>
+            <li><Icon name="check" />eine Arzt-, Zahnarzt- oder Therapiepraxis, ein MVZ oder einen Pflegedienst führen</li>
+            <li><Icon name="check" />wenig Zeit haben und einen festen Ansprechpartner statt vier Dienstleister wollen</li>
+            <li><Icon name="check" />neue Patienten für bestimmte Leistungen gewinnen oder Ihr Telefon entlasten möchten</li>
+            <li><Icon name="check" />Wert auf Datenschutz, Hosting in Deutschland und eine Website legen, die Ihnen gehört</li>
+          </ul>
+        </div>
+        <div class="fit-col no" data-reveal>
+          <p class="fit-h">Passt eher nicht, wenn Sie …</p>
+          <ul>
+            <li><span class="x" aria-hidden="true">×</span>die schnellste und billigste Baukasten-Lösung suchen</li>
+            <li><span class="x" aria-hidden="true">×</span>reißerische Werbung möchten, die das Heilmittelwerbegesetz nicht erlaubt</li>
+            <li><span class="x" aria-hidden="true">×</span>nach dem Launch nie wieder etwas an der Website ändern wollen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 STORY · Sticky Split Section (Epiphany Bridge) -->
   <section class="section story" aria-labelledby="story-title">
     <div class="wrap split">
       <div class="split-sticky">
@@ -108,19 +136,27 @@ const schema = [
         </figure>
       </div>
       <div class="split-scroll">
-        <p class="eyebrow"><span class="num">03</span> Warum bei mir</p>
+        <p class="eyebrow"><span class="num">04</span> Warum bei mir</p>
         <h2 id="story-title" data-split>Warum Ihre Praxis&shy;website <em>bei mir</em> entwickeln lassen?</h2>
         <div class="story-block" data-reveal>
-          <h3>Mehrere Jahre im IT-Systemhaus für Arztpraxen</h3>
-          <p>{FACTS.who} Dort habe ich <mark class="mk" data-mark>Websites, Kampagnen und Praxis-IT</mark> für Arztpraxen, Zahnarztpraxen und MVZ betreut – und täglich gesehen, womit Praxisteams wirklich kämpfen.</p>
+          <p class="sb-k">Woher ich komme</p>
+          <h3>Vom Grafikdesign zur Praxis-IT</h3>
+          <p>Ich bin Grafik-Designer mit staatlichem Abschluss und habe mir das Programmieren selbst beigebracht. In Werbeagenturen habe ich <mark class="mk" data-mark>Kampagnen für Marken wie Festo und Hansgrohe</mark> gestaltet – eine davon wurde mit einem Effie in Silber ausgezeichnet. Danach war ich mehrere Jahre in einem IT-Systemhaus für Arztpraxen und MVZ tätig.</p>
         </div>
         <div class="story-block" data-reveal>
+          <p class="sb-k">Die Wand</p>
           <h3>Woran Praxiswebsites scheitern</h3>
-          <p>Selten am Design. <mark class="mk" data-mark>Meist fehlt die Zeit</mark> für Texte, niemand fühlt sich für Updates zuständig, und die Agentur ist nach dem Launch nicht mehr erreichbar. Das Ergebnis: <mark class="mk" data-mark>veraltete Seiten, Sicherheitslücken</mark> und ein Telefon, das nicht stillsteht.</p>
+          <p>Im Systemhaus habe ich Websites, Kampagnen und Praxis-IT für Arztpraxen, Zahnarztpraxen und MVZ betreut. Und immer wieder dasselbe gesehen: <mark class="mk" data-mark>Die Website scheitert selten am Design.</mark> Sie scheitert daran, dass niemand Zeit für Texte hat, niemand für Updates zuständig ist und die Agentur nach dem Launch nicht mehr erreichbar ist.</p>
         </div>
         <div class="story-block" data-reveal>
-          <h3>Daraus ist dieses System entstanden</h3>
-          <p><mark class="mk" data-mark>Ein fester Ansprechpartner</mark>, der Texte aus Ihrem Fachwissen schreibt, selbst fotografiert, die Technik versteht und Ihre Website auch nach dem Launch pflegt. <mark class="mk" data-mark>Kein „KI-mal-schnell-Projekt“</mark>, sondern eine Website, die Sie auch in kommenden Jahrzehnten nutzen können.</p>
+          <p class="sb-k">Die Erkenntnis</p>
+          <h3>Praxen brauchen keinen Webdesigner. Sie brauchen jemanden, der ihnen die Arbeit abnimmt.</h3>
+          <p>Ein Praxisteam hat keine Zeit, Texte zu schreiben, Fotografen zu buchen und Updates einzuspielen. <mark class="mk" data-mark>Also muss die Website ohne diese Zeit entstehen</mark> – aus einem einstündigen Gespräch, einem Fototermin vor Ort und einem Ansprechpartner, der danach erreichbar bleibt.</p>
+        </div>
+        <div class="story-block" data-reveal>
+          <p class="sb-k">Das Ergebnis</p>
+          <h3>Ein System statt eines Projekts</h3>
+          <p><mark class="mk" data-mark>Ihr Aufwand: rund zwei Stunden.</mark> Ich schreibe die Texte aus Ihrem Fachwissen, fotografiere selbst, kümmere mich um Technik, Datenschutz und Google – und pflege Ihre Website auch nach dem Launch. Kein „KI-mal-schnell-Projekt“, sondern eine Website, die mit Ihrer Praxis wächst.</p>
         </div>
       </div>
     </div>
@@ -130,7 +166,7 @@ const schema = [
   <section class="section solution" aria-labelledby="solution-title">
     <div class="wrap">
       <div class="head-asym">
-        <p class="eyebrow"><span class="num">04</span> Die Lösung</p>
+        <p class="eyebrow"><span class="num">05</span> Die Lösung</p>
         <h2 id="solution-title" data-split>Eine Website, drei Aufgaben.</h2>
         <p class="lead">Eine gute Praxiswebsite wird gefunden, überzeugt in Sekunden und nimmt Ihrem Team Arbeit ab.</p>
       </div>
@@ -209,7 +245,7 @@ const schema = [
   <!-- 05 LEISTUNGEN · Accordion Grid mit Bildwechsel -->
   <section class="section services" id="leistungen" aria-labelledby="services-title">
     <div class="wrap">
-      <p class="eyebrow"><span class="num">05</span> Leistungen</p>
+      <p class="eyebrow"><span class="num">06</span> Leistungen</p>
       <h2 id="services-title" data-split>Alles, was eine Praxis&shy;website braucht.</h2>
       <p class="lead services-lead">{FACTS.how}</p>
       <div class="acc-grid" data-acc>
@@ -241,7 +277,7 @@ const schema = [
   <section class="section growth" id="wachstum" aria-labelledby="growth-title">
     <div class="wrap">
       <div class="head-asym">
-        <p class="eyebrow"><span class="num">06</span> Wachstum</p>
+        <p class="eyebrow"><span class="num">07</span> Wachstum</p>
         <h2 id="growth-title" data-split>Mehr Patienten.<br /> <em>Gezielt gewonnen.</em></h2>
         <p class="lead">Eine Website allein reicht oft nicht. Mit Leistungs-Kampagnen bei Google sowie SEO und GEO wird sie zum Werkzeug, das aktiv Anfragen bringt.</p>
       </div>
@@ -294,7 +330,7 @@ const schema = [
   <section class="section process" id="ablauf" aria-labelledby="process-title">
     <div class="wrap split">
       <div class="split-sticky process-head">
-        <p class="eyebrow"><span class="num">07</span> Ablauf</p>
+        <p class="eyebrow"><span class="num">08</span> Ablauf</p>
         <h2 id="process-title" data-split>In vier Schritten online.</h2>
         <p class="lead">Ihr eigener Aufwand: rund zwei Stunden – für Erstgespräch, Interview und Freigaben.</p>
         <div class="progress" aria-hidden="true"><span data-progress></span></div>
@@ -317,7 +353,7 @@ const schema = [
   <!-- 07 EINWÄNDE -->
   <section class="section beliefs" aria-labelledby="beliefs-title">
     <div class="wrap">
-      <p class="eyebrow"><span class="num">08</span> Ehrliche Antworten</p>
+      <p class="eyebrow"><span class="num">09</span> Ehrliche Antworten</p>
       <h2 id="beliefs-title" data-split>Drei Gedanken, die fast jede Praxis hat.</h2>
       <div class="belief-grid">
         <article class="belief" data-reveal>
@@ -333,6 +369,43 @@ const schema = [
           <p class="b-label t">Tatsache</p><p class="b-a">Darum gibt es keine Plugin-Sammlung, sondern eigenen Code, Hosting in Deutschland, tägliche Backups und einen festen Ansprechpartner.</p>
         </article>
       </div>
+      <p class="beliefs-cta" data-reveal>Noch unsicher? <a href="#check">Starten Sie mit dem kostenlosen Website-Check →</a></p>
+    </div>
+  </section>
+
+  <!-- VALUE LADDER · Kostenloser Website-Check -->
+  <section class="section check" id="check" aria-labelledby="check-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">10</span> Schritt für Schritt</p>
+      <h2 id="check-title" data-split>Klein anfangen. <em>Ohne Risiko.</em></h2>
+      <ol class="ladder" data-reveal>
+        <li class="on"><span class="l-n">1</span><strong>Website-Check</strong><span>Kostenlos: Was Ihre Website heute kann – und was nicht.</span></li>
+        <li><span class="l-n">2</span><strong>Verbessern</strong><span>Die wichtigsten Punkte an Ihrer bestehenden Website beheben.</span></li>
+        <li><span class="l-n">3</span><strong>Neue Praxiswebsite</strong><span>Texte, Fotos, Design und Technik aus einer Hand.</span></li>
+        <li><span class="l-n">4</span><strong>Wartung &amp; Wachstum</strong><span>Pflege, SEO, GEO und Google Ads, monatlich kündbar.</span></li>
+      </ol>
+      <div class="check-grid">
+        <div class="check-copy" data-reveal>
+          <h3>Ihr kostenloser Praxiswebsite-Check</h3>
+          <p>Sie nennen die Adresse Ihrer Website. Ich prüfe sie persönlich und sende Ihnen innerhalb von 3 Werktagen eine kurze Auswertung mit den drei wichtigsten Verbesserungen. Kostenlos und unverbindlich.</p>
+          <ul class="check-points">
+            <li><Icon name="search" />Google- und KI-Sichtbarkeit</li>
+            <li><Icon name="phone" />Smartphone und Ladezeit</li>
+            <li><Icon name="access" />Barrierefreiheit</li>
+            <li><Icon name="lock" />Datenschutz und Pflichtangaben</li>
+            <li><Icon name="calendar" />Patientenführung: Termin, Telefon, Öffnungszeiten</li>
+          </ul>
+        </div>
+        <form class="check-form" method="post" action="/api/check" data-check data-reveal>
+          <label>Ihre Website<input name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.ihre-praxis.de" required /></label>
+          <label><span>Praxisname <span class="opt">(optional)</span></span><input name="praxis" type="text" autocomplete="organization" /></label>
+          <label>E-Mail für die Auswertung<input name="email" type="email" autocomplete="email" required /></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <label class="consent"><input type="checkbox" name="dsgvo" required /> <span>Ich bin einverstanden, dass meine Angaben zur Durchführung des Checks verarbeitet werden. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span></label>
+          <Button type="submit">Check anfordern</Button>
+          <p class="check-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -340,7 +413,7 @@ const schema = [
   <section class="section tech" aria-labelledby="tech-title">
     <div class="wrap">
       <div class="head-asym">
-        <p class="eyebrow"><span class="num">09</span> Technik</p>
+        <p class="eyebrow"><span class="num">11</span> Technik</p>
         <h2 id="tech-title" data-split>Zwei Wege. <em>Sie entscheiden.</em></h2>
       </div>
       <div class="tech-grid">
@@ -363,7 +436,7 @@ const schema = [
   <!-- 09 PROJEKTE · Editorial Image Layouts -->
   <section class="section projects" id="projekte" aria-labelledby="projects-title">
     <div class="wrap">
-      <p class="eyebrow"><span class="num">10</span> Projekte</p>
+      <p class="eyebrow"><span class="num">12</span> Projekte</p>
       <h2 id="projects-title" data-split>Ausgewählte Praxis&shy;websites.</h2>
       <p class="lead">Ein Auszug aus aktuellen Projekten – jeweils mit eigenem Design und eigenem WordPress-Block-Theme, ohne Baukasten.</p>
       <div class="rstack" data-stack>
@@ -382,7 +455,7 @@ const schema = [
   <section class="section stack" aria-labelledby="stack-title">
     <div class="wrap stack-grid">
       <div>
-        <p class="eyebrow"><span class="num">11</span> Das bekommen Sie</p>
+        <p class="eyebrow"><span class="num">13</span> Das bekommen Sie</p>
         <h2 id="stack-title" data-split>Alles aus einer Hand.</h2>
         <p class="lead">Kein Koordinieren zwischen Fotograf, Texter, Webdesigner und IT. Ein Ansprechpartner, ein Festpreis.</p>
         <Button href="#angebot">Ihr Angebot in 24 Stunden</Button>
@@ -396,7 +469,7 @@ const schema = [
   <!-- 11 GARANTIE -->
   <section class="section guarantee" aria-labelledby="g-title">
     <div class="wrap">
-      <p class="eyebrow light"><span class="num">12</span> Ihr Risiko: gering</p>
+      <p class="eyebrow light"><span class="num">14</span> Ihr Risiko: gering</p>
       <h2 id="g-title" data-split>Sie zahlen die zweite Hälfte erst, wenn Ihre Website online ist.</h2>
       <div class="g-grid" data-g>
         <div class="g-item"><span class="g-line"></span><Icon name="clock" /><h3>50 / 50</h3><p>50 % bei Auftrag, 50 % beim Go-live.</p></div>
@@ -410,7 +483,7 @@ const schema = [
   <section class="section care" id="wartung" aria-labelledby="care-title">
     <div class="wrap">
       <div class="head-asym">
-        <p class="eyebrow"><span class="num">13</span> Wartungsverträge</p>
+        <p class="eyebrow"><span class="num">15</span> Wartungsverträge</p>
         <h2 id="care-title" data-split>Wartungsverträge, <em>monatlich kündbar.</em></h2>
         <p class="lead">Ein Wartungsvertrag hält Ihre Praxiswebsite nach dem Launch sicher, schnell und aktuell. Sie wählen zwischen zwei Paketen und können jeden Monat kündigen.</p>
       </div>
@@ -436,7 +509,7 @@ const schema = [
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
       <div>
-        <p class="eyebrow"><span class="num">14</span> Häufige Fragen</p>
+        <p class="eyebrow"><span class="num">16</span> Häufige Fragen</p>
         <h2 id="faq-title" data-split>Was Praxen vorher wissen möchten.</h2>
         <p class="muted small">Zuletzt aktualisiert: <time datetime={SITE.updated}>20. Dezember 2026</time> · {SITE.person}</p>
       </div>
@@ -457,7 +530,7 @@ const schema = [
     <div class="final-lava" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap final-grid">
       <div class="final-copy">
-        <p class="eyebrow light"><span class="num">15</span> Ihr persönliches Angebot</p>
+        <p class="eyebrow light"><span class="num">17</span> Ihr persönliches Angebot</p>
         <h2 id="final-title" data-stagger>Lassen Sie Ihre Website für Ihre Praxis arbeiten.</h2>
         <p>5 kurze Fragen, unverbindlich. Sie erhalten Ihr Angebot innerhalb von 24 Stunden.</p>
         <div class="final-alt">
@@ -471,7 +544,72 @@ const schema = [
   </section>
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-check]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = form.querySelector<HTMLElement>('.check-msg')!;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+      msg.className = 'check-msg'; msg.textContent = 'Wird gesendet …'; if (btn) btn.disabled = true;
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) throw new Error(d.msg || 'Senden fehlgeschlagen.');
+        form.reset(); msg.className = 'check-msg ok';
+        msg.textContent = 'Danke! Sie erhalten Ihre Auswertung innerhalb von 3 Werktagen per E-Mail.';
+        (window as any).dataLayer?.push({ event: 'website_check' });
+      } catch (err) {
+        msg.className = 'check-msg err'; msg.textContent = (err as Error).message || 'Senden fehlgeschlagen. Bitte versuchen Sie es erneut.';
+      } finally { if (btn) btn.disabled = false; }
+    });
+  });
+</script>
+
 <style>
+
+  /* FÜR WEN */
+  .fit-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-top: 48px; }
+  .fit-col { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3vw, 40px); }
+  .fit-col.no { background: transparent; }
+  .fit-h { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 18px; }
+  .fit-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .fit-col li { display: flex; gap: 14px; align-items: flex-start; line-height: 1.5; }
+  .fit-col :global(svg) { flex: none; width: 22px; height: 22px; color: var(--accent); margin-top: 2px; }
+  .fit-col .x { flex: none; width: 22px; text-align: center; color: var(--ink-2); font-size: 1.3rem; line-height: 1.1; }
+  @media (max-width: 800px) { .fit-grid { grid-template-columns: 1fr; } }
+  .sb-k { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .beliefs-cta { margin: 72px 0 0; text-align: center; font-size: 1.05rem; }
+  .beliefs-cta a { color: var(--accent); font-weight: 500; }
+  @media (max-width: 900px) { .beliefs-cta { margin-top: 32px; } }
+  /* VALUE LADDER + CHECK */
+  .ladder { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: l; }
+  .ladder li { position: relative; display: grid; gap: 6px; padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--white); }
+  .ladder li:nth-child(2) { transform: translateY(-12px); } .ladder li:nth-child(3) { transform: translateY(-24px); } .ladder li:nth-child(4) { transform: translateY(-36px); }
+  .ladder li.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .ladder li span:last-child { font-size: .92rem; color: var(--ink-2); line-height: 1.45; }
+  .ladder li.on span:last-child { color: rgba(255,255,255,.72); }
+  .l-n { font-size: .78rem; letter-spacing: .14em; color: var(--accent); }
+  .ladder li.on .l-n { color: #9fd3c9; }
+  .ladder strong { font-size: 1.12rem; font-weight: 600; }
+  @media (max-width: 900px) { .ladder { grid-template-columns: 1fr 1fr; } .ladder li { transform: none !important; } }
+  @media (max-width: 520px) { .ladder { grid-template-columns: 1fr; } }
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); margin-top: 56px; align-items: start; }
+  .check-copy h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin: 0 0 14px; }
+  .check-points { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .check-points li { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .check-points :global(svg) { width: 22px; height: 22px; color: var(--accent); flex: none; }
+  .check-form { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3vw, 40px); display: grid; gap: 16px; }
+  .check-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 500; }
+  .check-form .opt { color: var(--ink-2); font-weight: 400; }
+  .check-form input[type=text], .check-form input[type=email] { font: inherit; font-size: 1rem; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); color: var(--ink); }
+  .check-form input:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+  .check-form .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .85rem; color: var(--ink-2); }
+  .check-form .consent input { margin-top: 3px; accent-color: var(--accent); }
+  .check-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .check-msg { margin: 0; font-size: .95rem; min-height: 1.4em; }
+  .check-msg.ok { color: var(--accent); font-weight: 500; }
+  .check-msg.err { color: #b3261e; }
+  @media (max-width: 800px) { .check-grid { grid-template-columns: 1fr; } }
   /* HERO */
   .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 120px 0 48px; overflow: hidden; }
   .hero-media { position: absolute; top: 0; right: 0; width: 64%; height: 88%; border-bottom-left-radius: 40px; overflow: hidden; }
