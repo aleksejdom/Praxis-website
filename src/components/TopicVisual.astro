@@ -4,23 +4,23 @@ interface Props { slug: string }
 const { slug } = Astro.props;
 const label: Record<string, string> = {
   'webdesign-arztpraxis': 'Illustration: Ein Browserfenster wechselt vom Wireframe zum fertigen Praxis-Design',
-  'zahnarzt-website': 'Illustration: Zahn mit Leistungen wie Implantate und Prophylaxe sowie einem freien Termin',
-  'mvz-website': 'Illustration: Drei MVZ-Standorte laufen in einer gemeinsamen Website zusammen',
+  'zahnarzt-website': 'Animation: Die Website einer Zahnarztpraxis baut sich auf, ein Patient bucht online einen Prophylaxe-Termin',
+  'mvz-website': 'Animation: Website eines MVZ mit Reitern für Standorte, Fachbereiche und Ärzte',
   'seo-fuer-arztpraxen': 'Illustration: Praxis auf Platz 1 in Google Maps und als Empfehlung in einer KI-Antwort',
   'google-ads-fuer-arztpraxen': 'Illustration: Google-Anzeige für eine Leistung und steigende Terminanfragen',
-  'physiotherapie-website': 'Illustration: Rezept mit sechs Behandlungsterminen und Leistungen der Physiotherapie',
-  'psychotherapie-website': 'Illustration: Ruhiger Kreis und Hinweis auf freie Plätze für ein Erstgespräch',
-  'pflegedienst-website': 'Illustration: Karte mit Einzugsgebiet des Pflegedienstes, Beratungsanfrage und Hinweis auf freie Kapazitäten',
+  'physiotherapie-website': 'Animation: Website einer Physiotherapie-Praxis mit Terminanfrage per Rezept und Behandlungen',
+  'psychotherapie-website': 'Animation: Ruhige Website einer Psychotherapie-Praxis mit Hinweis auf freie Plätze und Anfrageformular',
+  'pflegedienst-website': 'Animation: Website eines Pflegedienstes mit Rückruf-Button, Einzugsgebiet und Leistungen',
   'kosten-praxiswebsite': 'Illustration: Bausteine einer Praxiswebsite stapeln sich zu einem Festpreis',
   'barrierefreie-website-arztpraxis': 'Illustration: Kontrastprüfung, Schriftgröße und Tastaturfokus auf einer Praxiswebsite',
-  'praxisfotografie-praxisfilm': 'Illustration: Kamerasucher mit Aufnahme-Anzeige und Filmstreifen eines Praxisfilms',
+  'praxisfotografie-praxisfilm': 'Animation: Kamerasucher stellt auf eine Ärztin in der Praxis scharf, löst aus und legt die Fotos im Filmstreifen ab',
 };
 ---
 <figure class="tv" role="img" aria-label={label[slug]} data-tv>
   {slug === 'webdesign-arztpraxis' && (
     <Fragment>
       <div class="win">
-        <div class="bar"><i></i><i></i><i></i><span>praxis-am-see.de</span></div>
+        <div class="bar"><i></i><i></i><i></i><span>praxis-weber.de</span></div>
         <div class="stage">
           <div class="wire">
             <span class="w-nav"></span>
@@ -30,11 +30,16 @@ const label: Record<string, string> = {
             <span class="w-row"><b></b><b></b><b></b></span>
           </div>
           <div class="done">
-            <span class="d-nav"><em>Praxis am See</em><b>Termin</b></span>
-            <span class="d-h">Hausarzt­praxis<br /><i>am Feuersee.</i></span>
+            <span class="d-nav"><em><span class="d-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l9-9"/></svg></span>Praxis Weber</em><span class="d-links"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><b>Termin</b></span>
+            <span class="d-h"><small>Hausarztpraxis · Stuttgart</small>Moderne Medizin.<br /><i>Menschlich nah.</i></span>
             <span class="d-btn">Termin buchen →</span>
-            <span class="d-img"></span>
-            <span class="d-row"><b>Vorsorge</b><b>Impfung</b><b>Check-up</b></span>
+            <span class="d-img"><span class="d-chip"><i></i>Heute geöffnet</span></span>
+            <span class="d-row">
+              <b><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg></span>Vorsorge</b>
+              <b><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3M16 5l3 3-9 9H7v-3zM5 19l2-2"/></svg></span>Impfung</b>
+              <b><span class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a5 5 0 0010 0V3"/><path d="M11 14v2a4 4 0 008 0v-2"/><circle cx="19" cy="12" r="2"/></svg></span>Check-up</b>
+              <b class="d-team"><span class="d-av" style="background-image:url(/media/tv/doctor.webp)"></span><span class="d-av" style="background-image:url(/media/tv/doc2.webp)"></span>Team</b>
+            </span>
           </div>
           <span class="handle"><b>‹ ›</b></span>
         </div>
@@ -46,27 +51,46 @@ const label: Record<string, string> = {
 
   {slug === 'zahnarzt-website' && (
     <Fragment>
-      <svg class="tooth" viewBox="0 0 100 110" aria-hidden="true">
-        <path class="t-fill" d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" />
-        <path class="t-line" d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" />
-        <path class="t-shine" d="M30 24C26 28 25 36 27 44" />
-      </svg>
-      <span class="card tag t1">Implantate</span>
-      <span class="card tag t2">Prophylaxe</span>
-      <span class="card tag t3">Angstpatienten willkommen</span>
-      <div class="card slot"><small>Nächster freier Termin</small><strong>Do · 09:30 Uhr</strong><span class="slot-b">Buchen</span></div>
+      <div class="zw">
+        <div class="bar"><i></i><i></i><i></i><span>zahnarzt-am-park.de</span></div>
+        <div class="zw-nav"><span class="zw-logo"><svg viewBox="0 0 100 110"><path d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /></svg>Zahnarzt am Park</span><span class="zw-links"><b></b><b></b><b></b></span><span class="zw-ncta">Termin</span></div>
+        <div class="zw-hero">
+          <div class="zw-copy">
+            <small class="zw-k">Zahnarztpraxis · Stuttgart</small>
+            <span class="zw-h"><span class="l1">Gesunde Zähne,</span><span class="l2"><i>entspanntes Lächeln.</i></span></span>
+            <span class="zw-btn">Termin online buchen →</span>
+          </div>
+          <div class="zw-art"><svg viewBox="0 0 100 110"><path class="zt-f" d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /><path class="zt-l" d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /><path class="zt-s" d="M30 24C26 28 25 36 27 44" /></svg><span class="sp s1">✦</span><span class="sp s2">✦</span></div>
+        </div>
+        <div class="zw-cards">
+          <span class="zc c1"><svg viewBox="0 0 100 110"><path d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /></svg>Implantate</span>
+          <span class="zc c2"><svg viewBox="0 0 100 110"><path d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /></svg>Prophylaxe</span>
+          <span class="zc c3"><svg viewBox="0 0 100 110"><path d="M50 18C40 8 22 8 16 20C10 32 14 48 20 60C24 70 24 86 28 96C31 104 38 102 40 92C42 82 44 72 50 72C56 72 58 82 60 92C62 102 69 104 72 96C76 86 76 70 80 60C86 48 90 32 84 20C78 8 60 8 50 18Z" /></svg>Aligner</span>
+        </div>
+      </div>
+      <div class="card zb">
+        <small>Online-Termin · Prophylaxe</small>
+        <span class="zb-slots"><b>Mo 08:30</b><b class="pick">Do 09:30</b><b>Fr 14:00</b></span>
+        <span class="zb-ok"><span class="ok">✓</span>Termin gebucht</span>
+      </div>
+      <span class="zcur"><svg viewBox="0 0 22 22"><path d="M3 2l15 8-6.5 1.6L9 18z" /></svg></span>
     </Fragment>
   )}
 
   {slug === 'mvz-website' && (
     <Fragment>
-      <svg class="net" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M24 25 C24 50 64 46 64 62" /><path d="M82 21 C82 46 64 46 64 62" /><path d="M30 104 C38 104 40 98 44 96" />
-      </svg>
-      <div class="card loc l1"><span class="pin"></span><strong>Standort Mitte</strong><small>Kardiologie</small></div>
-      <div class="card loc l2"><span class="pin"></span><strong>Standort Nord</strong><small>Orthopädie</small></div>
-      <div class="card loc l3"><span class="pin"></span><strong>Standort Süd</strong><small>Allgemeinmedizin</small></div>
-      <div class="card hub"><span class="hub-bar"><i></i><i></i><i></i></span><strong>MVZ am Neckar</strong><span class="hub-tabs"><b class="on">Standorte</b><b>Fachbereiche</b><b>Ärzte</b></span><span class="hub-lines"><b></b><b></b></span></div>
+      <div class="bw short">
+        <div class="bar"><i></i><i></i><i></i><span>mvz-am-neckar.de</span></div>
+        <div class="wn"><span class="wn-logo"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>MVZ am Neckar</span><span class="wn-links"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span class="wn-cta">Termin</span></div>
+        <div class="bw-hero"><small class="bw-k">Medizinisches Versorgungszentrum</small><span class="bw-h">Drei Standorte.<br /><i>Ein Ansprechpartner.</i></span></div>
+        <div class="mz-tabs"><b class="mt1">Standorte</b><b class="mt2">Fachbereiche</b><b class="mt3">Ärzte</b></div>
+        <div class="mz-panes">
+          <div class="mz-p mp1"><span class="mz-loc"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>Mitte</b><small>Königstraße</small></span><span class="mz-loc"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>Nord</b><small>Pragstraße</small></span><span class="mz-loc"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>Süd</b><small>Böblinger Str.</small></span></div>
+          <div class="mz-p mp2"><span class="mz-chip">Kardiologie</span><span class="mz-chip">Orthopädie</span><span class="mz-chip">Allgemeinmedizin</span><span class="mz-chip">Radiologie</span><span class="mz-chip">Gynäkologie</span></div>
+          <div class="mz-p mp3"><span class="mz-doc"><i style="background-image:url(/media/tv/doctor.webp)"></i><b>Dr. A. Weber</b><small>Kardiologie · Mitte</small></span><span class="mz-doc"><i style="background-image:url(/media/tv/doc2.webp)"></i><b>Dr. S. Kaya</b><small>Orthopädie · Nord</small></span></div>
+        </div>
+      </div>
+      <div class="card fl"><span class="ok">✓</span><div><strong>Online-Termin gebucht</strong><small>Standort Nord · Orthopädie · Mo 10:15</small></div></div>
     </Fragment>
   )}
 
@@ -105,36 +129,46 @@ const label: Record<string, string> = {
 
   {slug === 'physiotherapie-website' && (
     <Fragment>
-      <div class="card rx">
-        <small>Heilmittelverordnung</small>
-        <strong>6 × Krankengymnastik</strong>
-        <span class="rx-dots">{[1,2,3,4,5,6].map((n) => <b style={`--d:${n * 0.45}s`}>{n}</b>)}</span>
-        <span class="rx-next">Nächster Termin · Di 16:20</span>
+      <div class="bw short">
+        <div class="bar"><i></i><i></i><i></i><span>physio-am-markt.de</span></div>
+        <div class="wn"><span class="wn-logo"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 7M12 13l4 7M7 10h10"/></svg></span>Physio am Markt</span><span class="wn-links"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span class="wn-cta">Termin</span></div>
+        <div class="bw-hero ph-hero"><div><small class="bw-k">Physiotherapie · Esslingen</small><span class="bw-h">Bewegung,<br /><i>die hilft.</i></span><span class="bw-btn">Termin mit Rezept</span></div>
+          <div class="ph-rx"><small>Heilmittelverordnung</small><b>6 × Krankengymnastik</b><span class="rx-dots"><b style="--d:0.45s">1</b><b style="--d:0.9s">2</b><b style="--d:1.35s">3</b><b style="--d:1.8s">4</b><b style="--d:2.25s">5</b><b style="--d:2.7s">6</b></span><span class="rx-next">Nächster Termin · Di 16:20</span></div></div>
+        <div class="bw-cards"><span><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-4 7M12 13l4 7M7 10h10"/></svg></span>Krankengymnastik</span><span><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5a1.5 1.5 0 013 0v5M10 10V4a1.5 1.5 0 013 0v6M13 10V5a1.5 1.5 0 013 0v7M16 10a1.5 1.5 0 013 0v4a7 7 0 01-7 7h-1a6 6 0 01-5-3l-2.5-4a1.5 1.5 0 012.5-1.6L7 14"/></svg></span>Manuelle Therapie</span><span><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg></span>Lymphdrainage</span></div>
       </div>
-      <span class="card tag p1t">Manuelle Therapie</span>
-      <span class="card tag p2t">Lymphdrainage</span>
-      <span class="card tag p3t">Präventionskurs</span>
-      <span class="card hire">Termin mit Rezept anfragen</span>
+      <div class="card fl"><span class="ok">✓</span><div><strong>Terminanfrage mit Rezept</strong><small>6 × KG · ab Di 16:20 · Rückmeldung heute</small></div></div>
     </Fragment>
   )}
 
   {slug === 'psychotherapie-website' && (
     <Fragment>
-      <span class="breath b1"></span><span class="breath b2"></span><span class="breath b3"></span>
-      <div class="card status"><span class="st-dot"></span><div><small>Aktueller Stand</small><strong>Plätze für Erstgespräche frei</strong></div></div>
-      <div class="card quiet"><small>Psychotherapeutische Sprechstunde</small><span>Termin anfragen – vertraulich und ohne Angabe von Diagnosen.</span></div>
+      <div class="bw">
+        <div class="bar"><i></i><i></i><i></i><span>psychotherapie-keller.de</span></div>
+        <div class="py-ann"><i></i>Aktuell: Plätze für Erstgespräche frei</div>
+        <div class="wn"><span class="wn-logo"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l9-9"/></svg></span>Praxis Keller</span><span class="wn-links"><span>Therapie</span><span>Ablauf</span><span>Kosten</span></span><span class="wn-cta">Kontakt</span></div>
+        <span class="py-circle"></span>
+        <div class="bw-hero"><small class="bw-k">Psychotherapie · Verhaltenstherapie</small><span class="bw-h">Raum für das,<br /><i>was Sie bewegt.</i></span><span class="bw-btn">Erstgespräch anfragen</span></div>
+      </div>
+      <div class="card py-form">
+        <strong>Erstgespräch anfragen</strong>
+        <span class="py-f"><small>Name</small><b class="fill f1"></b></span>
+        <span class="py-f"><small>E-Mail oder Telefon</small><b class="fill f2"></b></span>
+        <small class="py-note">Bitte keine Diagnosen angeben – wir sprechen persönlich.</small>
+        <span class="py-send"><span class="py-s1">Anfrage senden</span><span class="py-s2">✓ Anfrage gesendet</span></span>
+      </div>
     </Fragment>
   )}
 
   {slug === 'pflegedienst-website' && (
     <Fragment>
-      <div class="area">
-        <span class="road r1"></span><span class="road r2"></span><span class="road r3"></span>
-        <span class="radius"></span><span class="home"></span>
-        <span class="town t-a">Esslingen</span><span class="town t-b">Plochingen</span><span class="town t-c">Ostfildern</span>
+      <div class="bw short">
+        <div class="bar"><i></i><i></i><i></i><span>pflege-esslingen.de</span></div>
+        <div class="wn"><span class="wn-logo"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg></span>Pflegedienst Esslingen</span><span class="wn-links"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span class="wn-cta">Termin</span></div>
+        <div class="bw-hero pf-hero"><div><small class="bw-k">Ambulante Pflege</small><span class="bw-h">Pflege zu Hause.<br /><i>In Esslingen und Umgebung.</i></span><span class="bw-btn pf-call"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>Rückruf anfordern</span></div>
+          <div class="pf-map"><span class="road r1"></span><span class="road r2"></span><span class="radius"></span><span class="home"></span><span class="town t-a">Esslingen</span><span class="town t-b">Plochingen</span><span class="town t-c">Ostfildern</span></div></div>
+        <div class="bw-cards"><span><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>Grundpflege</span><span><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg></span>Behandlungspflege</span><span><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l9-9"/></svg></span>Entlastung</span></div>
       </div>
-      <div class="card call"><span class="n-ic">☎</span><div><strong>Beratung anfragen</strong><small>Rückruf noch heute</small></div></div>
-      <span class="card hire h2">Neue Patienten in Esslingen willkommen</span>
+      <span class="card hire pfh">Neue Patienten willkommen</span>
     </Fragment>
   )}
 
@@ -161,14 +195,77 @@ const label: Record<string, string> = {
   {slug === 'praxisfotografie-praxisfilm' && (
     <Fragment>
       <div class="vf">
-        <span class="scene"></span>
+        <div class="ps-scene"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="160" height="100" fill="#e9e2d6" />
+            <rect x="96" y="8" width="52" height="60" rx="2" fill="#f6f2ea" /><path d="M122 8V68M96 38H148" stroke="#e3dbcd" stroke-width="1.2" />
+            <rect x="0" y="78" width="160" height="22" fill="#ddd3c3" />
+            <path d="M22 82h16l-2 14H24z" fill="#c9b8a1" />
+            <path d="M30 82C26 70 18 66 14 58M30 82C30 68 34 60 40 54M30 82C33 72 40 70 46 68M30 82C24 74 20 74 16 72" stroke="#0f5d57" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <path d="M58 100C58 80 66 70 80 70C94 70 102 80 102 100Z" fill="#fbfaf7" />
+            <path d="M74 70L80 80L86 70" fill="none" stroke="#0f5d57" stroke-width="2.2" />
+            <rect x="76" y="58" width="8" height="12" rx="3" fill="#d8b69c" />
+            <circle cx="80" cy="50" r="11" fill="#dfbea4" />
+            <path d="M69 50C68 38 76 34 82 35C90 36 93 42 91 52C90 44 84 41 79 42C74 43 71 46 69 50Z" fill="#3b2f2a" />
+            <path d="M76 54Q80 57 84 54" stroke="#9c6f5a" stroke-width="1" fill="none" stroke-linecap="round" />
+            <path d="M68 76C64 86 70 92 76 90M92 76C96 86 90 92 84 90" stroke="#4b5559" stroke-width="1.4" fill="none" />
+            <circle cx="80" cy="91" r="2.4" fill="#4b5559" />
+          </svg></div>
+        <span class="ps-flash"></span>
         <i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
-        <span class="rec"><b></b>REC</span><span class="tc">00:00:<span class="tc-s"></span></span>
-        <span class="focus"></span>
+        <span class="ps-af"><b>AF</b></span>
+        <span class="ps-hud">f/2.8 · 1/200 · ISO 400</span>
+        <span class="ps-count"></span>
       </div>
-      <div class="strip"><span></span><span></span><span></span><span></span></div>
-      <span class="card tag f1t">Praxisfilm · 60–90 Sek.</span>
-      <span class="card tag f2t">mit Untertiteln</span>
+      <div class="ps-strip">
+        <span class="th th1"><span class="ts"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="160" height="100" fill="#e9e2d6" />
+            <rect x="96" y="8" width="52" height="60" rx="2" fill="#f6f2ea" /><path d="M122 8V68M96 38H148" stroke="#e3dbcd" stroke-width="1.2" />
+            <rect x="0" y="78" width="160" height="22" fill="#ddd3c3" />
+            <path d="M22 82h16l-2 14H24z" fill="#c9b8a1" />
+            <path d="M30 82C26 70 18 66 14 58M30 82C30 68 34 60 40 54M30 82C33 72 40 70 46 68M30 82C24 74 20 74 16 72" stroke="#0f5d57" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <path d="M58 100C58 80 66 70 80 70C94 70 102 80 102 100Z" fill="#fbfaf7" />
+            <path d="M74 70L80 80L86 70" fill="none" stroke="#0f5d57" stroke-width="2.2" />
+            <rect x="76" y="58" width="8" height="12" rx="3" fill="#d8b69c" />
+            <circle cx="80" cy="50" r="11" fill="#dfbea4" />
+            <path d="M69 50C68 38 76 34 82 35C90 36 93 42 91 52C90 44 84 41 79 42C74 43 71 46 69 50Z" fill="#3b2f2a" />
+            <path d="M76 54Q80 57 84 54" stroke="#9c6f5a" stroke-width="1" fill="none" stroke-linecap="round" />
+            <path d="M68 76C64 86 70 92 76 90M92 76C96 86 90 92 84 90" stroke="#4b5559" stroke-width="1.4" fill="none" />
+            <circle cx="80" cy="91" r="2.4" fill="#4b5559" />
+          </svg></span><small>Team</small></span>
+        <span class="th th2"><span class="ts"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="160" height="100" fill="#e9e2d6" />
+            <rect x="96" y="8" width="52" height="60" rx="2" fill="#f6f2ea" /><path d="M122 8V68M96 38H148" stroke="#e3dbcd" stroke-width="1.2" />
+            <rect x="0" y="78" width="160" height="22" fill="#ddd3c3" />
+            <path d="M22 82h16l-2 14H24z" fill="#c9b8a1" />
+            <path d="M30 82C26 70 18 66 14 58M30 82C30 68 34 60 40 54M30 82C33 72 40 70 46 68M30 82C24 74 20 74 16 72" stroke="#0f5d57" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <path d="M58 100C58 80 66 70 80 70C94 70 102 80 102 100Z" fill="#fbfaf7" />
+            <path d="M74 70L80 80L86 70" fill="none" stroke="#0f5d57" stroke-width="2.2" />
+            <rect x="76" y="58" width="8" height="12" rx="3" fill="#d8b69c" />
+            <circle cx="80" cy="50" r="11" fill="#dfbea4" />
+            <path d="M69 50C68 38 76 34 82 35C90 36 93 42 91 52C90 44 84 41 79 42C74 43 71 46 69 50Z" fill="#3b2f2a" />
+            <path d="M76 54Q80 57 84 54" stroke="#9c6f5a" stroke-width="1" fill="none" stroke-linecap="round" />
+            <path d="M68 76C64 86 70 92 76 90M92 76C96 86 90 92 84 90" stroke="#4b5559" stroke-width="1.4" fill="none" />
+            <circle cx="80" cy="91" r="2.4" fill="#4b5559" />
+          </svg></span><small>Porträt</small></span>
+        <span class="th th3"><span class="ts"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="160" height="100" fill="#e9e2d6" />
+            <rect x="96" y="8" width="52" height="60" rx="2" fill="#f6f2ea" /><path d="M122 8V68M96 38H148" stroke="#e3dbcd" stroke-width="1.2" />
+            <rect x="0" y="78" width="160" height="22" fill="#ddd3c3" />
+            <path d="M22 82h16l-2 14H24z" fill="#c9b8a1" />
+            <path d="M30 82C26 70 18 66 14 58M30 82C30 68 34 60 40 54M30 82C33 72 40 70 46 68M30 82C24 74 20 74 16 72" stroke="#0f5d57" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <path d="M58 100C58 80 66 70 80 70C94 70 102 80 102 100Z" fill="#fbfaf7" />
+            <path d="M74 70L80 80L86 70" fill="none" stroke="#0f5d57" stroke-width="2.2" />
+            <rect x="76" y="58" width="8" height="12" rx="3" fill="#d8b69c" />
+            <circle cx="80" cy="50" r="11" fill="#dfbea4" />
+            <path d="M69 50C68 38 76 34 82 35C90 36 93 42 91 52C90 44 84 41 79 42C74 43 71 46 69 50Z" fill="#3b2f2a" />
+            <path d="M76 54Q80 57 84 54" stroke="#9c6f5a" stroke-width="1" fill="none" stroke-linecap="round" />
+            <path d="M68 76C64 86 70 92 76 90M92 76C96 86 90 92 84 90" stroke="#4b5559" stroke-width="1.4" fill="none" />
+            <circle cx="80" cy="91" r="2.4" fill="#4b5559" />
+          </svg></span><small>Detail</small></span>
+        <span class="th th4"><b>▶</b><small>Praxisfilm</small></span>
+      </div>
+      <span class="card tag f1t">Fotoshooting · 1–4 Std.</span>
+      <span class="card tag f2t">in Ihrer Praxis</span>
     </Fragment>
   )}
 </figure>
@@ -200,15 +297,25 @@ const label: Record<string, string> = {
   .w-img svg { width: 100%; height: 100%; stroke: #cfc8bb; stroke-width: .15; }
   .w-row { left: 5cqw; right: 5cqw; top: 37cqw; height: 9cqw; display: flex !important; gap: 2cqw; }
   .w-row b { flex: 1; border: 1px dashed #b9b2a5; border-radius: 2cqw; }
-  .d-nav { left: 5cqw; right: 5cqw; top: 3cqw; height: 4cqw; display: flex !important; justify-content: space-between; align-items: center; font-size: 2.3cqw; }
-  .d-nav em { font-family: var(--serif); font-style: normal; color: var(--ink); }
-  .d-nav b { background: var(--accent); color: #fff; border-radius: 99px; padding: .7cqw 2.2cqw; font-weight: 500; }
-  .d-h { left: 5cqw; top: 10cqw; font-family: var(--serif); font-size: 5.2cqw; line-height: 1.02; letter-spacing: -.03em; color: var(--ink); }
+  .d-nav { left: 5cqw; right: 5cqw; top: 3cqw; height: 4.4cqw; display: flex !important; justify-content: space-between; align-items: center; font-size: 2.2cqw; background: #fff; border-radius: 99px; padding: 0 .8cqw 0 2cqw; box-shadow: 0 .6cqw 2cqw -1cqw rgba(20,24,27,.2); }
+  .d-nav em { font-family: var(--serif); font-style: normal; color: var(--ink); display: flex; align-items: center; gap: 1cqw; }
+  .d-logo { width: 2.8cqw; height: 2.8cqw; color: var(--accent); display: grid; } .d-logo svg { width: 100%; height: 100%; }
+  .d-links { display: flex; gap: 2cqw; color: var(--ink-2); font-size: 1.9cqw; }
+  .d-nav b { background: var(--accent); color: #fff; border-radius: 99px; padding: .6cqw 2cqw; font-weight: 500; }
+  .d-h { left: 5cqw; top: 10.5cqw; font-family: var(--serif); font-size: 4.6cqw; line-height: 1.04; letter-spacing: -.03em; color: var(--ink); }
+  .d-h small { display: block; font-family: var(--sans, inherit); font-size: 1.7cqw; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2cqw; }
   .d-h i { color: var(--accent); }
-  .d-btn { left: 5cqw; top: 27cqw; background: var(--ink); color: #fff; font-size: 2.2cqw; padding: 1.3cqw 2.6cqw; border-radius: 99px; }
-  .d-img { right: 5cqw; top: 11cqw; width: 30cqw; height: 21cqw; border-radius: 2cqw; background: radial-gradient(circle at 30% 35%, #8fd0c6, transparent 55%), radial-gradient(circle at 75% 70%, #e9dfcf, transparent 60%), #0f5d57; }
-  .d-row { left: 5cqw; right: 5cqw; top: 37cqw; height: 9cqw; display: flex !important; gap: 2cqw; }
-  .d-row b { flex: 1; background: var(--bg-2); border-radius: 2cqw; font-size: 2.2cqw; font-weight: 500; display: flex; align-items: flex-end; padding: 1.6cqw; }
+  .d-btn { left: 5cqw; top: 27.5cqw; background: var(--accent); color: #fff; font-size: 2cqw; padding: 1.2cqw 2.4cqw; border-radius: 99px; }
+  .d-img { right: 5cqw; top: 9.5cqw; width: 30cqw; height: 23cqw; border-radius: 2cqw; background: url(/media/tv/reception.webp) center / cover; }
+  .d-chip { position: absolute; left: 1.4cqw; bottom: 1.4cqw; background: rgba(255,255,255,.92); border-radius: 99px; padding: .6cqw 1.6cqw; font-size: 1.8cqw; display: flex; align-items: center; gap: .8cqw; color: var(--ink); }
+  .d-chip i { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: #3fcf8e; }
+  .d-row { left: 5cqw; right: 5cqw; top: 36cqw; height: 10cqw; display: flex !important; gap: 1.6cqw; }
+  .d-row b { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 2cqw; font-size: 2cqw; font-weight: 500; display: flex; flex-direction: column; justify-content: space-between; padding: 1.4cqw; color: var(--ink); }
+  .d-ic { width: 3.6cqw; height: 3.6cqw; border-radius: 1cqw; background: rgba(15,93,87,.1); color: var(--accent); display: grid; place-items: center; }
+  .d-ic svg { width: 2.4cqw; height: 2.4cqw; }
+  .d-team { flex-direction: row !important; align-items: flex-end; flex-wrap: wrap; }
+  .d-av { width: 4cqw; height: 4cqw; border-radius: 50%; background: center 20% / cover; border: .4cqw solid #fff; margin-right: -1.4cqw; }
+  .d-team { justify-content: flex-start !important; gap: 0; }
   .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--accent); }
   .handle b { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 7cqw; height: 7cqw; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 2.6cqw; letter-spacing: .4cqw; font-weight: 400; }
   .swatch { left: 7%; bottom: 8%; padding: 2.4cqw 3cqw; display: flex; gap: 1.6cqw; align-items: center; animation: floatY 6s ease-in-out infinite; }
@@ -216,21 +323,48 @@ const label: Record<string, string> = {
   .aa { font-family: var(--serif); font-size: 4.4cqw; margin-left: 1.6cqw; }
   .chip-r { right: 7%; bottom: 10%; padding: 2.2cqw 3.2cqw; animation: floatY 6s ease-in-out -3s infinite; }
 
-  /* Zahnarzt */
-  .tooth { position: absolute; left: 22%; top: 12%; width: 56%; overflow: visible; }
-  .t-fill { fill: #fff; filter: drop-shadow(0 3cqw 5cqw rgba(20,24,27,.14)); }
-  .t-line { fill: none; stroke: var(--ink); stroke-width: .6; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 3.2s cubic-bezier(.65,0,.35,1) .2s forwards; }
-  .t-shine { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; opacity: .8; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .tag { padding: 1.8cqw 3.2cqw; border-radius: 99px; font-weight: 500; white-space: nowrap; }
-  .tag::before { content: ''; display: inline-block; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--accent); margin-right: 1.6cqw; vertical-align: middle; }
-  .t1 { left: 6%; top: 18%; animation: floatY 5s ease-in-out infinite; }
-  .t2 { right: 6%; top: 36%; animation: floatY 5s ease-in-out -1.6s infinite; }
-  .t3 { left: 5%; top: 56%; animation: floatY 5s ease-in-out -3.2s infinite; }
-  .slot { left: 50%; bottom: 7%; transform: translateX(-50%); width: 62%; padding: 3cqw 3.6cqw; display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: .6cqw; }
-  .slot small { grid-column: 1; }
-  .slot strong { grid-column: 1; font-size: 4cqw; font-weight: 500; }
-  .slot-b { grid-column: 2; grid-row: 1 / 3; background: var(--accent); color: #fff; border-radius: 99px; padding: 2cqw 3.6cqw; font-size: 2.8cqw; }
+  /* Zahnarzt: Website baut sich auf, Termin wird gebucht (10 s Loop) */
+  .zw { position: absolute; left: 6%; right: 6%; top: 8%; height: 68%; background: #fff; border-radius: 3cqw; overflow: hidden; box-shadow: 0 3cqw 9cqw -3cqw rgba(20,24,27,.28); animation: zwIn 10s infinite; }
+  @keyframes zwIn { 0% { opacity: 0; transform: translateY(3cqw) scale(.97); } 6%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-1cqw); } }
+  .zw-nav { display: flex; align-items: center; justify-content: space-between; padding: 2.4cqw 4cqw; font-size: 2.6cqw; }
+  .zw-logo { display: flex; align-items: center; gap: 1.4cqw; font-family: var(--serif); font-size: 2.9cqw; }
+  .zw-logo svg, .zc svg { width: 3.6cqw; height: 3.6cqw; fill: none; stroke: var(--accent); stroke-width: 7; }
+  .zw-links { display: flex; gap: 1.6cqw; } .zw-links b { width: 6cqw; height: 1cqw; border-radius: 1cqw; background: var(--line); }
+  .zw-ncta { background: var(--accent); color: #fff; border-radius: 99px; padding: .8cqw 2.2cqw; font-size: 2.2cqw; }
+  .zw-hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; padding: 1.6cqw 4cqw 0; }
+  .zw-k { font-size: 2.1cqw; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .zw-h { display: block; font-family: var(--serif); font-size: 5.4cqw; line-height: 1.04; letter-spacing: -.03em; margin: 1.4cqw 0 3cqw; }
+  .zw-h span { display: block; overflow: hidden; } .zw-h i { color: var(--accent); }
+  .l1 { animation: lineUp 10s infinite; } .l2 { animation: lineUp2 10s infinite; }
+  @keyframes lineUp { 0%, 6% { clip-path: inset(0 0 100% 0); transform: translateY(2cqw); } 14%, 100% { clip-path: inset(0 0 0 0); transform: none; } }
+  @keyframes lineUp2 { 0%, 10% { clip-path: inset(0 0 100% 0); transform: translateY(2cqw); } 18%, 100% { clip-path: inset(0 0 0 0); transform: none; } }
+  .zw-btn { display: inline-block; background: var(--ink); color: #fff; border-radius: 99px; padding: 1.6cqw 3cqw; font-size: 2.4cqw; animation: btnPress 10s infinite; }
+  @keyframes btnPress { 0%, 50% { transform: scale(1); background: var(--ink); } 52% { transform: scale(.93); background: var(--accent); } 56%, 100% { transform: scale(1); background: var(--ink); } }
+  .zw-art { position: relative; }
+  .zw-art svg { width: 82%; display: block; margin: 0 auto; overflow: visible; }
+  .zt-f { fill: #f3f7f6; animation: zFill 10s infinite; }
+  .zt-l { fill: none; stroke: var(--ink); stroke-width: .9; stroke-dasharray: 400; animation: zDraw 10s infinite; }
+  .zt-s { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; animation: zFill 10s infinite; }
+  @keyframes zDraw { 0%, 12% { stroke-dashoffset: 400; } 32%, 100% { stroke-dashoffset: 0; } }
+  @keyframes zFill { 0%, 26% { opacity: 0; } 34%, 100% { opacity: 1; } }
+  .sp { position: absolute; color: var(--accent); font-size: 3.6cqw; animation: twinkle 10s infinite; }
+  .s1 { right: 6%; top: 4%; } .s2 { left: 4%; bottom: 14%; font-size: 2.6cqw; animation-delay: -.4s; }
+  @keyframes twinkle { 0%, 32% { opacity: 0; transform: scale(.4) rotate(0); } 38% { opacity: 1; transform: scale(1.2) rotate(30deg); } 44%, 90% { opacity: .9; transform: scale(1) rotate(45deg); } 100% { opacity: 0; } }
+  .zw-cards { position: absolute; left: 4cqw; right: 4cqw; bottom: 3cqw; display: flex; gap: 2cqw; }
+  .zc { flex: 1; display: flex; align-items: center; gap: 1.4cqw; background: var(--bg-2); border-radius: 2cqw; padding: 2cqw; font-size: 2.5cqw; font-weight: 500; opacity: 0; animation: cardIn 10s infinite; }
+  .c2 { animation-delay: .25s; } .c3 { animation-delay: .5s; }
+  @keyframes cardIn { 0%, 26% { opacity: 0; transform: translateY(3cqw); } 32%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .zb { right: 5%; bottom: 4%; width: 60%; padding: 3cqw 3.4cqw; display: grid; gap: 2cqw; opacity: 0; animation: zbIn 10s infinite; }
+  @keyframes zbIn { 0%, 54% { opacity: 0; transform: translateY(4cqw) scale(.95); } 60%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .zb-slots { display: flex; gap: 1.4cqw; }
+  .zb-slots b { flex: 1; text-align: center; font-weight: 500; font-size: 2.5cqw; padding: 1.6cqw 0; border-radius: 1.6cqw; border: 1px solid var(--line); }
+  .zb-slots b.pick { animation: pick 10s infinite; }
+  @keyframes pick { 0%, 66% { background: #fff; color: var(--ink); border-color: var(--line); } 70%, 100% { background: var(--accent); color: #fff; border-color: var(--accent); } }
+  .zb-ok { font-size: 2.8cqw; font-weight: 500; color: var(--accent); display: flex; align-items: center; opacity: 0; animation: okIn 10s infinite; }
+  @keyframes okIn { 0%, 74% { opacity: 0; transform: translateY(1.4cqw); } 78%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .zcur { position: absolute; width: 4.4cqw; height: 4.4cqw; z-index: 5; animation: zCur 10s infinite; }
+  .zcur svg { width: 100%; height: 100%; fill: #fff; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+  @keyframes zCur { 0%, 38% { left: 80%; top: 86%; opacity: 0; } 42% { opacity: 1; } 50% { left: 26%; top: 44%; } 52% { left: 26%; top: 44%; transform: scale(.85); } 54% { transform: scale(1); left: 26%; top: 44%; } 64% { left: 66%; top: 81%; } 68%, 72% { left: 66%; top: 81%; transform: scale(1); } 70% { transform: scale(.85); } 80% { opacity: 1; left: 74%; top: 94%; } 86%, 100% { opacity: 0; left: 74%; top: 94%; } }
 
   /* MVZ */
   .net { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -388,24 +522,122 @@ const label: Record<string, string> = {
   @keyframes focusRing { 0%, 30% { box-shadow: 0 0 0 .6cqw var(--accent), 0 0 0 1.2cqw rgba(15,93,87,.2); border-color: var(--accent); } 34%, 100% { box-shadow: none; border-color: var(--line); } }
   .tab { position: absolute; right: 3.4cqw; top: 3cqw; font-size: 2.4cqw; background: var(--ink); color: #fff; padding: .8cqw 2cqw; border-radius: 1.2cqw; }
 
-  /* Fotografie & Film */
-  .vf { position: absolute; left: 8%; right: 8%; top: 9%; height: 58%; border-radius: 3cqw; overflow: hidden; background: var(--ink); }
-  .scene { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 70%, rgba(232,225,213,.55), transparent 55%), radial-gradient(circle at 72% 38%, rgba(143,208,198,.6), transparent 45%), linear-gradient(160deg, #2b3a37, #14181b); animation: pan 12s ease-in-out infinite; }
-  @keyframes pan { 0%, 100% { transform: scale(1.1) translateX(-3%); } 50% { transform: scale(1.18) translateX(3%); } }
-  .cn { position: absolute; width: 7cqw; height: 7cqw; border: 2px solid rgba(255,255,255,.85); }
+  /* Fotografie: Autofokus, Auslösen, Foto landet im Filmstreifen (9 s Loop, 3 Aufnahmen) */
+  .vf { position: absolute; left: 8%; right: 8%; top: 8%; height: 57%; border-radius: 3cqw; overflow: hidden; background: var(--ink); }
+  .ps-scene { position: absolute; inset: 0; transform-origin: 50% 50%; animation: psShot 9s infinite; }
+  .ps-scene svg, .ts svg { width: 100%; height: 100%; display: block; }
+  @keyframes psShot {
+    0% { transform: scale(1.06); filter: blur(5px); } 10%, 30% { transform: scale(1); filter: blur(0); }
+    36% { transform: scale(1.5) translate(0, 6%); filter: blur(4px); } 44%, 63% { transform: scale(1.75) translate(0, 7%); filter: blur(0); }
+    69% { transform: scale(1.6) translate(14%, -4%); filter: blur(4px); } 77%, 94% { transform: scale(1.9) translate(21%, -6%); filter: blur(0); }
+    100% { transform: scale(1.06); filter: blur(5px); } }
+  .ps-flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: psFlash 9s infinite; }
+  @keyframes psFlash { 0%, 12% { opacity: 0; } 13% { opacity: .85; } 16%, 45% { opacity: 0; } 46% { opacity: .85; } 49%, 79% { opacity: 0; } 80% { opacity: .85; } 83%, 100% { opacity: 0; } }
+  .cn { position: absolute; width: 7cqw; height: 7cqw; border: 2px solid rgba(255,255,255,.9); }
   .c1 { left: 4cqw; top: 4cqw; border-right: 0; border-bottom: 0; } .c2 { right: 4cqw; top: 4cqw; border-left: 0; border-bottom: 0; }
   .c3 { left: 4cqw; bottom: 4cqw; border-right: 0; border-top: 0; } .c4 { right: 4cqw; bottom: 4cqw; border-left: 0; border-top: 0; }
-  .rec { position: absolute; left: 13cqw; top: 5cqw; color: #fff; font-size: 2.6cqw; letter-spacing: .14em; display: flex; align-items: center; gap: 1.2cqw; }
-  .rec b { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: #ff5a4e; animation: blink 1.2s steps(1) infinite; }
-  .tc { position: absolute; right: 13cqw; top: 5cqw; color: #fff; font-size: 2.6cqw; font-variant-numeric: tabular-nums; }
-  .tc-s::after { content: '00'; animation: tcount 10s steps(10) infinite; }
-  @keyframes tcount { 0% { content: '00'; } 10% { content: '01'; } 20% { content: '02'; } 30% { content: '03'; } 40% { content: '04'; } 50% { content: '05'; } 60% { content: '06'; } 70% { content: '07'; } 80% { content: '08'; } 90% { content: '09'; } }
-  .focus { position: absolute; left: 58%; top: 26%; width: 14cqw; height: 14cqw; border: 1.5px solid #8fd0c6; border-radius: 1cqw; animation: refocus 4s ease-in-out infinite; }
-  @keyframes refocus { 0%, 100% { transform: scale(1.25); opacity: .4; } 30%, 80% { transform: scale(1); opacity: 1; } }
-  .strip { position: absolute; left: 8%; right: 8%; bottom: 12%; height: 15%; display: flex; gap: 1.6cqw; padding: 1.6cqw; border-radius: 2cqw; background: var(--ink); }
-  .strip span { flex: 1; border-radius: 1cqw; background: linear-gradient(135deg, #2b3a37, #5d7f77); opacity: .9; }
-  .strip span:nth-child(2) { background: linear-gradient(135deg, #e8e1d5, #9fb7af); } .strip span:nth-child(3) { background: linear-gradient(135deg, #0f5d57, #8fd0c6); }
+  .ps-af { position: absolute; left: 50%; top: 42%; width: 16cqw; height: 16cqw; margin: -8cqw; border: 2px solid #fff; border-radius: 1cqw; animation: psAf 9s infinite; }
+  .ps-af b { position: absolute; left: 0; top: -4.4cqw; font-size: 2.2cqw; color: #fff; letter-spacing: .1em; font-weight: 600; }
+  @keyframes psAf {
+    0% { transform: scale(1.6); border-color: #fff; opacity: .6; } 9%, 30% { transform: scale(1); border-color: #8fd0c6; opacity: 1; }
+    34% { transform: scale(1.6); border-color: #fff; opacity: .6; } 43%, 63% { transform: scale(.9); border-color: #8fd0c6; opacity: 1; }
+    67% { transform: translate(-14cqw, 4cqw) scale(1.6); border-color: #fff; opacity: .6; } 76%, 94% { transform: translate(-24cqw, 6cqw) scale(.85); border-color: #8fd0c6; opacity: 1; }
+    100% { transform: scale(1.6); opacity: .6; } }
+  .ps-hud { position: absolute; left: 13cqw; bottom: 5cqw; color: #fff; font-size: 2.3cqw; letter-spacing: .08em; font-variant-numeric: tabular-nums; opacity: .9; }
+  .ps-count { position: absolute; right: 13cqw; top: 5cqw; color: #fff; font-size: 2.4cqw; letter-spacing: .1em; }
+  .ps-count::after { content: '0 / 3'; animation: psCount 9s steps(1) infinite; }
+  @keyframes psCount { 0% { content: '0 / 3'; } 13% { content: '1 / 3'; } 46% { content: '2 / 3'; } 80% { content: '3 / 3'; } }
+  .ps-strip { position: absolute; left: 8%; right: 8%; bottom: 14%; height: 15%; display: flex; gap: 1.6cqw; padding: 1.6cqw; border-radius: 2cqw; background: var(--ink); }
+  .th { position: relative; flex: 1; border-radius: 1cqw; overflow: hidden; background: #2a3235; display: grid; place-items: center; }
+  .th small { position: absolute; left: 1.2cqw; bottom: .8cqw; color: #fff; font-size: 1.9cqw; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  .ts { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  .th2 .ts { transform: scale(1.75) translate(0, 7%); } .th3 .ts { transform: scale(1.9) translate(21%, -6%); }
+  .th1 .ts, .th2 .ts, .th3 .ts { opacity: 0; }
+  .th1 .ts { animation: thIn1 9s infinite; } .th2 .ts { animation: thIn2 9s infinite; } .th3 .ts { animation: thIn3 9s infinite; }
+  @keyframes thIn1 { 0%, 14% { opacity: 0; } 17%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes thIn2 { 0%, 47% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes thIn3 { 0%, 81% { opacity: 0; } 84%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  .th1 small, .th2 small, .th3 small { opacity: 0; } .th1 small { animation: thIn1 9s infinite; } .th2 small { animation: thIn2 9s infinite; } .th3 small { animation: thIn3 9s infinite; }
+  .th4 { background: linear-gradient(135deg, #0f5d57, #3f8a80); }
+  .th4 b { width: 5cqw; height: 5cqw; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--accent); display: grid; place-items: center; font-size: 2.2cqw; padding-left: .3cqw; }
   .f1t { left: 6%; bottom: 3.5%; } .f2t { right: 6%; bottom: 3.5%; }
 
-  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
+  /* Gemeinsames Browserfenster für Website-Visuals */
+  .bw { position: absolute; left: 6%; right: 6%; top: 7%; bottom: 9%; background: #fff; border-radius: 3cqw; overflow: hidden; box-shadow: 0 3cqw 9cqw -3cqw rgba(20,24,27,.28); }
+  .wn { display: flex; align-items: center; justify-content: space-between; padding: 2.2cqw 4cqw; font-size: 2.2cqw; }
+  .wn-logo { display: flex; align-items: center; gap: 1.2cqw; font-family: var(--serif); font-size: 2.8cqw; }
+  .wn-ic { width: 3.6cqw; height: 3.6cqw; border-radius: 1cqw; background: rgba(15,93,87,.1); color: var(--accent); display: inline-grid; place-items: center; flex: none; }
+  .wn-ic svg { width: 2.3cqw; height: 2.3cqw; }
+  .wn-links { display: flex; gap: 2cqw; color: var(--ink-2); font-size: 1.9cqw; }
+  .wn-cta { background: var(--accent); color: #fff; border-radius: 99px; padding: .8cqw 2.2cqw; font-size: 2cqw; }
+  .bw-hero { position: relative; padding: 1.4cqw 4cqw 0; }
+  .bw-k { font-size: 1.9cqw; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .bw-h { display: block; font-family: var(--serif); font-size: 5.2cqw; line-height: 1.04; letter-spacing: -.03em; margin: 1.2cqw 0 2.4cqw; }
+  .bw-h i { color: var(--accent); }
+  .bw-btn { display: inline-flex; align-items: center; gap: 1cqw; background: var(--ink); color: #fff; border-radius: 99px; padding: 1.4cqw 2.8cqw; font-size: 2.2cqw; }
+  .bw-btn .wn-ic { background: rgba(255,255,255,.15); color: #fff; width: 3cqw; height: 3cqw; }
+  .bw-cards { position: absolute; left: 4cqw; right: 4cqw; bottom: 3cqw; display: flex; gap: 1.8cqw; }
+  .bw-cards > span { flex: 1; display: flex; flex-direction: column; gap: 1.4cqw; background: var(--bg); border-radius: 2cqw; padding: 2cqw; font-size: 2.3cqw; font-weight: 500; animation: cardIn 8s infinite; }
+  .bw-cards > span:nth-child(2) { animation-delay: .2s; } .bw-cards > span:nth-child(3) { animation-delay: .4s; }
+  /* MVZ */
+  .mz-tabs { position: relative; display: flex; gap: 1.2cqw; margin: 0 4cqw; padding-bottom: 1.6cqw; border-bottom: 1px solid var(--line); }
+  .mz-tabs b { font-weight: 500; font-size: 2.3cqw; padding: 1cqw 2.4cqw; border-radius: 99px; background: var(--bg); color: var(--ink-2); }
+  .mt1 { animation: tabOn1 9s infinite; } .mt2 { animation: tabOn2 9s infinite; } .mt3 { animation: tabOn3 9s infinite; }
+  @keyframes tabOn1 { 0%, 31% { background: var(--accent); color: #fff; } 34%, 100% { background: var(--bg); color: var(--ink-2); } }
+  @keyframes tabOn2 { 0%, 31% { background: var(--bg); color: var(--ink-2); } 34%, 64% { background: var(--accent); color: #fff; } 67%, 100% { background: var(--bg); color: var(--ink-2); } }
+  @keyframes tabOn3 { 0%, 64% { background: var(--bg); color: var(--ink-2); } 67%, 97% { background: var(--accent); color: #fff; } 100% { background: var(--bg); color: var(--ink-2); } }
+  .mz-panes { position: relative; margin: 2.4cqw 4cqw 0; height: 22cqw; }
+  .mz-p { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 1.8cqw; opacity: 0; }
+  .mp1 { animation: pane1 9s infinite; } .mp2 { animation: pane2 9s infinite; } .mp3 { animation: pane3 9s infinite; }
+  @keyframes pane1 { 0% { opacity: 0; transform: translateY(1.5cqw); } 3%, 30% { opacity: 1; transform: none; } 33%, 100% { opacity: 0; } }
+  @keyframes pane2 { 0%, 33% { opacity: 0; transform: translateY(1.5cqw); } 36%, 63% { opacity: 1; transform: none; } 66%, 100% { opacity: 0; } }
+  @keyframes pane3 { 0%, 66% { opacity: 0; transform: translateY(1.5cqw); } 69%, 96% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+  .mz-loc { flex: 1; min-width: 26%; display: grid; gap: .6cqw; background: var(--bg); border-radius: 2cqw; padding: 2.2cqw; }
+  .mz-loc b { font-size: 3cqw; font-weight: 500; } .mz-loc small { font-size: 2cqw; }
+  .mz-chip { font-size: 2.4cqw; font-weight: 500; padding: 1.4cqw 2.4cqw; border-radius: 99px; border: 1px solid var(--line); }
+  .mz-doc { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: .4cqw 1.6cqw; align-items: center; background: var(--bg); border-radius: 2cqw; padding: 2cqw; }
+  .mz-doc i { grid-row: 1 / 3; width: 9cqw; height: 9cqw; border-radius: 50%; background: center 20% / cover; }
+  .mz-doc b { font-size: 2.6cqw; font-weight: 500; align-self: end; } .mz-doc small { font-size: 2cqw; align-self: start; }
+  /* Psychotherapie */
+  .py-ann { background: rgba(63,207,142,.12); color: #17633f; font-size: 2.1cqw; font-weight: 500; padding: 1.2cqw 4cqw; display: flex; align-items: center; gap: 1.2cqw; }
+  .py-ann i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #3fcf8e; animation: pinPulse 2.4s infinite; }
+  .py-circle { position: absolute; right: -10cqw; top: 22cqw; width: 50cqw; height: 50cqw; border-radius: 50%; background: radial-gradient(circle, rgba(15,93,87,.16), rgba(15,93,87,.04) 60%, transparent 70%); animation: breathe 8s ease-in-out infinite; }
+  .py-form { right: 4%; bottom: 4%; width: 52%; padding: 3cqw 3.4cqw; display: grid; gap: 1.6cqw; }
+  .py-form strong { font-family: var(--serif); font-weight: 400; font-size: 3.4cqw; }
+  .py-f { display: grid; gap: .6cqw; } .py-f small { font-size: 1.9cqw; }
+  .fill { display: block; height: 4.4cqw; border: 1px solid var(--line); border-radius: 1.4cqw; position: relative; overflow: hidden; }
+  .fill::after { content: ''; position: absolute; left: 1.6cqw; top: 50%; height: 1.2cqw; margin-top: -.6cqw; border-radius: 1cqw; background: var(--ink-2); opacity: .35; width: 0; }
+  .f1::after { animation: typeA 8s infinite; } .f2::after { animation: typeB 8s infinite; }
+  @keyframes typeA { 0%, 10% { width: 0; } 30%, 92% { width: 38%; } 100% { width: 0; } }
+  @keyframes typeB { 0%, 32% { width: 0; } 52%, 92% { width: 60%; } 100% { width: 0; } }
+  .py-note { font-size: 1.8cqw; color: var(--ink-2); }
+  .py-send { position: relative; height: 5cqw; border-radius: 99px; background: var(--accent); color: #fff; font-size: 2.3cqw; font-weight: 500; overflow: hidden; }
+  .py-send span { position: absolute; inset: 0; display: grid; place-items: center; }
+  .py-s1 { animation: s1 8s infinite; } .py-s2 { opacity: 0; animation: s2 8s infinite; }
+  @keyframes s1 { 0%, 62% { opacity: 1; } 66%, 100% { opacity: 0; } }
+  @keyframes s2 { 0%, 64% { opacity: 0; transform: translateY(2cqw); } 68%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  /* Physiotherapie */
+  .ph-hero, .pf-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; align-items: center; }
+  .ph-rx { background: var(--bg); border-radius: 2.4cqw; padding: 2.4cqw; display: grid; gap: 1cqw; }
+  .ph-rx > b { font-family: var(--serif); font-weight: 400; font-size: 3.2cqw; }
+  .ph-rx small { font-size: 1.8cqw; }
+  .ph-rx .rx-dots { gap: 1cqw; margin: .6cqw 0; } .ph-rx .rx-dots b { font-size: 2cqw; }
+  .ph-rx .rx-next { font-size: 2cqw; }
+  /* Pflegedienst */
+  .pf-map { position: relative; height: 26cqw; border-radius: 2.4cqw; background: #eef0ea; overflow: hidden; }
+  .pf-map .road { position: absolute; background: #fff; }
+  .pf-map .r1 { left: -10%; right: -10%; top: 45%; height: 1.8cqw; transform: rotate(-10deg); }
+  .pf-map .r2 { top: -10%; bottom: -10%; left: 35%; width: 1.4cqw; transform: rotate(14deg); }
+  .pf-map .radius { width: 30cqw; height: 30cqw; margin: -15cqw; }
+  .pf-map .home { width: 4.6cqw; height: 4.6cqw; margin: -2.3cqw; }
+  .pf-map .town { font-size: 1.8cqw; }
+  .pf-map .t-a { left: 10%; top: 70%; } .pf-map .t-b { left: 52%; top: 18%; } .pf-map .t-c { left: 6%; top: 10%; }
+
+  .bw.short { bottom: 24%; }
+  .fl { left: 50%; bottom: 6%; transform: translateX(-50%); padding: 2.6cqw 3.4cqw; display: flex; align-items: center; gap: .6cqw; white-space: nowrap; animation: flIn 8s infinite; }
+  .fl strong { display: block; font-weight: 500; font-size: 3cqw; }
+  @keyframes flIn { 0%, 30% { opacity: 0; transform: translate(-50%, 3cqw); } 38%, 92% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+  .pfh { left: 50%; bottom: 8%; right: auto; transform: translateX(-50%); }
+
+  @media (prefers-reduced-motion: reduce) { .tv *, .tv *::before, .tv *::after { animation: none !important; } .mp2, .mp3, .py-s2 { display: none; } .mp1 { opacity: 1; } .t-line { stroke-dashoffset: 0; } .line { stroke-dashoffset: 0; } .ai-a, .notif { opacity: 1; } .stage { --x: 50%; } }
 </style>
